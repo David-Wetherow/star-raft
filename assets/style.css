@@ -1,0 +1,31 @@
+:root {
+  --ink: #1d2a38; --muted: #5a6875; --sea: #1f5f7a; --sea-dark: #143f52;
+  --sand: #f7f3ea; --line: #dfd8c8; --star: #d9a400;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 18px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; color: var(--ink); background: var(--sand); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 1.25rem; }
+.site-header { background: var(--sea-dark); color: #fff; padding: .9rem 0; }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; }
+.brand { color: #fff; text-decoration: none; font-size: 1.3rem; font-weight: bold; }
+.star { color: var(--star); }
+nav { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font: 15px/1.4 system-ui, sans-serif; }
+nav a { color: #d6e6ee; text-decoration: none; }
+nav a:hover, nav a.active { color: #fff; text-decoration: underline; }
+main { padding: 2rem 1.25rem 3rem; }
+h1, h2, h3 { color: var(--sea-dark); line-height: 1.25; }
+h1 { font-size: 2.1rem; margin-top: .5rem; }
+h2 { margin-top: 2.2rem; border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
+a { color: var(--sea); }
+blockquote { margin: 1.5rem 0; padding: .5rem 1.25rem; border-left: 4px solid var(--star); background: #fff; color: var(--muted); }
+.lead { font-size: 1.2rem; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; }
+.card h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.card p { margin: 0; font-size: .95rem; color: var(--muted); }
+.card a { text-decoration: none; }
+.note { background: #fff8e0; border: 1px solid #ecd98f; border-radius: 6px; padding: .75rem 1rem; font-size: .95rem; }
+ol.steps li { margin-bottom: .5rem; }
+.site-footer { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--muted); font-size: .9rem; }
+.site-footer .draft { font-style: italic; }
+@media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 1.7rem; } }

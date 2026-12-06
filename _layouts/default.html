@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="star">✦</span> {{ site.title }}</a>
+      <nav>
+        {% for item in site.nav %}
+          {% assign active = false %}
+          {% if item.url == '/' and page.url == '/' %}{% assign active = true %}
+          {% elsif item.url != '/' and page.url contains item.url %}{% assign active = true %}{% endif %}
+          <a href="{{ item.url | relative_url }}"{% if active %} class="active"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% if page.title and page.url != '/' %}<h1>{{ page.title }}</h1>{% endif %}
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>The Star Raft is the work of {{ site.author }}. Freely shared, paid forward.</p>
+      <p class="draft">This site is a working draft and is being built up from David's card deck and training materials.</p>
+    </div>
+  </footer>
+</body>
+</html>

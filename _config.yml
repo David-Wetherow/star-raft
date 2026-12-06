@@ -1,0 +1,28 @@
+title: The Star Raft
+description: Building enduring circles of support, connection and opportunity, one small step at a time.
+author: David Wetherow
+# The site lives at david-wetherow.github.io/star-raft, so baseurl is /star-raft.
+# When a custom domain is added (e.g. www.starraft.org), change baseurl to "".
+baseurl: /star-raft
+url: https://david-wetherow.github.io
+markdown: kramdown
+exclude: [README.md]
+nav:
+  - title: Home
+    url: /
+  - title: What it is
+    url: /about/
+  - title: Agreements
+    url: /agreements/
+  - title: Nautical metaphor
+    url: /metaphor/
+  - title: Roles
+    url: /roles/
+  - title: Planning & PATH
+    url: /planning/
+  - title: Card deck
+    url: /card-deck/
+  - title: Training series
+    url: /training/
+  - title: Our teachers
+    url: /teachers/
