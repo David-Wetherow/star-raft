@@ -413,3 +413,18 @@ main { scroll-margin-top: 0; }
 .raft .boat[style*="--i:1"]::after, .raft .boat[style*="--i:3"]::after, .raft .boat[style*="--i:5"]::after, .raft .boat[style*="--i:7"]::after { width: 26.5cqw; height: 19.5cqw; }
 .raft .boat[style*="--i:1"]::before, .raft .boat[style*="--i:3"]::before, .raft .boat[style*="--i:5"]::before, .raft .boat[style*="--i:7"]::before { width: 24.1cqw; height: 17.3cqw; }
 .raft .boat[style*="--i:1"], .raft .boat[style*="--i:3"], .raft .boat[style*="--i:5"], .raft .boat[style*="--i:7"] { width: 13cqw; }
+
+/* ---------- Home raft, sterns in (default): pointed bows out, square sterns toward the person ----------
+   Add ?boats=bows-in to the address to see the bows-in version. */
+.raft.sterns-in .boat::after { border: none; border-radius: 0; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M4%2011%20Q1.5%2030%204%2049%20C30%2061%2064%2055%2097%2030%20C64%205%2030%20-1%204%2011%20Z%22%20fill%3D%22%23f5f0e6%22%20stroke%3D%22%231b1918%22%20stroke-width%3D%221.6%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M8.5%2015%20Q6.5%2030%208.5%2045%20C32%2054.5%2062%2050%2089%2030%20C62%2010%2032%205.5%208.5%2015%20Z%22%20fill%3D%22none%22%20stroke%3D%22%231b1918%22%20stroke-opacity%3D%22.2%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transform: translate(-50%, -50%) rotate(var(--angle)); width: 29cqw !important; height: 19.5cqw !important; }
+.raft.sterns-in .boat::before { display: none; }
+.raft.sterns-in .boat:hover::after, .raft.sterns-in .boat:focus-visible::after { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M4%2011%20Q1.5%2030%204%2049%20C30%2061%2064%2055%2097%2030%20C64%205%2030%20-1%204%2011%20Z%22%20fill%3D%22%231b1918%22%20stroke%3D%22%231b1918%22%20stroke-width%3D%221.6%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M8.5%2015%20Q6.5%2030%208.5%2045%20C32%2054.5%2062%2050%2089%2030%20C62%2010%2032%205.5%208.5%2015%20Z%22%20fill%3D%22none%22%20stroke%3D%22%231b1918%22%20stroke-opacity%3D%220%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.raft.sterns-in .boat { transform: translate(-50%, -50%) rotate(var(--angle)) translateX(36cqw) rotate(calc(-1 * var(--angle))); }
+.raft.sterns-in .boat:hover, .raft.sterns-in .boat:focus-visible { transform: translate(-50%, -50%) rotate(var(--angle)) translateX(36cqw) rotate(calc(-1 * var(--angle))) scale(1.05); }
+/* words sit toward the wide stern end, away from the narrow bow */
+.raft.sterns-in .boat > :not(.progress-dot) { position: relative; left: calc(cos(var(--angle)) * -3cqw); top: calc(sin(var(--angle)) * -3cqw); }
+.raft.sterns-in .boat .progress-dot { transform: rotate(var(--angle)) translateX(10cqw) translate(-50%, -50%); }
+.raft.sterns-in .boat[style*="--i:0"], .raft.sterns-in .boat[style*="--i:4"] { width: 12.5cqw; }
+.raft.sterns-in .boat[style*="--i:2"], .raft.sterns-in .boat[style*="--i:6"] { width: 19cqw; }
+.raft.sterns-in .boat[style*="--i:1"], .raft.sterns-in .boat[style*="--i:3"], .raft.sterns-in .boat[style*="--i:5"], .raft.sterns-in .boat[style*="--i:7"] { width: 13.5cqw; }

@@ -7,7 +7,7 @@ title: Home
   <p class="lead">Building enduring circles of support, connection and opportunity, one small step at a time.</p>
 </div>
 
-<nav class="raft" aria-label="Explore the Star Raft">
+<nav class="raft sterns-in" aria-label="Explore the Star Raft">
   <svg class="raft-water" viewBox="0 0 100 100" aria-hidden="true">
     <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter></defs>
     <g filter="url(#rough)">
@@ -33,6 +33,7 @@ title: Home
   <a class="boat" style="--i:7" href="{{ '/teachers/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21c.6-2.4.2-4.2-.8-5.8-.8-1.3-.4-2.8.8-3.8M12.5 21c.2-2 1.2-3.4 2.6-4.4 1-.7 1.4-1.8 1.2-3"/><path d="M6 12.5c-2-.3-3-2.2-2.2-3.8.6-1.2 2-1.6 3-1.2.2-2 2-3.4 4-3 1.2-1.6 3.6-1.8 5-.4 1.8-.4 3.6 1 3.4 2.9 1.5.6 2 2.4 1 3.6-.8 1-2.2 1.3-3.3.9-1 1.3-2.8 1.6-4.2.8-1.2 1-3 1.2-4.3.4-.8.4-1.6.6-2.4-.2z"/></svg><span class="boat-title">Our teachers</span><span class="boat-sub">whose work we stand on</span></a>
 </nav>
 
+<script>if(/boats=bows-in/.test(location.search))document.querySelector(".raft").classList.remove("sterns-in")</script>
 <p class="raft-caption">When boats ‘raft up’ on the lake, they tie alongside one another - one boat at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the centre when the wind shifts. Pick a boat, and come aboard.</p>
 
 ## Why I call it a Star Raft
