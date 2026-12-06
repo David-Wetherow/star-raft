@@ -3,11 +3,11 @@ layout: default
 title: Nautical roles
 permalink: /roles/nautical/
 ---
-On a boat, each member of the crew has a role. In a Star Raft, circle members **take turns** sharing these roles, so that no one carries the whole load and everyone learns the ropes.
+On a boat, everyone has a job - and the crew knows it. In a Star Raft we **take turns** sharing the nautical roles, so nobody carries the whole load, and everybody learns the ropes. (The Skipper’s job includes modelling each role and coaching others into it.)
 
 | Role | What it involves |
 |---|---|
-| **The Owner** | The person at the center. Sets a good direction, invites people into collaboration, and invites the hopes, dreams and commitments of others. |
+| **The Owner** | The person at the centre. Sets a good direction, invites people into collaboration, and invites the hopes, dreams and commitments of others. |
 | **The Skipper** | Organises the overall work of the circle, models each nautical role and coaches others into them, and works towards consent in times of disagreement, confusion or disappointment. |
 | **The Convenor** | Gathers people and keeps the circle going. See [Coach, facilitator and convenor]({{ '/roles/coach/' | relative_url }}). |
 | **The Navigator** | Facilitates planning, keeps in view the big picture and the long haul, sails "with your thumb on the chart" in close quarters, and tracks progress and challenges. |
@@ -20,6 +20,6 @@ On a boat, each member of the crew has a role. In a Star Raft, circle members **
 | **The Gift-Holder** | *To be described.* |
 | **The Coach / Guide** | See [Coach, facilitator and convenor]({{ '/roles/coach/' | relative_url }}). |
 
-## What each person "carries on board"
+## What does each person ‘carry on board’?
 
-The map maker's questions about each circle member include: interests, passions, skills and gifts, profession, culture and traditions, values, dreams and hopes, projects, concrete resources, valued social roles, what they are curious about or searching for, and the burning questions they bring.
+For each person in the circle, the Map Maker asks about their interests, passions, skills and gifts, profession, culture and traditions, values, dreams and hopes, projects, concrete resources, valued social roles, what they are curious about or searching for, and the burning questions they bring. You’ll be surprised what’s been sitting in the hold all along.

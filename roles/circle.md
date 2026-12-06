@@ -3,24 +3,24 @@ layout: default
 title: The role of the circle as a whole
 permalink: /roles/circle/
 ---
-The circle is more than a group of helpers. It is a crew of creators, inventors, makers and solution-seekers, who act as introducers, interpreters, emissaries, inviters, educators and role models.
+A Star Raft circle isn’t a committee of helpers. It’s a crew - creators, inventors, makers, solution-seekers. Together we act as introducers, interpreters, emissaries, inviters, educators and role models.
 
-## What the circle does
+## What we do together
 
-- **Use the action patterns:** the invitation pattern, the [planning pattern]({{ '/planning/' | relative_url }}), and opportunity and action strategies.
-- **Move from "activity" to companionship, connection and contribution.**
-- **Offer positive interpretations and representation:** contributions, shared identity, skills and gifts, and valued social roles.
+- **Use the action patterns** - the Invitation Pattern, the [Planning Pattern]({{ '/planning/' | relative_url }}), and the opportunity / action strategies.
+- **Move from ‘activity’ to companionship, connection and contribution.**
+- **Offer positive interpretations and representation** - contributions, shared ‘identity’, skills, capacities and gifts, and valued social roles.
 - **Create a culture of gentleness.**
-- **Identify and map potential hazards** in what we're doing, and keep the agreements on major safeties.
-- **Track progress and challenges**, and watch for windows of opportunity.
+- **Identify and map potential hazards** in what we’re doing, and keep our agreements on ‘major safeties’.
+- **Track progress and challenges.** Watch for windows of opportunity.
 - **Celebrate success.**
 
 ## Keeping the circle strong
 
-- Keep everyone connected, feeling safe, loved, loving and engaged.
-- Remember, diversity works. Include young people in circles; it will change their lives.
-- The circle works for everyone. Take turns being at the center on occasion.
-- Keep it warm, welcoming and accessible.
-- Spend some time learning in each meeting, for example a card deck exercise or a short video.
-- Spend some time reflecting on how we're doing as a circle.
-- Meet at least once a month, but continue the work in the meantime.
+- Keep everyone connected - and feeling safe, loved, loving, and engaged.
+- Remember, diversity works. Include young people in the circles - it will change their lives.
+- The circle works for everyone. Take turns being at the centre on occasion.
+- Keep it warm, welcoming, accessible.
+- Spend some time learning in each meeting. Do a card deck exercise, or watch a short video together.
+- Spend some time reflecting on how we’re doing ‘as a circle’.
+- Meet at least once a month - but continue the work in the meantime.

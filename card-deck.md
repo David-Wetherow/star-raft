@@ -3,41 +3,39 @@ layout: default
 title: The Star Raft card deck
 permalink: /card-deck/
 ---
-The Star Raft is written as a **pattern language** and published as a card deck. The idea comes from the architect Christopher Alexander's *A Pattern Language*, and from groups such as GroupWorks who have applied it to collaborative practice.
+I’ve written the Star Raft as a **pattern language**, and I’m publishing it as a deck of cards. The idea comes from the architect Christopher Alexander’s *A Pattern Language*, and from friends like the GroupWorks folks, who have applied it to the way groups work together. Peter Kaminski put it beautifully:
 
 > A pattern language collects and presents a body of wisdom from a community of practice in small, friendly pieces that are directly and easily applied to a given situation.
->
-> — Peter Kaminski, GroupWorks
 
-A pattern language is not a narrative and not a complete course. It is a reference for practitioners: something to browse, reflect on, and apply right away, alone or as a group. Publishing it as a deck of cards makes it easy to pick up one piece at a time, for example as a card deck exercise at the start of each circle meeting.
+A pattern language isn’t a story, and it isn’t a complete course. Practice is best learned by doing, alongside someone who has done it before. The cards are a companion for that - something to browse, reflect on, and put to work right away, alone or with your circle. We like to start each circle meeting with a card deck exercise.
 
 ## The suits of the deck
 
-- **A good life (for any of us)**
-- **A nautical metaphor**
-- **Gather your circle**
-- **Set a good direction**
-- **Take the helm**
-- **Stay the course!**
-- **Core agreements and understandings**
-- **Participant roles**
-- **Opportunity and action strategies**
+- **A Good Life (for any of us)**
+- **A Nautical Metaphor**
+- **Gather Your Circle**
+- **Set a Good Direction**
+- **Take the Helm**
+- **Stay the Course!**
+- **Core Agreements and Understandings**
+- **Participant Roles**
+- **Opportunity <> Action Strategies**
 
 ## Named patterns
 
-The Family Pattern · The Invitation Pattern · The Planning Pattern · The Pattern for Rafting Up · The Pattern for Continuity · The Pattern for Taking Leave · The Four-Meeting Series Pattern · The Navigation Pattern · Reflection Patterns (after Judith Snow and Michael Smull)
+The Family Pattern · The Invitation Pattern · The Planning Pattern · The Pattern for ‘Rafting Up’ · The Pattern for Continuity · The Pattern for Taking Leave · The 4-Meeting Series Pattern · The Navigation Pattern · Reflection Patterns (Judith Snow’s, Michael Smull’s, and your own)
 
-## Opportunity and action strategies
+## Opportunity <> Action Strategies
 
 - Build a conscious, on-purpose circle, one invitation at a time.
 - Start with a good map.
-- Anchor in the "sweet places" in community.
-- Follow the family pattern, and the pattern for a good life.
-- Identify and mobilise each person's gifts and capacities.
-- Identify what each person carries on board, and where each person is anchored.
-- Invite, engage and mobilise personal relationships, starting with your own network.
-- Move from "activity" to companionship, connection and contribution.
-- Notice, and notice what you're noticing.
+- Anchor in the ‘sweet places’ in community.
+- Follow the Family Pattern. Follow the pattern for a Good Life.
+- Identify and mobilize each person’s gifts and capacities.
+- Identify what each person ‘carries on board’, and where each person is ‘anchored’ (has standing, influence and trust).
+- Invite, engage, and mobilize personal relationships - starting with your own personal network.
+- Move from ‘activity’ to companionship, connection and contribution.
+- Notice. Notice what you’re noticing.
 - Open the door and see all the people.
-- Recognise abundance, welcoming and possibility.
+- Recognize abundance, welcoming, possibility.
 - Work to ensure continuity.
