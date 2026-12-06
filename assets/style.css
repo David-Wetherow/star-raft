@@ -822,3 +822,7 @@ a.ext::after { content: "↗"; font-size: .75em; margin-left: .15em; color: var(
 .journey .pebble-item:not(.is-person) .pebble-title { text-align: left; }
 .journey .pebble-item:not(.is-person) .pebble .mark { right: 20%; }
 @media (max-width: 600px) { .journey .pebble-item:not(.is-person) .pebble { padding: .5rem 4.2rem .5rem 2.2rem !important; } }
+/* journey boats: words centred in the space between the check circle and the icon */
+.journey .pebble-item:not(.is-person) .pebble { align-items: center; text-align: center; padding: .5rem 4.2rem .5rem 2.4rem !important; }
+.journey .pebble-item:not(.is-person) .pebble-title { text-align: center; }
+@media (max-width: 600px) { .journey .pebble-item:not(.is-person) .pebble { padding: .5rem 3.9rem .5rem 2.3rem !important; } }
