@@ -8,7 +8,7 @@ stones:
     href: "/teachers/"
     mark: tree
   - title: "PATH, MAPS and circles"
-    sub: "person-centred planning"
+    sub: "person-centered planning"
     href: "#planning"
     mark: path
   - title: "Community"

@@ -24,12 +24,12 @@ stones:
     href: "#start-here"
     mark: stone
 ---
-Setting a good direction starts - and continues - with a person-centred plan, or simply a good conversation. Our Planning Pattern follows the shape of **PATH** (Planning Alternative Tomorrows with Hope), which we learned from Jack Pearpoint, John O’Brien and Marsha Forest, and adds a few steps for building the circle as we go.
+Setting a good direction starts - and continues - with a person-centered plan, or simply a good conversation. Our Planning Pattern follows the shape of **PATH** (Planning Alternative Tomorrows with Hope), which we learned from Jack Pearpoint, John O’Brien and Marsha Forest, and adds a few steps for building the circle as we go.
 
 ## The Planning Pattern {#planning-pattern}
 
 <ol class="steps">
-  <li><strong>Capture the vision.</strong> Listen as closely as possible to the hopes and dreams of the person at the centre. “Look inside the dream.” (Sometimes I ask, “What would you be doing if you won the lottery?”) The person invites friends and family to share their hopes and dreams too - but has every right to say, “I don’t want that one on my PATH.”</li>
+  <li><strong>Capture the vision.</strong> Listen as closely as possible to the hopes and dreams of the person at the center. “Look inside the dream.” (Sometimes I ask, “What would you be doing if you won the lottery?”) The person invites friends and family to share their hopes and dreams too - but has every right to say, “I don’t want that one on my PATH.”</li>
   <li><strong>Envision a significant waypoint.</strong> A ‘positive, possible future’ - far enough out to make some real progress. Then talk about it as though it has already happened: “That’s great! How did that happen?” “What made that possible?” “Who helped?”</li>
   <li><strong>Capture the now.</strong> A snapshot of the current situation - the challenges, the opportunities, the resources, the forces driving and restraining change. And: who is in here with us? Open the door and see all the people. Take a moment to notice the circle’s own connections and capacities.</li>
   <li><strong>Ask, “Whom do we need to enroll?”</strong> And: “Where are the places in our community where this person’s gift or interest is ‘mirrored’?”</li>

@@ -24,7 +24,7 @@ stones:
     href: "#lifetime"
     mark: wave
 ---
-These are the beliefs underneath the method. None of them are new. They’re what I’ve learned from my teachers, from families, and from the people at the centre of their own circles.
+These are the beliefs underneath the method. None of them are new. They’re what I’ve learned from my teachers, from families, and from the people at the center of their own circles.
 
 ## Why the work matters {#why}
 
@@ -38,7 +38,7 @@ Committed relationships are the foundation of a good life. Engaged and creative 
 
 ## Recognize abundance {#abundance}
 
-The service system runs on an assumption of scarcity. Community doesn’t have to. Open the door and see all the people. Every person at the centre brings gifts. Every family brings gifts. Every community partner brings gifts. Our job is to notice them - and to notice what we’re noticing.
+The service system runs on an assumption of scarcity. Community doesn’t have to. Open the door and see all the people. Every person at the center brings gifts. Every family brings gifts. Every community partner brings gifts. Our job is to notice them - and to notice what we’re noticing.
 
 We start from the presumption of competence. And we hold the dignity of risk, as Bob Perske taught us, alongside the agreements on ‘major safeties’ that keep the work we do together safe.
 

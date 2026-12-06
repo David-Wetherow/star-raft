@@ -4,13 +4,13 @@
   var ROLES = window.STAR_RAFT_ROLES || [];
   var CHECKS = [
     ["start-learn", "Spend a bit of time learning about the Star Raft method"],
-    ["start-listen", "Start by listening to the person at the centre"],
+    ["start-listen", "Start by listening to the person at the center"],
     ["start-first", "Invite the first person, someone already known and trusted"],
     ["start-modest", "Make the first question modest: “Come, have coffee, and help us think about this for a while.”"],
     ["agree", "Talk through the core agreements together"],
     ["safety", "Make agreements on ‘major safeties’ in the work we do together"],
     ["roles", "Everyone has a role (and knows we take turns)"],
-    ["agenda", "Send the agenda in advance and go over it with the person at the centre"],
+    ["agenda", "Send the agenda in advance and go over it with the person at the center"],
     ["access", "Meetings are accessible: materials, language, transport, support"],
     ["mirrored", "Find one place where the person’s interest is ‘mirrored’"],
     ["bold", "Choose at least one bold step"],
@@ -23,7 +23,7 @@
   var note = document.getElementById("saved-note");
   var state = load();
 
-  function blank() { return { fields: {}, members: [{ name: "", role: "centre", brings: "", anchored: "", firstStep: "" }], checks: {} }; }
+  function blank() { return { fields: {}, members: [{ name: "", role: "center", brings: "", anchored: "", firstStep: "" }], checks: {} }; }
   function load() {
     try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.fields) return s; } catch (e) {}
     return blank();
@@ -50,7 +50,7 @@
       var r = role(m.role);
       var opts = ROLES.map(function (x) { return '<option value="' + x.id + '"' + (x.id === m.role ? " selected" : "") + ">" + esc(x.plain) + " (" + esc(x.nautical) + ")</option>"; }).join("");
       var div = document.createElement("div");
-      div.className = "member" + (m.role === "centre" ? " is-centre" : "");
+      div.className = "member" + (m.role === "center" ? " is-center" : "");
       div.innerHTML =
         '<div class="member-head"><label>Name <input type="text" data-f="name" value="' + esc(m.name) + '"></label>' +
         '<label>Role <select data-f="role">' + opts + "</select></label>" +

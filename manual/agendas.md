@@ -12,7 +12,7 @@ permalink: /manual/agendas/
 3. **Take the helm!** Who’s taking which nautical role this time?
 4. **Stay the course!** Next steps, and the date and time of the next meeting.
 
-Spend some time learning in each meeting (a card deck exercise, or a short video), and some time reflecting on how we’re doing ‘as a circle’. Send the agenda out in advance, and go over it beforehand with the person at the centre.
+Spend some time learning in each meeting (a card deck exercise, or a short video), and some time reflecting on how we’re doing ‘as a circle’. Send the agenda out in advance, and go over it beforehand with the person at the center.
 
 ## The 4-meeting series
 

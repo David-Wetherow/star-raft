@@ -1,6 +1,6 @@
 # Plain-language circle roles. The nautical name is secondary.
-- id: centre
-  plain: The person at the centre
+- id: center
+  plain: The person at the center
   nautical: Owner
   what: Whose circle it is. Chooses who is invited, and their hopes and dreams set the direction.
 - id: organizer

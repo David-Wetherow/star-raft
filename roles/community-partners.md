@@ -22,7 +22,7 @@ You’re here because someone invited you - a friend, a neighbour, someone from 
 - **Be an ambassador, a representative, an emissary.** Offer positive interpretations and representation. Help build a positive reputation, and respect.
 - **Open doors to places where you have standing and influence.**
 - **Introduce people whom you know and trust,** and who know and trust you.
-- **Gradually draw people towards the centre.**
+- **Gradually draw people towards the center.**
 - **Be a trusted communication partner.**
 - **Invite people into collaboration,** share the dream, and take turns sharing the nautical roles.
 - **Make and keep agreements on ‘major safeties’.**

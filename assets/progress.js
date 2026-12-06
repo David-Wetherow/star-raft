@@ -19,6 +19,7 @@
     var key = PFX + norm(wbEl.dataset.wb);
     var st = get(key) || { fields: {}, checks: {} };
     st.total = parseInt(wbEl.dataset.total || "0", 10);
+    st.visited = true; // having been here at all counts as a start
     wbEl.querySelectorAll("[data-wbk]").forEach(function (t) {
       t.value = st.fields[t.dataset.wbk] || "";
       t.addEventListener("input", function () { st.fields[t.dataset.wbk] = t.value; put(key, st); });
@@ -62,7 +63,7 @@
     var done = Object.keys(w.checks || {}).filter(function (k) { return w.checks[k]; }).length;
     var anyText = Object.keys(w.fields || {}).some(function (k) { return (w.fields[k] || "").trim(); });
     if (w.total && done >= w.total) return "done";
-    return (done || anyText) ? "started" : "";
+    return (done || anyText || w.visited) ? "started" : "";
   }
   document.querySelectorAll(".pebble-item[data-progress], a.boat, a.hub").forEach(function (a) {
     var url = a.dataset.progress || a.getAttribute("href");

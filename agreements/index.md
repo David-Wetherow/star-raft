@@ -20,7 +20,7 @@ Before we push off, we agree on a few things. You’ll find these agreements in 
 
 ## Core agreements {#core-agreements}
 
-- **Circle members are chosen by the person at the centre.** It’s the *person’s* circle.
+- **Circle members are chosen by the person at the center.** It’s the *person’s* circle.
 - **Conversations at the speed of trust.**
 - **Make and keep agreements on ‘major safeties’** in the work we are doing together.
 - **Respect confidentiality.**

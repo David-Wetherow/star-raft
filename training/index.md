@@ -31,7 +31,7 @@ We’ve offered the Star Raft as a live series several times - for example, *The
 
 ## Who each session is for {#who}
 
-| | Person at the centre | Family | Community partners | Coach / facilitator |
+| | Person at the center | Family | Community partners | Coach / facilitator |
 |---|---|---|---|---|
 | Session 1 | ✓ | ✓ | ✓ | ✓ |
 | Session 2 | ✓ | ✓ | ✓ | ✓ |

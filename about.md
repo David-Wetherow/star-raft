@@ -52,7 +52,7 @@ I’d like to avoid any confusion about what we’re building here, so let me sa
 - ‘Free’ because it’s entirely in our hands to create and sustain, or not.
 - ‘Free’ because everything we need to make this work is actually within reach right now.
 - ‘Free’ because it exists entirely in community space - the space that’s defined only by the movement of our hearts.
-- ‘Free’ because the family’s and the person’s dream is always at the centre.
+- ‘Free’ because the family’s and the person’s dream is always at the center.
 - ‘Free’ so families are free from the requirement to define themselves in catastrophic terms in order to get needed resources. (I’ve described this as a game of ‘competitive misery’.) The psychiatrist Thomas Szasz said, “In the animal world it’s eat or be eaten. In the human world it’s define or be defined.” We are taking back the power of definition.
 
 ## Standing between two maps {#two-maps}

@@ -7,7 +7,7 @@ permalink: /manual/checklists/
 
 ## Meeting supports (Beyond Tokenism)
 
-So that the person at the centre - and every circle member - can take a full part:
+So that the person at the center - and every circle member - can take a full part:
 
 - Accessible materials (large print, colour, Braille, audio).
 - The agenda in advance, and go over it beforehand.

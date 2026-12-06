@@ -28,7 +28,7 @@ A Star Raft circle isn’t a committee of helpers. It’s a crew - creators, inv
 
 - Keep everyone connected - and feeling safe, loved, loving, and engaged.
 - Remember, diversity works. Include young people in the circles - it will change their lives.
-- The circle works for everyone. Take turns being at the centre on occasion.
+- The circle works for everyone. Take turns being at the center on occasion.
 - Keep it warm, welcoming, accessible.
 - Spend some time learning in each meeting. Do a card deck exercise, or watch a short video together.
 - Spend some time reflecting on how we’re doing ‘as a circle’.

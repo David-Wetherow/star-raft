@@ -2,7 +2,7 @@
 layout: teacher
 title: "John O\u2019Brien"
 years: "1946–2025"
-short: "person-centred planning"
+short: "person-centered planning"
 mark: leaf
 order: 3
 links:
@@ -11,7 +11,7 @@ links:
   - title: "John O\u2019Brien\u2019s papers on SlideShare"
     url: "https://www.slideshare.net/johnwobrien"
 ---
-John O’Brien was one of the great thinkers and teachers of person-centred planning. With Connie Lyle O’Brien he described the five valued experiences, and with Marsha Forest and Jack Pearpoint he helped create PATH and MAPS. His writing on citizenship, belonging and ordinary places shaped a generation of this work.
+John O’Brien was one of the great thinkers and teachers of person-centered planning. With Connie Lyle O’Brien he described the five valued experiences, and with Marsha Forest and Jack Pearpoint he helped create PATH and MAPS. His writing on citizenship, belonging and ordinary places shaped a generation of this work.
 
 ## Key work
 

@@ -3,7 +3,7 @@ layout: default
 title: Roles
 permalink: /roles/
 stones:
-  - title: "The person at the centre"
+  - title: "The person at the center"
     sub: "It\u2019s your circle. Your dream sets our course."
     href: "/roles/person-at-center/"
     mark: person
@@ -40,7 +40,7 @@ workbook:
       rows: 1
   checks:
     - k: circle
-      label: "The person at the centre and at least one other person are in the planner"
+      label: "The person at the center and at least one other person are in the planner"
       auto: circle
     - k: dream
       label: "The person's dream is written in the planner"

@@ -18,7 +18,7 @@ On a boat, everyone has a job - and the crew knows it. Here are the jobs in a St
 
 | Who | What it involves |
 |---|---|
-| **The person at the centre** *(Owner)* | Whose circle it is. Chooses who is invited, and their hopes and dreams set the direction. |
+| **The person at the center** *(Owner)* | Whose circle it is. Chooses who is invited, and their hopes and dreams set the direction. |
 | **Organizer** *(Skipper)* | Keeps the overall work of the circle moving, helps others learn each role, and helps the group find agreement when things get hard. |
 | **Gathers the circle** *(Convenor)* | Brings people together, invites new members, and keeps energy and excitement up. |
 | **Planning lead** *(Navigator)* | Leads planning conversations, keeps the big picture and the long haul in view, and tracks progress. |

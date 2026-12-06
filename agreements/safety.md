@@ -12,7 +12,7 @@ stones:
     href: "/roles/nautical/"
     mark: lantern
   - title: "Built-in safety"
-    sub: "a safe place in the centre"
+    sub: "a safe place in the center"
     href: "/metaphor/#safety-measures"
     mark: wave
   - title: "Checklists"
@@ -31,7 +31,7 @@ workbook:
       label: "Hazards we can see up ahead"
       hint: "In the activities, places and plans we’re taking on."
     - k: boundaries
-      label: "Boundaries the person at the centre has set"
+      label: "Boundaries the person at the center has set"
       hint: "Things they have asked us not to do, or to do only in a certain way."
     - k: who
       label: "Who is our safety lead, and who backs them up?"
@@ -41,7 +41,7 @@ workbook:
       rows: 1
   checks:
     - k: talked
-      label: "We talked about safety with the person at the centre first"
+      label: "We talked about safety with the person at the center first"
     - k: agreed
       label: "We wrote down our agreements on ‘major safeties’"
     - k: hazards

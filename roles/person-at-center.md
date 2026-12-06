@@ -1,6 +1,6 @@
 ---
 layout: default
-title: The role of the person at the centre
+title: The role of the person at the center
 permalink: /roles/person-at-center/
 stones:
   - title: "What you do"
@@ -11,12 +11,55 @@ stones:
     sub: "self-determination, with integrity"
     href: "#your-voice"
     mark: sun
+  - title: "Getting to know you"
+    sub: "an orientation for the circle"
+    href: "#workbook"
+    mark: heart
+workbook:
+  title: "Getting to know the person at the center"
+  intro: "Before we plan anything, we listen. Use this to gather what the circle needs to know - ideally with the person, in their words, at the speed of trust. Write only what they are happy for the circle to hold."
+  prompts:
+    - k: name
+      label: "Who are you, and what do you like to be called?"
+      rows: 2
+    - k: gifts
+      label: "Your gifts"
+      hint: "What do people love and admire about you? What do you bring to a room?"
+    - k: to
+      label: "What is important TO you"
+      hint: "The things that make a day good, in your own words."
+    - k: for
+      label: "What is important FOR you"
+      hint: "Health, safety and the supports that matter - held with equal value."
+    - k: voice
+      label: "How you communicate, and how we can listen best"
+      hint: "Words, signs, looks, devices, the people who know you well."
+    - k: people
+      label: "Who is already in your life, and who do you trust?"
+    - k: dream
+      label: "Your hopes and dreams, as you tell them"
+      rows: 4
+  checks:
+    - k: met
+      label: "I have spent time with the person, not just read about them"
+    - k: words
+      label: "I have heard their hopes and dreams in their own words (or in the way they communicate)"
+    - k: voice
+      label: "I know how they communicate, and how to listen well"
+    - k: trust
+      label: "I know who they already know and trust"
+    - k: tofor
+      label: "I can name what is important TO them and what is important FOR them"
+    - k: boundaries
+      label: "I know the boundaries and safety agreements they have set"
+    - k: invited
+      label: "I understand that this is their circle, and that they invited me"
 ---
 This is *your* circle. You choose who’s in it. Your hopes and dreams set the direction. Everyone else is here because you invited them.
 
 ## What you do {#what-you-do}
 
-- **Invite the circle.** The person at the centre invites the circle - not the agency, not the facilitator, and not (with respect) the family.
+- **Invite the circle.** The person at the center invites the circle - not the agency, not the facilitator, and not (with respect) the family.
 - **Share the dream.** Tell us what you hope for. You may invite other people’s dreams for you, too - and you get to say which of them go on your PATH.
 - **Introduce people whom you know and trust,** and who know and trust you.
 - **Invite people into collaboration.**
@@ -27,6 +70,6 @@ This is *your* circle. You choose who’s in it. Your hopes and dreams set the d
 
 ## Your direction, your voice {#your-voice}
 
-Direction is defined by the person at the centre. That doesn’t mean everyone will agree to everything. Other members may say, “We understand, but we can’t figure out how to do this yet.” Or, honestly, “We won’t help you do that.” That’s part of the deal, and it’s part of what makes the circle trustworthy.
+Direction is defined by the person at the center. That doesn’t mean everyone will agree to everything. Other members may say, “We understand, but we can’t figure out how to do this yet.” Or, honestly, “We won’t help you do that.” That’s part of the deal, and it’s part of what makes the circle trustworthy.
 
 When communication is difficult, the circle works hard to support your voice - through supported decision-making, informed choice, and real respect for your rights. Self-determination, with integrity.

@@ -4,7 +4,7 @@ title: A nautical metaphor
 permalink: /metaphor/
 stones:
   - title: "Built-in safety"
-    sub: "a safe place in the centre"
+    sub: "a safe place in the center"
     href: "#safety-measures"
     mark: lantern
   - title: "Traditions"
@@ -32,12 +32,12 @@ On the water, when boats ‘raft up’, they tie alongside one another to make a
 
 ## Built-in safety measures {#safety-measures}
 
-- There’s a safe place in the centre.
+- There’s a safe place in the center.
 - There’s safety and stability when the wind shifts (when there’s turbulence).
 - It’s safe when someone isn’t firmly grounded.
 - It’s safe when someone loses their anchor.
 - People can see, support and encourage one another.
-- People feel accountable to the person at the centre, and to each other.
+- People feel accountable to the person at the center, and to each other.
 
 ## Nautical traditions {#traditions}
 

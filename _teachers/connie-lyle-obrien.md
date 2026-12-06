@@ -2,7 +2,7 @@
 layout: teacher
 title: "Connie Lyle O\u2019Brien"
 years: ""
-short: "person-centred planning"
+short: "person-centered planning"
 mark: leaf
 order: 4
 links:
@@ -13,7 +13,7 @@ Connie Lyle O’Brien worked alongside John O’Brien for decades, writing, teac
 
 ## Key work
 
-The five valued experiences; writing and teaching on person-centred planning.
+The five valued experiences; writing and teaching on person-centered planning.
 
 ## What David learned
 

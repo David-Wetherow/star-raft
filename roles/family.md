@@ -19,7 +19,7 @@ Very often, a Star Raft begins at a family’s kitchen table. The Star Raft does
 - **Follow the Family Pattern.** Instead of ‘backing out of the institution’, move forward with the family pattern - the pattern of a good life, for any of us.
 - **Open up the family circle.**
 - **Be willing to share the work.**
-- **Share the dream.** It’s legitimate for people to carry dreams for each other. And the person at the centre decides which of those dreams belong on their PATH.
+- **Share the dream.** It’s legitimate for people to carry dreams for each other. And the person at the center decides which of those dreams belong on their PATH.
 - **Introduce people whom you know and trust,** and who know and trust you.
 - **Invite people into collaboration.**
 - **Be clear about what we’re asking community partners to do.**

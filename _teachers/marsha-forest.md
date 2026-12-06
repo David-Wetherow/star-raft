@@ -9,7 +9,7 @@ links:
   - title: "Who is Marsha Forest? (Inclusion Press)"
     url: "https://inclusion.com/?p=3215"
   - title: "Obituary, June 2000"
-    url: "https://inclusion.com/marsha-forest-centre/marsha-forest-obituary-june-2-2000/"
+    url: "https://inclusion.com/marsha-forest-center/marsha-forest-obituary-june-2-2000/"
 ---
 Marsha Forest was a Toronto educator and a fierce champion of inclusive schools. With Jack Pearpoint and John O’Brien she developed PATH and MAPS, and with Jack she founded Inclusion Press.
 

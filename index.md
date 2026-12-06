@@ -22,7 +22,7 @@ title: Home
       <path d="M35.5 24.5c3.6 6.6 8.2 11.2 14.6 15.6 6.2-4.2 10.8-9 14.4-15.8"/>
       <path d="M50.2 54.6c-3.1 5.6-6.2 10.6-10.4 15.4M50.4 54.8c3.3 5 6.8 9.8 10.8 14.4"/>
     </svg>
-    <span class="hub-title">The person at the centre</span><span class="hub-sub">whose dream sets our course</span></a>
+    <span class="hub-title">The person at the center</span><span class="hub-sub">whose dream sets our course</span></a>
   <a class="boat" style="--i:0" href="{{ '/about/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5c0-4.2 4.1-7.5 9-7.5 4.6 0 7.2 2.4 7 5.8-.2 3.6-4.2 6.2-9 6.2-4.3 0-7-1.8-7-4.5z"/><path d="M8 12.5c1.5-1.2 3.5-1.8 5.5-1.6" opacity=".6"/></svg><span class="boat-title">What it is</span><span class="boat-sub">is &amp; is not</span></a>
   <a class="boat" style="--i:1" href="{{ '/agreements/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="12" r="5"/><circle cx="14.5" cy="12" r="5"/></svg><span class="boat-title">Agreements</span><span class="boat-sub">how we sail together</span></a>
   <a class="boat" style="--i:2" href="{{ '/metaphor/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 14.2c2.8-1.6 6-.9 9-1.4 3-.5 5.2-2.2 8.2-1.7 1.3.2 1.7 1.5.6 2.2-2.1 1.3-5.1 1.2-7.6 2-3 .9-6.3 1.7-9.3.8-1.1-.3-1.3-1.5-.9-1.9z"/><path d="M12.4 12.6c.7-1.7 2-2.9 3.7-3.5"/><path d="M5.5 15.1c2.2.1 4.4-.4 6.4-.9" opacity=".6"/></svg><span class="boat-title">Metaphor</span><span class="boat-sub">rafting up</span></a>
@@ -34,13 +34,13 @@ title: Home
 </nav>
 
 <script>if(/boats=bows-in/.test(location.search))document.querySelector(".raft").classList.remove("sterns-in")</script>
-<p class="raft-caption">When boats ‘raft up’ on the lake, they tie alongside one another - one boat at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the centre when the wind shifts. Pick a boat, and come aboard.</p>
+<p class="raft-caption">When boats ‘raft up’ on the lake, they tie alongside one another - one boat at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when the wind shifts. Pick a boat, and come aboard.</p>
 
 ## Why I call it a Star Raft
 
 The Star Raft is a method for gathering an enduring circle of support, connection and creative action around one person - or one person and their family - one small step at a time.
 
-It grows out of a lifetime of learning from people who built circles of support, from person-centred planning (PATH in particular), and from the families and friends who have shown us, over and over, what a good life looks like when it’s rich in relationships. I’ve tried to gather that learning into a **pattern language**: small, friendly pieces of practice wisdom that you can pick up and use right where you are.
+It grows out of a lifetime of learning from people who built circles of support, from person-centered planning (PATH in particular), and from the families and friends who have shown us, over and over, what a good life looks like when it’s rich in relationships. I’ve tried to gather that learning into a **pattern language**: small, friendly pieces of practice wisdom that you can pick up and use right where you are.
 
 I don’t see the Star Raft as ‘temporary’ - most of us will need allies to be ‘on purpose’ for a lifetime. But it is designed to operate - and in fact to find its greatest strength - at times when the ‘system’ is at its most turbulent, maladaptive, and maddening.
 
@@ -49,6 +49,6 @@ I don’t see the Star Raft as ‘temporary’ - most of us will need allies to 
 The card deck - and the work itself - moves in four directions:
 
 1. **Gather your circle.** Build a conscious, on-purpose circle, one invitation at a time. Start with people whom you already know and trust, and who know and trust you.
-2. **Set a good direction.** It starts (and continues) with a person-centred plan, or simply a good conversation - listening as closely as we possibly can to the hopes and dreams of the person at the centre.
+2. **Set a good direction.** It starts (and continues) with a person-centered plan, or simply a good conversation - listening as closely as we possibly can to the hopes and dreams of the person at the center.
 3. **Take the helm.** Take turns sharing the nautical roles, so the work is carried by many hands and nobody has to be the hero.
 4. **Stay the course!** Keep up momentum, survive a day in the doldrums, and work to ensure continuity as people come and go.
