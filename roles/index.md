@@ -6,7 +6,7 @@ stones:
   - title: "The person at the centre"
     sub: "It\u2019s your circle. Your dream sets our course."
     href: "/roles/person-at-center/"
-    mark: ring
+    mark: person
   - title: "Family members"
     sub: "Opening up the family circle, and sharing the work."
     href: "/roles/family/"

@@ -216,3 +216,18 @@ h2[id] { scroll-margin-top: 1.2rem; }
 .boat[style*="--i:1"], .boat[style*="--i:7"] { --dy: 3.2cqw; }
 .boat[style*="--i:3"], .boat[style*="--i:5"] { --dy: -3.2cqw; }
 .boat:hover, .boat:focus-visible { transform: translate(-50%, -50%) rotate(var(--angle)) translateX(37cqw) rotate(calc(-1 * var(--angle))) translateY(var(--dy, 0cqw)) scale(1.06); }
+/* the person at the centre: same quiet ink-and-paper as the boats, a red figure, still a circle */
+.hub { background: var(--paper); color: var(--ink); border: 1.8px solid var(--ink); box-shadow: none; }
+.hub::before { content: ""; position: absolute; inset: 1.1cqw; border: 1px solid var(--ink); opacity: .18; border-radius: inherit; pointer-events: none; }
+.hub-art { stroke: var(--red); }
+.hub-art .tiny-star { fill: var(--red); }
+.hub-sub { color: var(--muted); opacity: 1; }
+.hub:hover, .hub:focus-visible { background: var(--ink); color: var(--paper); }
+.hub:hover .hub-art, .hub:focus-visible .hub-art { stroke: #e8a093; }
+.hub:hover .hub-art .tiny-star { fill: #e8a093; }
+.hub:hover .hub-sub, .hub:focus-visible .hub-sub { color: #cfc6b8; }
+.pebble-item.is-person .pebble { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+.pebble-item.is-person .pebble::before { display: block; border-radius: 50%; inset: 6px; }
+.pebble-item.is-person .mark { color: var(--red); }
+.pebble-item.is-person:hover .pebble { background: var(--ink); color: var(--paper); }
+.pebble-item.is-person:hover .mark { color: #e8a093; }
