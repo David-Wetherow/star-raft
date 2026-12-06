@@ -620,3 +620,8 @@ nav.topnav a.stepdot.started, nav.topnav a.stepdot.done { border-bottom-color: v
 .raft.animate .boat { animation: raft-boat-in .7s cubic-bezier(.2,.7,.3,1) both; animation-delay: calc(.55s + var(--i) * .28s); }
 .raft-wrap.animate .side { animation: raft-fade-in .8s ease-out 2.9s both; }
 @media (prefers-reduced-motion: reduce) { .raft.animate .hub, .raft.animate .raft-water, .raft.animate .boat, .raft-wrap.animate .side { animation: none; } }
+.home-whole { max-width: 40rem; margin: 1.6rem auto 1.2rem; text-align: center; border: 1.2px solid var(--ink); border-radius: 1rem .8rem .9rem .85rem; padding: .9rem 1.2rem 1rem; background: rgba(255,255,255,.35); }
+.home-whole .more-head { margin: 0 0 .2rem; }
+.home-whole .more-hint { margin: 0 0 .7rem; }
+.home-whole-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.home-whole .whole-note { justify-content: center; margin: .6rem 0 0; }

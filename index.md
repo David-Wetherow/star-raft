@@ -53,6 +53,16 @@ title: Home
     try { if (sessionStorage.getItem('sr-rafted')) return; sessionStorage.setItem('sr-rafted', '1'); } catch (e) {}
     w.classList.add('animate'); r.classList.add('animate'); })();
 </script>
+<div class="home-whole">
+  <p class="more-head">Your circle’s plan</p>
+  <p class="more-hint">Bring it to each meeting: print or download every form and checklist as one document, or open a saved plan to update the whole site.</p>
+  <div class="home-whole-btns">
+    <button type="button" class="btn" data-whole="print">Print the whole plan</button>
+    <button type="button" class="btn" data-whole="download">Download it</button>
+    <label class="btn file-btn">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label>
+  </div>
+  <p class="whole-note" aria-live="polite"></p>
+</div>
 <p class="raft-caption">When boats ‘raft up’ on the lake, they tie alongside one another - one boat at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when the wind shifts. Pick a boat, and come aboard.</p>
 
 ## Why I call it a Star Raft
