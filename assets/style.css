@@ -80,15 +80,15 @@ ol.steps li { margin-bottom: .8rem; }
 .raft-water { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .rake { fill: none; stroke: var(--stone); stroke-width: .22; opacity: .55; }
 .rake.inner { opacity: .4; }
-.thread { fill: none; stroke: var(--ink); stroke-width: .3; stroke-dasharray: .9 1.3; opacity: .65; }
+.thread { fill: none; stroke: var(--ink); stroke-width: .3; stroke-dasharray: .9 1.3; opacity: .5; }
 .anchor-line { fill: none; stroke: var(--ink); stroke-width: .28; opacity: .55; stroke-linecap: round; }
 .hub, .boat { position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; text-decoration: none; transition: transform .35s ease, background .35s ease, color .35s ease; }
 .hub { width: 31cqw; height: 31cqw; transform: translate(-50%, -50%) rotate(-2deg); z-index: 2; color: var(--paper);
   background: var(--red); border-radius: 49% 51% 47% 53% / 52% 48% 52% 48%;
   box-shadow: inset 0 0 0 .5cqw rgba(0,0,0,.08), 0 1.2cqw 2.4cqw -1cqw rgba(60,20,10,.35); }
-.hub-art { width: 15cqw; height: 15cqw; margin-top: -1cqw; fill: none; stroke: var(--paper); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hub-figs { opacity: .9; stroke-width: 1.3; }
+.hub-art { width: 15cqw; height: 15cqw; margin-top: -1.5cqw; fill: none; stroke: var(--paper); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.hub-art .tiny-star { stroke-width: 1.6; fill: var(--paper); opacity: .9; }
 .hub-title { font: 700 clamp(11px, 2.85cqw, 18px)/1.15 var(--serif-head); padding: 0 3cqw; margin-top: .3cqw; }
 .hub-sub { font: italic clamp(9px, 1.9cqw, 13px)/1.25 var(--serif-body); opacity: .85; padding: 0 4cqw; margin-top: .4cqw; }
 .boat { --angle: calc(var(--i) * 45deg - 90deg); width: 20.5cqw; height: 20.5cqw; z-index: 1;
@@ -107,6 +107,6 @@ ol.steps li { margin-bottom: .8rem; }
 .boat:hover .boat-sub, .boat:focus-visible .boat-sub { color: #cfc6b8; }
 .hub:hover, .hub:focus-visible { transform: translate(-50%, -50%) rotate(0deg) scale(1.03); }
 .boat:focus-visible, .hub:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-@media (max-width: 480px) { .boat-sub, .hub-sub { display: none; } .hub-art { width: 13cqw; height: 13cqw; } }
+@media (max-width: 480px) { .boat-sub, .hub-sub { display: none; } }
 .raft-caption { text-align: center; color: var(--ink-soft); font-style: italic; font-size: 1rem; max-width: 560px; margin: 0 auto 1.5rem; }
 @media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 1.9rem; } .home-intro h1 { font-size: 2.2rem; } .site-header .wrap { justify-content: center; } nav:not(.raft) { justify-content: center; } }

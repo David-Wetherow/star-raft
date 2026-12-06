@@ -11,27 +11,16 @@ title: Home
   <svg class="raft-water" viewBox="0 0 100 100" aria-hidden="true">
     <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter></defs>
     <g filter="url(#rough)">
-    <circle class="rake" cx="50" cy="50" r="44.5"/>
-    <circle class="rake" cx="50" cy="50" r="46.5"/>
-    <circle class="rake" cx="50" cy="50" r="48.5"/>
-    <circle class="rake" cx="50" cy="50" r="50.5"/>
-    <circle class="rake inner" cx="50" cy="50" r="19"/>
-    <circle class="rake inner" cx="50" cy="50" r="21"/>
     <circle class="thread" cx="50" cy="50" r="37"/>
-    <path class="anchor-line" d="M50 50 Q48.80 31.50 50.00 13.00"/>
-    <path class="anchor-line" d="M50 50 Q63.93 37.77 76.16 23.84"/>
-    <path class="anchor-line" d="M50 50 Q68.50 48.80 87.00 50.00"/>
-    <path class="anchor-line" d="M50 50 Q62.23 63.93 76.16 76.16"/>
-    <path class="anchor-line" d="M50 50 Q51.20 68.50 50.00 87.00"/>
-    <path class="anchor-line" d="M50 50 Q36.07 62.23 23.84 76.16"/>
-    <path class="anchor-line" d="M50 50 Q31.50 51.20 13.00 50.00"/>
-    <path class="anchor-line" d="M50 50 Q37.77 36.07 23.84 23.84"/>
     </g>
   </svg>
   <a class="hub" href="{{ '/roles/person-at-center/' | relative_url }}">
     <svg class="hub-art" viewBox="0 0 100 100" aria-hidden="true">
-      <g class="hub-figs"><g transform="translate(50.0 21.0)"><circle cy="-5" r="2.4"/><path d="M0 -2.6v6M0 3.4l-2.8 4.6M0 3.4l2.8 4.6M-6 0.4l6 -1.4 6 1.4"/></g><g transform="translate(70.5 29.5)"><circle cy="-5" r="2.4"/><path d="M0 -2.6v6M0 3.4l-2.8 4.6M0 3.4l2.8 4.6M-6 0.4l6 -1.4 6 1.4"/></g><g transform="translate(79.0 50.0)"><circle cy="-5" r="2.4"/><path d="M0 -2.6v6M0 3.4l-2.8 4.6M0 3.4l2.8 4.6M-6 0.4l6 -1.4 6 1.4"/></g><g transform="translate(70.5 70.5)"><circle cy="-5" r="2.4"/><path d="M0 -2.6v6M0 3.4l-2.8 4.6M0 3.4l2.8 4.6M-6 0.4l6 -1.4 6 1.4"/></g><g transform="translate(50.0 79.0)"><circle cy="-5" r="2.4"/><path d="M0 -2.6v6M0 3.4l-2.8 4.6M0 3.4l2.8 4.6M-6 0.4l6 -1.4 6 1.4"/></g><g transform="translate(29.5 70.5)"><circle cy="-5" r="2.4"/><path d="M0 -2.6v6M0 3.4l-2.8 4.6M0 3.4l2.8 4.6M-6 0.4l6 -1.4 6 1.4"/></g><g transform="translate(21.0 50.0)"><circle cy="-5" r="2.4"/><path d="M0 -2.6v6M0 3.4l-2.8 4.6M0 3.4l2.8 4.6M-6 0.4l6 -1.4 6 1.4"/></g><g transform="translate(29.5 29.5)"><circle cy="-5" r="2.4"/><path d="M0 -2.6v6M0 3.4l-2.8 4.6M0 3.4l2.8 4.6M-6 0.4l6 -1.4 6 1.4"/></g></g>
-      <path class="hub-star-path" d="M50 34 l4.3 9.6 10.4 1-7.9 6.9 2.4 10.2-9.2-5.4-9 5.5 2.2-10.3-7.9-6.8 10.4-1.1z"/>
+      <path class="tiny-star" d="M50 3.5l1.9 4.3 4.6.4-3.5 3 1.1 4.5-4.1-2.4-4 2.4 1-4.5-3.5-3 4.6-.5z"/>
+      <path d="M50.2 22.6c4.3-.3 7.5 3 7.4 7.2-.1 4.4-3.5 7.5-7.7 7.4-4.2-.1-7.2-3.5-7-7.6.2-3.8 3.1-6.8 7.3-7z"/>
+      <path d="M50.4 37.6c-.5 5.6-.9 11.2-.2 17.2"/>
+      <path d="M35.5 24.5c3.6 6.6 8.2 11.2 14.6 15.6 6.2-4.2 10.8-9 14.4-15.8"/>
+      <path d="M50.2 54.6c-3.1 5.6-6.2 10.6-10.4 15.4M50.4 54.8c3.3 5 6.8 9.8 10.8 14.4"/>
     </svg>
     <span class="hub-title">The person at the centre</span><span class="hub-sub">whose dream sets our course</span></a>
   <a class="boat" style="--i:0" href="{{ '/about/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5c0-4.2 4.1-7.5 9-7.5 4.6 0 7.2 2.4 7 5.8-.2 3.6-4.2 6.2-9 6.2-4.3 0-7-1.8-7-4.5z"/><path d="M8 12.5c1.5-1.2 3.5-1.8 5.5-1.6" opacity=".6"/></svg><span class="boat-title">What it is</span><span class="boat-sub">is &amp; is not</span></a>
