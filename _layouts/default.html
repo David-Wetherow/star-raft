@@ -14,13 +14,24 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="{{ '/' | relative_url }}"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="ring" cx="12" cy="12" r="6.6"/><g transform="rotate(0 12 12)"><path d="M12 1.6c1.2 1.3 1.8 2.9 1.8 4.6 0 1.6-.6 2.6-1.8 2.6s-1.8-1-1.8-2.6c0-1.7.6-3.3 1.8-4.6z"/></g><g transform="rotate(60 12 12)"><path d="M12 1.6c1.2 1.3 1.8 2.9 1.8 4.6 0 1.6-.6 2.6-1.8 2.6s-1.8-1-1.8-2.6c0-1.7.6-3.3 1.8-4.6z"/></g><g transform="rotate(120 12 12)"><path d="M12 1.6c1.2 1.3 1.8 2.9 1.8 4.6 0 1.6-.6 2.6-1.8 2.6s-1.8-1-1.8-2.6c0-1.7.6-3.3 1.8-4.6z"/></g><g transform="rotate(180 12 12)"><path d="M12 1.6c1.2 1.3 1.8 2.9 1.8 4.6 0 1.6-.6 2.6-1.8 2.6s-1.8-1-1.8-2.6c0-1.7.6-3.3 1.8-4.6z"/></g><g transform="rotate(240 12 12)"><path d="M12 1.6c1.2 1.3 1.8 2.9 1.8 4.6 0 1.6-.6 2.6-1.8 2.6s-1.8-1-1.8-2.6c0-1.7.6-3.3 1.8-4.6z"/></g><g transform="rotate(300 12 12)"><path d="M12 1.6c1.2 1.3 1.8 2.9 1.8 4.6 0 1.6-.6 2.6-1.8 2.6s-1.8-1-1.8-2.6c0-1.7.6-3.3 1.8-4.6z"/></g><circle class="s" cx="12" cy="12" r="1.9"/></svg></span><span class="brand-name">{{ site.title }}</span></a>
-      <nav>
-        {% for item in site.nav %}
-          {% assign active = false %}
-          {% if item.url == '/' and page.url == '/' %}{% assign active = true %}
-          {% elsif item.url != '/' and page.url contains item.url %}{% assign active = true %}{% endif %}
-          <a href="{{ item.url | relative_url }}"{% if active %} class="active"{% endif %}>{{ item.title }}</a>
-        {% endfor %}
+      <nav class="topnav" aria-label="Main">
+        {% for item in site.nav %}{% if item.top %}
+          <a class="topnav-link{% if page.url contains item.url %} active{% endif %}" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+        {% endif %}{% endfor %}
+        <details class="more">
+          <summary><span class="more-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="more-label">More</span></summary>
+          <div class="more-panel">
+            <a class="more-home{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Home: the raft</a>
+            {% for g in site.nav_groups %}
+            <div class="more-group">
+              <p class="more-head">{{ g }}</p>
+              {% for item in site.nav %}{% if item.group == g %}
+                <a{% if page.url contains item.url %} class="active"{% endif %} href="{{ item.url | relative_url }}">{{ item.title }}</a>
+              {% endif %}{% endfor %}
+            </div>
+            {% endfor %}
+          </div>
+        </details>
       </nav>
     </div>
   </header>
@@ -39,6 +50,7 @@
       <p class="draft">This site is a work in progress - like any good circle.</p>
     </div>
   </footer>
+  <script>document.addEventListener('click',function(e){var d=document.querySelector('details.more');if(d&&d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'){var d=document.querySelector('details.more');if(d)d.open=false}});</script>
   <script src="{{ '/assets/progress.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script src="{{ '/assets/listen.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>

@@ -16,27 +16,45 @@ nav:
     url: /
   - title: What it is
     url: /about/
+    group: The method
+    top: true
   - title: Agreements
     url: /agreements/
+    group: The method
   - title: Metaphor
     url: /metaphor/
+    group: The method
   - title: Roles
     url: /roles/
+    group: The method
   - title: Planning & PATH
     url: /planning/
-  - title: Planner
-    url: /planner/
+    group: The method
   - title: Card deck
     url: /card-deck/
+    group: The method
+  - title: Planner
+    url: /planner/
+    group: Doing it
+    top: true
   - title: Training
     url: /training/
+    group: Doing it
+    top: true
   - title: Manual
     url: /manual/
+    group: Doing it
   - title: Stories
     url: /stories/
+    group: Roots
+    top: true
   - title: Philosophy
     url: /philosophy/
-  - title: Connections
-    url: /connections/
+    group: Roots
   - title: Our teachers
     url: /teachers/
+    group: Roots
+  - title: Connections
+    url: /connections/
+    group: Roots
+nav_groups: [The method, Doing it, Roots]
