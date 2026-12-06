@@ -625,3 +625,8 @@ nav.topnav a.stepdot.started, nav.topnav a.stepdot.done { border-bottom-color: v
 .home-whole .more-hint { margin: 0 0 .7rem; }
 .home-whole-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 .home-whole .whole-note { justify-content: center; margin: .6rem 0 0; }
+.home-whole { max-width: 34rem; margin: 1.2rem auto 1rem; padding: .65rem 1rem .75rem; font-size: .88rem; }
+.home-whole-warn { margin: 0 0 .55rem; line-height: 1.45; color: var(--ink-soft); }
+.home-whole-warn strong { color: var(--ink); }
+.home-whole .btn { font-size: .82rem; padding: .28rem .75rem; }
+.home-whole .whole-note { font-size: .85rem; }

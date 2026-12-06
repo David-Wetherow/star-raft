@@ -3,7 +3,7 @@
 <section class="workbook" data-wb="{{ page.url | relative_url }}" data-total="{{ wb.checks | size }}">
   <h2 id="workbook">{{ wb.title | default: "Your planning" }}</h2>
   {%- if wb.intro %}<p class="hint">{{ wb.intro }}</p>{% endif %}
-  <p class="wb-privacy">Saved only in this browser. Nothing is sent anywhere.</p>
+  <p class="wb-privacy">Nothing is sent anywhere, and the site doesn’t keep it for you: it stays only in this browser. <strong>Download the whole plan at the end of each planning session.</strong></p>
   {%- for p in wb.prompts %}
   <label class="wb-prompt">{{ p.label }}{% if p.hint %}<small>{{ p.hint }}</small>{% endif %}{% if p.type %}<input type="{{ p.type }}" data-wbk="{{ p.k }}"{% if p.plan %} data-plan="{{ p.plan }}"{% endif %}>{% else %}<textarea rows="{{ p.rows | default: 3 }}" data-wbk="{{ p.k }}"{% if p.plan %} data-plan="{{ p.plan }}"{% endif %}></textarea>{% endif %}</label>
   {%- endfor %}

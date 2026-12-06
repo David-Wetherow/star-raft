@@ -54,12 +54,11 @@ title: Home
     w.classList.add('animate'); r.classList.add('animate'); })();
 </script>
 <div class="home-whole">
-  <p class="more-head">Your circle’s plan</p>
-  <p class="more-hint">Bring it to each meeting: print or download every form and checklist as one document, or open a saved plan to update the whole site.</p>
+  <p class="home-whole-warn"><strong>This site doesn’t keep your plan for you.</strong> What you type stays only in this browser, and can be lost. <strong>Download the plan at the end of every planning session</strong>, and open it again at the next one.</p>
   <div class="home-whole-btns">
-    <button type="button" class="btn" data-whole="print">Print the whole plan</button>
-    <button type="button" class="btn" data-whole="download">Download it</button>
+    <button type="button" class="btn" data-whole="download">Download the plan</button>
     <label class="btn file-btn">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label>
+    <button type="button" class="btn" data-whole="print">Print</button>
   </div>
   <p class="whole-note" aria-live="polite"></p>
 </div>
