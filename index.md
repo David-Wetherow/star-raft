@@ -30,14 +30,14 @@ title: Home
       <path d="M50.2 54.6c-3.1 5.6-6.2 10.6-10.4 15.4M50.4 54.8c3.3 5 6.8 9.8 10.8 14.4"/>
     </svg>
     <span class="hub-title">The person at the center</span><span class="hub-sub">start here: gather your circle</span></a>
-  <a class="boat" style="--i:0" href="{{ '/plan/vision/' | relative_url }}">{% include mark.html name="sun" %}<span class="boat-title"><span class="boat-no">1</span>The dream</span><span class="boat-sub">capture the vision</span></a>
-  <a class="boat" style="--i:1" href="{{ '/plan/waypoint/' | relative_url }}">{% include mark.html name="path" %}<span class="boat-title"><span class="boat-no">2</span>A waypoint</span><span class="boat-sub">a positive, possible future</span></a>
-  <a class="boat" style="--i:2" href="{{ '/plan/now/' | relative_url }}">{% include mark.html name="stone" %}<span class="boat-title"><span class="boat-no">3</span>Where we are now</span><span class="boat-sub">capture the now</span></a>
-  <a class="boat" style="--i:3" href="{{ '/plan/circle/' | relative_url }}">{% include mark.html name="people" %}<span class="boat-title"><span class="boat-no">4</span>Who's with us</span><span class="boat-sub">the circle</span></a>
-  <a class="boat" style="--i:4" href="{{ '/plan/enroll/' | relative_url }}">{% include mark.html name="ring" %}<span class="boat-title"><span class="boat-no">5</span>Who to enroll</span><span class="boat-sub">where the gift is mirrored</span></a>
-  <a class="boat" style="--i:5" href="{{ '/plan/stronger/' | relative_url }}">{% include mark.html name="knot" %}<span class="boat-title"><span class="boat-no">6</span>Getting stronger</span><span class="boat-sub">staying on track</span></a>
-  <a class="boat" style="--i:6" href="{{ '/plan/bold-step/' | relative_url }}">{% include mark.html name="wave" %}<span class="boat-title"><span class="boat-no">7</span>A bold step</span><span class="boat-sub">and the next 30 days</span></a>
-  <a class="boat" style="--i:7" href="{{ '/plan/first-steps/' | relative_url }}">{% include mark.html name="lantern" %}<span class="boat-title"><span class="boat-no">8</span>First steps</span><span class="boat-sub">and the next meeting</span></a>
+  <a class="boat" style="--i:0" href="{{ '/plan/vision/' | relative_url }}">{% include mark.html name="sun" %}<span class="boat-no">1</span><span class="boat-title">The dream</span><span class="boat-sub">capture the vision</span></a>
+  <a class="boat" style="--i:1" href="{{ '/plan/waypoint/' | relative_url }}">{% include mark.html name="path" %}<span class="boat-no">2</span><span class="boat-title">A waypoint</span><span class="boat-sub">a positive, possible future</span></a>
+  <a class="boat" style="--i:2" href="{{ '/plan/now/' | relative_url }}">{% include mark.html name="stone" %}<span class="boat-no">3</span><span class="boat-title">Where we are now</span><span class="boat-sub">capture the now</span></a>
+  <a class="boat" style="--i:3" href="{{ '/plan/circle/' | relative_url }}">{% include mark.html name="people" %}<span class="boat-no">4</span><span class="boat-title">Who's with us</span><span class="boat-sub">the circle</span></a>
+  <a class="boat" style="--i:4" href="{{ '/plan/enroll/' | relative_url }}">{% include mark.html name="ring" %}<span class="boat-no">5</span><span class="boat-title">Who to enroll</span><span class="boat-sub">where the gift is mirrored</span></a>
+  <a class="boat" style="--i:5" href="{{ '/plan/stronger/' | relative_url }}">{% include mark.html name="knot" %}<span class="boat-no">6</span><span class="boat-title">Getting stronger</span><span class="boat-sub">staying on track</span></a>
+  <a class="boat" style="--i:6" href="{{ '/plan/bold-step/' | relative_url }}">{% include mark.html name="wave" %}<span class="boat-no">7</span><span class="boat-title">A bold step</span><span class="boat-sub">and the next 30 days</span></a>
+  <a class="boat" style="--i:7" href="{{ '/plan/first-steps/' | relative_url }}">{% include mark.html name="lantern" %}<span class="boat-no">8</span><span class="boat-title">Each person’s step</span><span class="boat-sub">and the next meeting</span></a>
 </nav>
 <nav class="side side-right" aria-label="Learning and roots">
   <a class="tab" href="{{ '/card-deck/' | relative_url }}">{% include mark.html name="cards" %}<span>Card deck</span></a>

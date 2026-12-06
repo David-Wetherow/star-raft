@@ -1,6 +1,6 @@
 ---
 layout: default
-title: First steps and the next meeting
+title: Each person’s step, and the next meeting
 crumb: Step 8
 permalink: /plan/first-steps/
 step: 8
@@ -18,7 +18,7 @@ stones:
   href: /roles/nautical/
   mark: wave
 workbook:
-  title: 'Step 8: First steps and the next meeting'
+  title: 'Step 8: Each person’s step, and the next meeting'
   intro: Anything you write here also fills in the same part of the planner, so you can work step by step or all at once.
   prompts:
   - k: next

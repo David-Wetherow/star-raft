@@ -85,6 +85,7 @@
     if (w.total && done >= w.total) return "done";
     return (done || anyText || w.visited) ? "started" : "";
   }
+  document.querySelectorAll("a.stepdot").forEach(function (a) { var s = status(a.getAttribute("href")); if (s) a.classList.add(s); });
   document.querySelectorAll(".pebble-item[data-progress], a.boat, a.hub").forEach(function (a) {
     var url = a.dataset.progress || a.getAttribute("href");
     if (!url || url.indexOf("#") === 0) return;
@@ -92,6 +93,7 @@
     var dot = document.createElement("span");
     dot.className = "progress-dot" + (s ? " " + s : "");
     dot.setAttribute("aria-hidden", "true");
+    var no = a.querySelector(".boat-no"); if (no) { dot.textContent = no.textContent; dot.classList.add("numbered"); }
     dot.title = s === "done" ? "Done" : s === "started" ? "Started" : "Not started";
     (a.querySelector(".pebble") || a).appendChild(dot);
     if (s) a.setAttribute("aria-label", (a.textContent.trim().split("\n")[0]) + (s === "done" ? " (done)" : " (started)"));

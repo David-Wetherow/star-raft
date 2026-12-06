@@ -541,3 +541,57 @@ nav.side a.tab { border-bottom: 1.4px solid var(--ink); padding: .6rem 1rem; col
 nav.side a.tab:hover, nav.side a.tab:focus-visible { color: var(--paper); border-bottom-color: var(--ink); }
 @media (max-width: 900px) { nav.side { justify-content: flex-start; } nav.side a.tab { padding: .5rem .8rem; } }
 .raft-wrap + .raft-caption { margin-top: 1.4rem; }
+.pebble-item:not(.is-person) .pebble .mark { right: 22%; width: 1.45rem; height: 1.45rem; }
+.pebble-item:not(.is-person) .pebble, .pebble-item:nth-child(n):not(.is-person) .pebble { padding: .8rem 5.4rem .8rem 2rem !important; }
+@media (max-width: 600px) { .pebble-item:not(.is-person) .pebble, .pebble-item:nth-child(n):not(.is-person) .pebble { padding: .7rem 4.9rem .7rem 2rem !important; } }
+.raft.sterns-in .boat > .mark { width: 3.8cqw; height: 3.8cqw; transform: translate(-50%, -50%) translate(calc(cos(var(--angle)) * 6.2cqw), calc(sin(var(--angle)) * 6.2cqw)); }
+.raft.sterns-in .boat > .boat-title, .raft.sterns-in .boat > .boat-sub { left: calc(cos(var(--angle)) * -3.4cqw); top: calc(sin(var(--angle)) * -3.4cqw); }
+.raft.sterns-in .boat-title { font-size: clamp(9px, 2.05cqw, 14px); }
+.raft.sterns-in .boat-sub { font-size: clamp(7.5px, 1.3cqw, 10px); }
+.raft.sterns-in .boat[style*="--i:0"], .raft.sterns-in .boat[style*="--i:4"] { width: 10.5cqw; }
+.raft.sterns-in .boat[style*="--i:2"], .raft.sterns-in .boat[style*="--i:6"] { width: 15cqw; }
+.raft.sterns-in .boat[style*="--i:1"], .raft.sterns-in .boat[style*="--i:3"], .raft.sterns-in .boat[style*="--i:5"], .raft.sterns-in .boat[style*="--i:7"] { width: 11cqw; }
+.raft.sterns-in .boat[style*="--i:1"], .raft.sterns-in .boat[style*="--i:3"], .raft.sterns-in .boat[style*="--i:5"], .raft.sterns-in .boat[style*="--i:7"] { width: 9.6cqw; }
+.raft.sterns-in .boat[style*="--i:1"]::after, .raft.sterns-in .boat[style*="--i:3"]::after, .raft.sterns-in .boat[style*="--i:5"]::after, .raft.sterns-in .boat[style*="--i:7"]::after { height: 21cqw !important; }
+@media (max-width: 480px) { .raft.sterns-in .boat-title { font-size: clamp(8px, 2.05cqw, 14px); letter-spacing: -.01em; } }
+
+/* ---------- Top bar: name + breadcrumb, then the eight steps as small circles, then More ---------- */
+.stepstrip { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: .3rem; position: relative; }
+.stepstrip::before { content: ""; position: absolute; left: .6rem; right: .6rem; top: 50%; border-top: 1px dashed var(--stone); z-index: -1; }
+.stepdot { display: grid; place-items: center; width: 1.55rem; height: 1.55rem; border-radius: 50%; border: 1.3px solid var(--ink);
+  background: var(--paper); color: var(--ink); font: 700 .75rem/1 var(--serif-head); text-decoration: none !important; padding: 0 !important; }
+nav.topnav a.stepdot { border-bottom: 1.3px solid var(--ink); }
+.stepdot.started { background: linear-gradient(90deg, rgba(168,38,27,.22) 50%, var(--paper) 50%); border-color: var(--red); }
+.stepdot.done { background: var(--red); color: var(--paper); border-color: var(--red); }
+nav.topnav a.stepdot.started, nav.topnav a.stepdot.done { border-bottom-color: var(--red); }
+.stepdot.current { outline: 2px solid var(--red); outline-offset: 2px; }
+.stepdot:hover { background: var(--ink); color: var(--paper); }
+@media (max-width: 600px) { .brand-name { display: none; } .stepdot { width: 1.4rem; height: 1.4rem; font-size: .7rem; } .stepstrip { gap: .2rem; } }
+
+/* ---------- Home: numbers ride at the stern, by the check circle ---------- */
+.raft.sterns-in .boat .boat-no { position: absolute; left: 50%; top: 50%; margin: 0; font-size: clamp(9px, 1.9cqw, 13px);
+  transform: translate(-50%, -50%) translate(calc(cos(var(--angle)) * -9.6cqw), calc(sin(var(--angle)) * -9.6cqw)); }
+
+/* ---------- Home: side tabs spread out alongside the raft ---------- */
+@media (min-width: 901px) {
+  .side { align-self: center; height: 74%; justify-content: space-between; }
+}
+/* the step number lives inside the check circle at the stern */
+.raft.sterns-in .boat .boat-no { display: none; }
+.raft.sterns-in .boat .progress-dot.numbered { width: 3.1cqw; height: 3.1cqw; display: grid; place-items: center; color: var(--red);
+  font: 700 clamp(8px, 1.75cqw, 12px)/1 var(--serif-head); border-color: var(--red);
+  transform: rotate(var(--angle)) translateX(-10.2cqw) translate(-50%, -50%) rotate(calc(-1 * var(--angle))); }
+.raft.sterns-in .boat .progress-dot.numbered.started { background: linear-gradient(90deg, rgba(168,38,27,.25) 50%, var(--paper) 50%); }
+.raft.sterns-in .boat .progress-dot.numbered.done { color: var(--paper); }
+.raft.sterns-in .boat .progress-dot.numbered.done::after { display: none; }
+.raft.sterns-in .boat:hover .progress-dot.numbered { background: var(--paper); }
+/* side tabs spread to span most of the raft's height */
+@media (min-width: 901px) {
+  .raft-wrap { --raftw: clamp(320px, min(600px, calc(100svh - 7.5rem), calc(100vw - 27rem)), 600px); }
+  .side { height: calc(var(--raftw) * .7); }
+}
+.raft.sterns-in .boat .progress-dot.numbered { transform-origin: 50% 50%; transform: translate(-50%, -50%);
+  left: calc(50% + cos(var(--angle)) * -10.2cqw); top: calc(50% + sin(var(--angle)) * -10.2cqw); }
+@media (min-width: 901px) { nav.side { justify-content: space-between; } }
+.raft.sterns-in .boat > .boat-title, .raft.sterns-in .boat > .boat-sub { left: calc(cos(var(--angle)) * -1.4cqw); top: calc(sin(var(--angle)) * -1.4cqw); }
+.raft.sterns-in .boat .progress-dot.numbered { left: calc(50% + cos(var(--angle)) * -10.7cqw); top: calc(50% + sin(var(--angle)) * -10.7cqw); width: 2.9cqw; height: 2.9cqw; }

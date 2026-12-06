@@ -32,7 +32,7 @@ stones:
   sub: big progress, small steps
   href: /plan/bold-step/
   mark: wave
-- title: 8. First steps and the next meeting
+- title: 8. Each person’s step, and the next meeting
   sub: each of us, and when
   href: /plan/first-steps/
   mark: lantern

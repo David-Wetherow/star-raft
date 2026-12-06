@@ -17,7 +17,6 @@ nav:
   - title: What it is
     url: /about/
     group: The method
-    top: true
   - title: Agreements
     url: /agreements/
     group: The method
@@ -39,18 +38,15 @@ nav:
   - title: Planner
     url: /planner/
     group: Doing it
-    top: true
   - title: Training
     url: /training/
     group: Doing it
-    top: true
   - title: Manual
     url: /manual/
     group: Doing it
   - title: Stories
     url: /stories/
     group: Roots
-    top: true
   - title: Philosophy
     url: /philosophy/
     group: Roots

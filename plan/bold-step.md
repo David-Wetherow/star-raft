@@ -40,4 +40,4 @@ Identify **at least one bold step** - something that would make a real differenc
 
 Then identify **what we can accomplish in the next 30 days.** Small steps, done, are worth more than big plans, waiting. Don't start anything we can't support.
 
-<p class="step-nav">[← Step 6: What do we need to get stronger?]({{ '/plan/stronger/' | relative_url }}) &nbsp;·&nbsp; [Step 8: First steps and the next meeting →]({{ '/plan/first-steps/' | relative_url }})</p>
+<p class="step-nav">[← Step 6: What do we need to get stronger?]({{ '/plan/stronger/' | relative_url }}) &nbsp;·&nbsp; [Step 8: Each person’s step, and the next meeting →]({{ '/plan/first-steps/' | relative_url }})</p>
