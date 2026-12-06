@@ -81,14 +81,14 @@
       {%- endif %}
     </section>
     {% include listen.html %}
-    {%- assign pages_below = true -%}{%- if pages_top or page.stones == nil -%}{%- assign pages_below = false -%}{%- endif -%}
+    {%- assign pages_below = true -%}{%- if pages_top -%}{%- assign pages_below = false -%}{%- endif -%}
     {% include stones.html mode="quick" pages_below=pages_below %}
     {%- if pages_top %}{% include stones.html mode="pages" %}{% endif %}
     {% include workbook.html %}
     {%- if rest != "" %}
     <div class="page-rest">{{ rest }}</div>
     {%- endif %}
-    {%- unless pages_top %}{% include stones.html mode="pages" heading="Where to go from here" %}{% endunless %}
+    {%- if pages_top %}{% include stones.html mode="none" %}<div class="stones stones-home">{% include stones.html mode="homeonly" %}</div>{% else %}{% include stones.html mode="pages" heading="Where to go from here" home=true %}{% endif %}
     {% include stepnav.html where="bottom" %}
   {%- endif %}
   </main>

@@ -5,7 +5,9 @@
 {%- endcomment -%}
 {%- assign items = page.stones -%}
 {%- if page.stones_collection -%}{%- assign items = site[page.stones_collection] | sort: "order" -%}{%- endif -%}
-{%- if include.mode == "quick" -%}
+{%- if include.mode == "homeonly" -%}{% include onward.html %}
+{%- elsif include.mode == "none" -%}
+{%- elsif include.mode == "quick" -%}
   {%- assign nq = 0 -%}
   {%- for s in page.stones -%}{%- assign c0 = s.href | slice: 0 -%}{%- if c0 == "#" -%}{%- assign nq = nq | plus: 1 -%}{%- endif -%}{%- endfor -%}
   {%- if nq > 0 or page.workbook or include.pages_below -%}
@@ -21,7 +23,7 @@
 {%- else -%}
 {%- assign np = 0 -%}
 {%- for s in items -%}{%- if page.stones_collection -%}{%- assign np = np | plus: 1 -%}{%- else -%}{%- assign c0 = s.href | slice: 0 -%}{%- if c0 != "#" -%}{%- assign np = np | plus: 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}
-{%- if np > 0 -%}
+{%- if np > 0 or include.home or page.no_story != true and items.size > 0 -%}
 {%- if include.heading %}<h2 class="stones-head" id="where-next">{{ include.heading }}</h2>{% endif %}
 <div class="stones" role="navigation" aria-label="{{ include.heading | default: 'Pages' }}">
 {%- for s in items %}
@@ -45,6 +47,8 @@
     <span class="pebble-note">from David, coming soon</span>
   </a>
 {%- endunless %}
+{%- if include.home %}{% include onward.html %}
+{%- endif %}
 </div>
 {%- endif -%}
 {%- endif -%}

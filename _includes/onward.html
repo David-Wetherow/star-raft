@@ -1,0 +1,17 @@
+{%- comment -%} One step back up, and home to the raft {%- endcomment -%}
+  {%- assign segs = page.url | split: "/" -%}
+  {%- if segs.size > 2 -%}
+    {%- assign up = "" -%}{%- for sg in segs -%}{%- if forloop.last -%}{%- break -%}{%- endif -%}{%- if sg != "" -%}{%- assign up = up | append: "/" | append: sg -%}{%- endif -%}{%- endfor -%}
+    {%- assign up = up | append: "/" -%}
+    {%- assign upp = site.pages | where: "url", up | first -%}
+    {%- if upp %}
+  <a class="pebble-item is-up" href="{{ up | relative_url }}">
+    <span class="pebble">{% include mark.html name=upp.mark %}<span class="pebble-title">{{ upp.crumb | default: upp.title }}</span></span>
+    <span class="pebble-note">one step back</span>
+  </a>
+    {%- endif -%}
+  {%- endif %}
+  <a class="pebble-item is-home" href="{{ '/' | relative_url }}">
+    <span class="pebble">{% include mark.html name="ring" %}<span class="pebble-title">The planning raft</span></span>
+    <span class="pebble-note">back to the start</span>
+  </a>

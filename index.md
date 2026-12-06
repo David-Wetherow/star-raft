@@ -63,7 +63,7 @@ title: Home
   <p class="whole-note" aria-live="polite"></p>
   <details class="store-more"><summary>Where is my plan kept while I work?</summary>{% include store-choice.html %}</details>
 </div>
-<p class="raft-caption">When boats ‘raft up’ on the lake, they tie alongside one another - one boat at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when the wind shifts. Pick a boat, and come aboard.</p>
+<p class="raft-caption">When boats ‘raft up’ on the lake, they tie alongside one another - one boat at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when the wind shifts. Pick a boat, and come aboard. Or see <a href="{{ '/map/' | relative_url }}">the whole journey on one page</a>.</p>
 
 ## Why I call it a Star Raft
 

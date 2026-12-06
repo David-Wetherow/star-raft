@@ -17,6 +17,9 @@ nav:
   - title: What it is
     url: /about/
     group: The method
+  - title: The whole journey
+    url: /map/
+    group: The method
   - title: Agreements
     url: /agreements/
     group: The method
