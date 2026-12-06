@@ -1,6 +1,6 @@
 ---
 layout: default
-mark: heart
+mark: person
 title: The role of the person at the center
 permalink: /roles/person-at-center/
 stones:
