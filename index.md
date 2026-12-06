@@ -47,6 +47,12 @@ title: Home
 </nav>
 </div>
 
+<script>
+  // The boats raft up in step order: on the first visit in a session, or whenever someone presses the person.
+  (function () { var w = document.querySelector('.raft-wrap'), r = document.querySelector('.raft');
+    try { if (sessionStorage.getItem('sr-rafted')) return; sessionStorage.setItem('sr-rafted', '1'); } catch (e) {}
+    w.classList.add('animate'); r.classList.add('animate'); })();
+</script>
 <p class="raft-caption">When boats ‘raft up’ on the lake, they tie alongside one another - one boat at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when the wind shifts. Pick a boat, and come aboard.</p>
 
 ## Why I call it a Star Raft

@@ -606,3 +606,17 @@ nav.topnav a.stepdot.started, nav.topnav a.stepdot.done { border-bottom-color: v
 .file-btn input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .file-btn { position: relative; cursor: pointer; }
 @media print { .more-whole, .whole-note { display: none !important; } }
+
+/* ---------- Home: the boats raft up around the person, one at a time, in step order ---------- */
+@keyframes raft-hub-in { from { opacity: 0; scale: .85; } to { opacity: 1; scale: 1; } }
+@keyframes raft-boat-in {
+  from { opacity: 0; scale: .7; translate: calc(cos(var(--angle)) * -7cqw) calc(sin(var(--angle)) * -7cqw); }
+  60% { opacity: 1; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+@keyframes raft-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.raft.animate .hub { animation: raft-hub-in .6s ease-out both; }
+.raft.animate .raft-water { animation: raft-fade-in .8s ease-out .2s both; }
+.raft.animate .boat { animation: raft-boat-in .7s cubic-bezier(.2,.7,.3,1) both; animation-delay: calc(.55s + var(--i) * .28s); }
+.raft-wrap.animate .side { animation: raft-fade-in .8s ease-out 2.9s both; }
+@media (prefers-reduced-motion: reduce) { .raft.animate .hub, .raft.animate .raft-water, .raft.animate .boat, .raft-wrap.animate .side { animation: none; } }
