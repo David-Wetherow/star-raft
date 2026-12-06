@@ -1,7 +1,7 @@
 ---
 layout: teacher
 title: "Judith Snow"
-years: "died 2015"
+years: "1949–2015"
 short: "circles of support"
 mark: ring
 order: 0

@@ -1,7 +1,7 @@
 ---
 layout: teacher
 title: "Marsha Forest"
-years: "died 2000"
+years: "1942–2000"
 short: "PATH and MAPS"
 mark: path
 order: 1

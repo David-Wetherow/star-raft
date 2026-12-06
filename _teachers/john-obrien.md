@@ -1,7 +1,7 @@
 ---
 layout: teacher
 title: "John O\u2019Brien"
-years: "died 2025"
+years: "1946–2025"
 short: "person-centred planning"
 mark: leaf
 order: 3

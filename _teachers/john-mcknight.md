@@ -1,7 +1,7 @@
 ---
 layout: teacher
 title: "John McKnight"
-years: "died 2024"
+years: "1931–2024"
 short: "asset-based community development"
 mark: tree
 order: 6

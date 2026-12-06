@@ -1,7 +1,7 @@
 ---
 layout: teacher
 title: "Gunnar and Rosemary Dybwad"
-years: ""
+years: "Gunnar 1909–2001 · Rosemary 1910–1992"
 short: "the parent and self-advocacy movements"
 mark: people
 order: 11
