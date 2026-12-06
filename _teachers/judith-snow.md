@@ -10,6 +10,12 @@ links:
     url: "https://inclusion.com/?p=29439"
   - title: "Judith Snow: writing and videos"
     url: "https://inclusion.com/inclusion-resources/change-makers/judith-snow-writing-videos/judith-snow-on-dreaming-10-2-3/"
+  - title: "Judith Snow (Inclusion Press author page)"
+    url: "https://inclusion.com/authors/judith-snow/"
+  - title: "From Behind the Piano and What's Really Worth Doing, in one book"
+    url: "https://inclusion.com/?p=2095"
+  - title: "Great Questions: writings of Judith Snow"
+    url: "https://inclusion.com/?p=2108"
 ---
 Judith Snow was a Toronto artist, author and advocate whose own circle of friends, the Joshua Committee, became one of the first and best-known circles of support. She spent her life teaching that every person has gifts, and that community is built by welcoming them.
 

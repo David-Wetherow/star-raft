@@ -8,6 +8,12 @@ order: 9
 links:
   - title: "L\u2019Arche International"
     url: "https://www.larche.org/"
+  - title: "Jean Vanier (The Canadian Encyclopedia)"
+    url: "https://www.thecanadianencyclopedia.ca/en/article/jean-vanier-profile"
+  - title: "Jean Vanier (Wikipedia, including the 2020 L'Arche findings)"
+    url: "https://en.wikipedia.org/wiki/Jean_Vanier"
+  - title: "Becoming Human (book)"
+    url: "https://www.dltbooks.com/titles/1316-9780232523362-becoming-human"
 ---
 Jean Vanier founded L’Arche in 1964, a network of communities where people with and without intellectual disabilities share life together. His writing on belonging, ‘liberation, fruitfulness and fecundity’, is part of David’s card deck.
 
