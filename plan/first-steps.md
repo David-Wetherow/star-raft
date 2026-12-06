@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: lantern
 title: Each person’s step, and the next meeting
 crumb: Step 8
 permalink: /plan/first-steps/
@@ -47,4 +48,3 @@ Before we leave, **each person declares their own first step** - out loud, to th
 
 Meet at least once a month, and keep the work going in between. At the next meeting we'll check in on where we thought we'd be by now, celebrate what's done, and adjust our course.
 
-<p class="step-nav">[← Step 7: A bold step, and the next 30 days]({{ '/plan/bold-step/' | relative_url }}) &nbsp;·&nbsp; [Back to the raft →]({{ '/' | relative_url }})</p>

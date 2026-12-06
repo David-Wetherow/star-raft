@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: sun
 title: Capture the vision
 crumb: Step 1
 permalink: /plan/vision/
@@ -56,4 +57,3 @@ The person at the center may invite friends and family to share their hopes and 
 
 When communication is difficult, slow down and pay attention. All behaviour is communication. Lean on trusted communication partners, and be sure the person is finished speaking.
 
-<p class="step-nav">[Step 2: Envision a waypoint →]({{ '/plan/waypoint/' | relative_url }})</p>

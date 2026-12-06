@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: book
 title: Training series
 permalink: /training/
 stones:

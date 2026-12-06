@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: lantern
 title: Safety planning
 permalink: /agreements/safety/
 stones:
@@ -60,7 +61,6 @@ workbook:
     - "Meeting supports checklist"
     - "Built-in safety (the nautical metaphor)"
 ---
-<p class="back"><a href="{{ '/agreements/' | relative_url }}">← Agreements</a></p>
 
 NB I want to distinguish between ‘keeping the person safe’ and ensuring safety *in what we do*. The person’s safety in general may be part of the *Important-For* discussion in PATH; it’s included in the Family Pattern; and it’s part of the broad pattern called *A Good Life*. But it’s not the circle’s role or responsibility to ensure or enforce safety outside the scope of the Star Raft circle’s work.
 

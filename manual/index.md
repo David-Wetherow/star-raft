@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: book
 title: The Star Raft manual
 permalink: /manual/
 stones:

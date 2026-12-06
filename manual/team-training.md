@@ -1,9 +1,9 @@
 ---
 layout: default
+mark: people
 title: Team training
 permalink: /manual/team-training/
 ---
-<p class="back"><a href="{{ '/manual/' | relative_url }}">← The manual</a></p>
 
 For agencies, direct support providers, and any team that wants to support Star Raft circles - without taking them over. The first thing to recognize is that it’s the *person’s* circle, not the agency’s circle.
 

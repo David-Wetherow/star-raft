@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: tree
 title: Honouring our teachers
 permalink: /teachers/
 stones_collection: teachers

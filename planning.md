@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: path
 title: Planning and PATH
 permalink: /planning/
 stones:

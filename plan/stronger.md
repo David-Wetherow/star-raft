@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: knot
 title: What do we need to get stronger?
 crumb: Step 6
 permalink: /plan/stronger/
@@ -42,4 +43,3 @@ Maybe we need to learn something together - a card deck exercise at each meeting
 
 Keep everyone feeling safe, loved, loving and engaged. Work to ensure continuity.
 
-<p class="step-nav">[← Step 5: Whom do we need to enroll?]({{ '/plan/enroll/' | relative_url }}) &nbsp;·&nbsp; [Step 7: A bold step, and the next 30 days →]({{ '/plan/bold-step/' | relative_url }})</p>

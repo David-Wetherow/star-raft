@@ -1,0 +1,24 @@
+{%- comment -%} Step navigation: the current step and its neighbours named, the others just numbered. {%- endcomment -%}
+{%- assign person = site.pages | where: "url", "/roles/person-at-center/" | first -%}
+{%- assign steps = site.pages | where_exp: "p", "p.step" | sort: "step" -%}
+{%- assign cur = -1 -%}
+{%- if page.url == person.url -%}{%- assign cur = 0 -%}{%- elsif page.step -%}{%- assign cur = page.step -%}{%- endif -%}
+{%- if cur != -1 -%}
+<nav class="stepnav stepnav-{{ include.where }}" aria-label="Planning steps"><span class="sn-row">
+  <a class="sn{% if cur == 0 %} sn-current{% elsif cur == 1 %} sn-near{% endif %}" href="{{ person.url | relative_url }}" data-progress="{{ person.url | relative_url }}"{% if cur == 0 %} aria-current="page"{% endif %}><span class="sn-no sn-start" aria-hidden="true">{% include mark.html name="person" %}</span>{% if cur <= 1 %}<span class="sn-name">Start: gather your circle</span>{% else %}<span class="sr-only">Start: gather your circle</span>{% endif %}</a>
+  {%- for st in steps -%}
+    {%- assign diff = st.step | minus: cur | abs -%}
+    <span class="sn-line" aria-hidden="true"></span>
+    <a class="sn{% if st.step == cur %} sn-current{% elsif diff == 1 %} sn-near{% endif %}" href="{{ st.url | relative_url }}" data-progress="{{ st.url | relative_url }}"{% if st.step == cur %} aria-current="page"{% endif %}><span class="sn-no">{{ st.step }}</span>{% if diff <= 1 %}<span class="sn-name">{{ st.title }}</span>{% else %}<span class="sr-only">{{ st.title }}</span>{% endif %}</a>
+  {%- endfor -%}
+  </span>
+  {%- assign prev = cur | minus: 1 -%}{%- assign next = cur | plus: 1 -%}
+  <span class="sn-pair">
+    {%- if cur == 1 %}<a class="sn-prev" href="{{ person.url | relative_url }}">← Start: gather your circle</a>{% endif -%}
+    {%- for st in steps -%}
+      {%- if st.step == prev %}<a class="sn-prev" href="{{ st.url | relative_url }}">← {{ st.step }} {{ st.title }}</a>{% endif -%}
+      {%- if st.step == next %}<a class="sn-next" href="{{ st.url | relative_url }}">{{ st.step }} {{ st.title }} →</a>{% endif -%}
+    {%- endfor -%}
+  </span>
+</nav>
+{%- endif -%}

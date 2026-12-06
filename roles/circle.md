@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: ring
 title: The role of the circle as a whole
 permalink: /roles/circle/
 stones:

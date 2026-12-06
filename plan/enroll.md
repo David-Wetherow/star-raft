@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: ring
 title: Whom do we need to enroll?
 crumb: Step 5
 permalink: /plan/enroll/
@@ -43,4 +44,3 @@ Then ask: **"Whom do we need to enroll, and what do we want to ask them to do?"*
 
 Be clear about what we're asking community partners to do.
 
-<p class="step-nav">[← Step 4: Who is in here with us?]({{ '/plan/circle/' | relative_url }}) &nbsp;·&nbsp; [Step 6: What do we need to get stronger? →]({{ '/plan/stronger/' | relative_url }})</p>

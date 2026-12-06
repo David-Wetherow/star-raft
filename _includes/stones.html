@@ -1,15 +1,39 @@
+{%- comment -%}
+  Hulls for a page. include.mode:
+    "quick" = links to parts of this page (small, in a row under the hero)
+    "pages" = hulls that sail to other pages, plus the story hull
+{%- endcomment -%}
 {%- assign items = page.stones -%}
 {%- if page.stones_collection -%}{%- assign items = site[page.stones_collection] | sort: "order" -%}{%- endif -%}
-{%- if items and items.size > 0 -%}
-<div class="stones" role="navigation" aria-label="On this page">
+{%- if include.mode == "quick" -%}
+  {%- assign nq = 0 -%}
+  {%- for s in page.stones -%}{%- assign c0 = s.href | slice: 0 -%}{%- if c0 == "#" -%}{%- assign nq = nq | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- if nq > 0 or page.workbook or include.pages_below -%}
+<nav class="quick" aria-label="On this page">
+  <span class="quick-label">On this page</span>
+  {%- if page.workbook %}<a class="quick-link is-form" href="#workbook">{% include mark.html name="path" %}<span>{% if page.step %}Plan this step{% else %}{{ page.workbook.short | default: "Your planning" }}{% endif %}</span></a>{% endif -%}
+  {%- for s in page.stones -%}{%- assign c0 = s.href | slice: 0 -%}{%- if c0 == "#" and s.href != "#workbook" %}
+  <a class="quick-link" href="{{ s.href }}">{% include mark.html name=s.mark %}<span>{{ s.title }}</span></a>
+  {%- endif -%}{%- endfor %}
+  {%- if include.pages_below %}<a class="quick-link" href="#where-next">{% include mark.html name="path" %}<span>Where to go from here</span></a>{% endif %}
+</nav>
+  {%- endif -%}
+{%- else -%}
+{%- assign np = 0 -%}
+{%- for s in items -%}{%- if page.stones_collection -%}{%- assign np = np | plus: 1 -%}{%- else -%}{%- assign c0 = s.href | slice: 0 -%}{%- if c0 != "#" -%}{%- assign np = np | plus: 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- if np > 0 -%}
+{%- if include.heading %}<h2 class="stones-head" id="where-next">{{ include.heading }}</h2>{% endif %}
+<div class="stones" role="navigation" aria-label="{{ include.heading | default: 'Pages' }}">
 {%- for s in items %}
   {%- if page.stones_collection -%}
     {%- assign href = s.url | relative_url -%}{%- assign t = s.title -%}{%- assign sub = s.short -%}
   {%- else -%}
+    {%- assign c0 = s.href | slice: 0 -%}
+    {%- if c0 == "#" -%}{%- continue -%}{%- endif -%}
     {%- assign t = s.title -%}{%- assign sub = s.sub -%}
-    {%- assign href = s.href -%}{%- unless href contains '#' -%}{%- assign href = s.href | relative_url -%}{%- endunless -%}
+    {%- assign href = s.href | relative_url -%}
   {%- endif %}
-  <a class="pebble-item{% if s.href contains 'person-at-center' %} is-person{% endif %}" href="{{ href }}"{% unless href contains '#' %} data-progress="{{ href }}"{% endunless %}>
+  <a class="pebble-item{% if href contains 'person-at-center' %} is-person{% endif %}" href="{{ href }}"{% unless href contains '#' %} data-progress="{{ href }}"{% endunless %}>
     <span class="pebble">{% include mark.html name=s.mark %}<span class="pebble-title">{{ t }}</span></span>
     {%- if sub %}<span class="pebble-note">{{ sub }}</span>{% endif %}
   </a>
@@ -22,4 +46,5 @@
   </a>
 {%- endunless %}
 </div>
+{%- endif -%}
 {%- endif -%}

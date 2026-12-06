@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: lantern
 title: Coach, facilitator and convenor
 permalink: /roles/coach/
 stones:

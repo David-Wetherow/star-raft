@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: path
 title: Envision a waypoint
 crumb: Step 2
 permalink: /plan/waypoint/
@@ -44,4 +45,3 @@ Describe it as if it has already happened. Then ask the questions that make it r
 
 This isn't the whole dream. It's a significant waypoint on the way towards it: a positive, possible future that the circle can see and steer for.
 
-<p class="step-nav">[← Step 1: Capture the vision]({{ '/plan/vision/' | relative_url }}) &nbsp;·&nbsp; [Step 3: Capture the now →]({{ '/plan/now/' | relative_url }})</p>

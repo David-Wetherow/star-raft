@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: book
 title: Your training plan
 permalink: /training/plan/
 stones:
@@ -56,6 +57,5 @@ workbook:
     - "Train the trainer"
     - "The manual's worksheets and checklists"
 ---
-<p class="back"><a href="{{ '/training/' | relative_url }}">← Training series</a></p>
 
 Spend a bit of time learning about the Star Raft. Then start where every facilitator starts - by beginning to take action for yourself, and building your own circle. Practice is best learned by doing, alongside someone who has done it before.

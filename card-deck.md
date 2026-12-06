@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: cards
 title: The Star Raft card deck
 permalink: /card-deck/
 stones:

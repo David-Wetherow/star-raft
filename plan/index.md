@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: path
 title: The planning steps
 crumb: Planning steps
 permalink: /plan/

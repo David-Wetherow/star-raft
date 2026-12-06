@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: people
 title: Roles
 permalink: /roles/
 stones:

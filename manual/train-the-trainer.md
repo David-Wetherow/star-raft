@@ -1,9 +1,9 @@
 ---
 layout: default
+mark: book
 title: Train the trainer
 permalink: /manual/train-the-trainer/
 ---
-<p class="back"><a href="{{ '/manual/' | relative_url }}">← The manual</a></p>
 
 Go into the work with this mindset: *my role is to teach others to do this!* I think of the path a facilitator travels as an arc - it starts with taking action in your own life, and ends with handing the helm to someone else.
 

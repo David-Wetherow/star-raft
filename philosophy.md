@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: leaf
 title: Philosophy
 permalink: /philosophy/
 stones:

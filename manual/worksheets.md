@@ -1,9 +1,9 @@
 ---
 layout: default
+mark: book
 title: Worksheets
 permalink: /manual/worksheets/
 ---
-<p class="back"><a href="{{ '/manual/' | relative_url }}">← The manual</a></p>
 
 ## The Navigation Pattern
 

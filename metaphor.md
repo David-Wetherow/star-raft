@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: drift
 title: A nautical metaphor
 permalink: /metaphor/
 stones:

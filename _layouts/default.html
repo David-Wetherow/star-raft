@@ -11,7 +11,7 @@
   <script src="{{ '/assets/store.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body>
+<body{% if page.step or page.url == "/roles/person-at-center/" %} class="has-stepnav"{% endif %}>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="{{ '/' | relative_url }}"><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="ring" cx="12" cy="12" r="6.6"/><g transform="rotate(0 12 12)"><path d="M12 1.6c1.2 1.3 1.8 2.9 1.8 4.6 0 1.6-.6 2.6-1.8 2.6s-1.8-1-1.8-2.6c0-1.7.6-3.3 1.8-4.6z"/></g><g transform="rotate(60 12 12)"><path d="M12 1.6c1.2 1.3 1.8 2.9 1.8 4.6 0 1.6-.6 2.6-1.8 2.6s-1.8-1-1.8-2.6c0-1.7.6-3.3 1.8-4.6z"/></g><g transform="rotate(120 12 12)"><path d="M12 1.6c1.2 1.3 1.8 2.9 1.8 4.6 0 1.6-.6 2.6-1.8 2.6s-1.8-1-1.8-2.6c0-1.7.6-3.3 1.8-4.6z"/></g><g transform="rotate(180 12 12)"><path d="M12 1.6c1.2 1.3 1.8 2.9 1.8 4.6 0 1.6-.6 2.6-1.8 2.6s-1.8-1-1.8-2.6c0-1.7.6-3.3 1.8-4.6z"/></g><g transform="rotate(240 12 12)"><path d="M12 1.6c1.2 1.3 1.8 2.9 1.8 4.6 0 1.6-.6 2.6-1.8 2.6s-1.8-1-1.8-2.6c0-1.7.6-3.3 1.8-4.6z"/></g><g transform="rotate(300 12 12)"><path d="M12 1.6c1.2 1.3 1.8 2.9 1.8 4.6 0 1.6-.6 2.6-1.8 2.6s-1.8-1-1.8-2.6c0-1.7.6-3.3 1.8-4.6z"/></g><circle class="s" cx="12" cy="12" r="1.9"/></svg></span><span class="brand-name">{{ site.title }}</span></a>
@@ -48,11 +48,49 @@
     </div>
   </header>
   <main class="wrap">
-    {% if page.title and page.url != '/' %}<h1>{{ page.title }}</h1>{% endif %}
+  {%- if page.url == '/' %}
     {% include listen.html %}
-    {% include stones.html %}
     {{ content }}
+  {%- else -%}
+    {%- capture body -%}{{ content }}{%- endcapture -%}
+    {%- assign body = body | strip -%}
+    {%- assign lead = "" -%}{%- assign rest = body -%}
+    {%- if page.step -%}
+      {%- assign lead = body -%}{%- assign rest = "" -%}
+    {%- else -%}
+      {%- assign first3 = body | slice: 0, 3 -%}
+      {%- if first3 == "<p>" or first3 == "<p " -%}
+        {%- assign parts = body | split: "</p>" -%}
+        {%- assign lead = parts[0] | append: "</p>" -%}
+        {%- assign rest = body | remove_first: lead -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- assign nq = 0 -%}{%- for s in page.stones -%}{%- assign c0 = s.href | slice: 0 -%}{%- if c0 == "#" -%}{%- assign nq = nq | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- assign pages_top = false -%}{%- if nq == 0 and page.workbook == nil -%}{%- assign pages_top = true -%}{%- endif -%}
+    {%- assign is_person = false -%}{%- if page.url == "/roles/person-at-center/" -%}{%- assign is_person = true -%}{%- endif %}
+    {% include stepnav.html where="top" %}
+    <section class="page-hero{% if is_person %} is-person-hero{% endif %}{% if lead == '' %} no-lead{% endif %}">
+      <div class="hero-hull{% if page.title.size > 22 %} long{% endif %}"{% if page.workbook %} data-progress="{{ page.url | relative_url }}"{% endif %}>
+        {%- if page.step %}<span class="boat-no" aria-hidden="true">{{ page.step }}</span>{% endif -%}
+        {%- if page.mark %}{% include mark.html name=page.mark %}{% endif -%}
+        <h1>{{ page.title }}</h1>
+        {%- if page.step %}{% elsif page.years and page.years != "" %}<span class="hero-sub">{{ page.years }} · {{ page.short }}</span>{% elsif page.short %}<span class="hero-sub">{{ page.short }}</span>{% endif -%}
+      </div>
+      {%- if lead != "" %}
+      <div class="hero-text">{{ lead }}</div>
+      {%- endif %}
+    </section>
+    {% include listen.html %}
+    {%- assign pages_below = true -%}{%- if pages_top or page.stones == nil -%}{%- assign pages_below = false -%}{%- endif -%}
+    {% include stones.html mode="quick" pages_below=pages_below %}
+    {%- if pages_top %}{% include stones.html mode="pages" %}{% endif %}
     {% include workbook.html %}
+    {%- if rest != "" %}
+    <div class="page-rest">{{ rest }}</div>
+    {%- endif %}
+    {%- unless pages_top %}{% include stones.html mode="pages" heading="Where to go from here" %}{% endunless %}
+    {% include stepnav.html where="bottom" %}
+  {%- endif %}
   </main>
   <footer class="site-footer">
     <div class="wrap">
@@ -66,5 +104,7 @@
   <script src="{{ '/assets/progress.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script src="{{ '/assets/wholeplan.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-defs="{{ '/assets/workbooks.json' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script src="{{ '/assets/listen.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script>/* links to other sites open in a new tab, so the plan stays open here */
+  document.querySelectorAll('a[href]').forEach(function(a){if(a.host&&a.host!==location.host&&/^https?:$/.test(a.protocol)){a.target='_blank';a.rel='noopener';a.classList.add('ext');var s=document.createElement('span');s.className='sr-only';s.textContent=' (opens in a new tab)';a.appendChild(s);}});</script>
 </body>
 </html>

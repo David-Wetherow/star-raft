@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: stone
 title: Capture the now
 crumb: Step 3
 permalink: /plan/now/
@@ -44,4 +45,3 @@ What's challenging us? What's helping? What opportunities and resources are alre
 
 Be honest, and be kind. This is where we name the hazards in what we're doing, too - so we can make agreements about them.
 
-<p class="step-nav">[← Step 2: Envision a waypoint]({{ '/plan/waypoint/' | relative_url }}) &nbsp;·&nbsp; [Step 4: Who is in here with us? →]({{ '/plan/circle/' | relative_url }})</p>

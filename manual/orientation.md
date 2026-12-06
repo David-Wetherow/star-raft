@@ -1,9 +1,9 @@
 ---
 layout: default
+mark: stone
 title: Orientation
 permalink: /manual/orientation/
 ---
-<p class="back"><a href="{{ '/manual/' | relative_url }}">← The manual</a></p>
 
 If you’re new to the Star Raft, start here. Spend a bit of time learning about the method, and then start with someone you already know and trust.
 

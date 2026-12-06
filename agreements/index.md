@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: knot
 title: Core agreements and understandings
 permalink: /agreements/
 stones:

@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: tree
 title: The role of community partners
 permalink: /roles/community-partners/
 stones:

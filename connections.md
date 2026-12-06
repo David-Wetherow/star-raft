@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: shell
 title: Connections and acknowledgements
 permalink: /connections/
 stones:

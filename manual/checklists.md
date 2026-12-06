@@ -1,9 +1,9 @@
 ---
 layout: default
+mark: book
 title: Checklists
 permalink: /manual/checklists/
 ---
-<p class="back"><a href="{{ '/manual/' | relative_url }}">← The manual</a></p>
 
 ## Meeting supports (Beyond Tokenism)
 

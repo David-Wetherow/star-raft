@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: wave
 title: Nautical roles
 permalink: /roles/nautical/
 stones:

@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: people
 title: Who is in here with us?
 crumb: Step 4
 permalink: /plan/circle/
@@ -51,4 +52,3 @@ For each person, ask: **To whom are they connected? What do they carry on board?
 
 Start with people whom you already know and trust, and who know and trust you. Make the first question modest: "Come, have coffee, and help us think about this for a while." As soon as the first person joins, it's a circle.
 
-<p class="step-nav">[← Step 3: Capture the now]({{ '/plan/now/' | relative_url }}) &nbsp;·&nbsp; [Step 5: Whom do we need to enroll? →]({{ '/plan/enroll/' | relative_url }})</p>

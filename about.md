@@ -1,5 +1,6 @@
 ---
 layout: default
+mark: stone
 title: What the Star Raft is
 permalink: /about/
 stones:

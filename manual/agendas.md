@@ -1,9 +1,9 @@
 ---
 layout: default
+mark: book
 title: Agendas
 permalink: /manual/agendas/
 ---
-<p class="back"><a href="{{ '/manual/' | relative_url }}">← The manual</a></p>
 
 ## A meeting agenda, following the four movements
 
