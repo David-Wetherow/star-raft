@@ -211,3 +211,8 @@ h2[id] { scroll-margin-top: 1.2rem; }
 .boat, .boat:nth-of-type(odd) { border-radius: 16% 50% 50% 14% / 26% 50% 50% 24%; padding: 0 3.6cqw 0 2.8cqw; }
 .boat:nth-of-type(3n), .boat:nth-of-type(4n+1) { border-radius: 13% 52% 47% 17% / 30% 50% 50% 22%; }
 @media (max-width: 420px) { .boat, .boat:nth-of-type(odd) { padding: 0 2cqw 0 1.4cqw; } }
+/* spread the diagonal boats so they don't crowd the top and bottom ones */
+.boat { transform: translate(-50%, -50%) rotate(var(--angle)) translateX(37cqw) rotate(calc(-1 * var(--angle))) translateY(var(--dy, 0cqw)); }
+.boat[style*="--i:1"], .boat[style*="--i:7"] { --dy: 3.2cqw; }
+.boat[style*="--i:3"], .boat[style*="--i:5"] { --dy: -3.2cqw; }
+.boat:hover, .boat:focus-visible { transform: translate(-50%, -50%) rotate(var(--angle)) translateX(37cqw) rotate(calc(-1 * var(--angle))) translateY(var(--dy, 0cqw)) scale(1.06); }
