@@ -1,6 +1,6 @@
 ---
 layout: default
-mark: wave
+mark: foot
 title: A bold step, and the next 30 days
 crumb: Step 7
 permalink: /plan/bold-step/

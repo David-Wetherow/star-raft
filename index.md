@@ -33,7 +33,7 @@ title: Home
   <a class="boat" style="--i:3" href="{{ '/plan/circle/' | relative_url }}">{% include mark.html name="people" %}<span class="boat-no">4</span><span class="boat-title">Who's with us</span><span class="boat-sub">the circle</span></a>
   <a class="boat" style="--i:4" href="{{ '/plan/enroll/' | relative_url }}">{% include mark.html name="enroll" %}<span class="boat-no">5</span><span class="boat-title">Who to enroll</span><span class="boat-sub">where the gift is mirrored</span></a>
   <a class="boat" style="--i:5" href="{{ '/plan/stronger/' | relative_url }}">{% include mark.html name="knot" %}<span class="boat-no">6</span><span class="boat-title">Getting stronger</span><span class="boat-sub">staying on track</span></a>
-  <a class="boat" style="--i:6" href="{{ '/plan/bold-step/' | relative_url }}">{% include mark.html name="wave" %}<span class="boat-no">7</span><span class="boat-title">A bold step</span><span class="boat-sub">and the next 30 days</span></a>
+  <a class="boat" style="--i:6" href="{{ '/plan/bold-step/' | relative_url }}">{% include mark.html name="foot" %}<span class="boat-no">7</span><span class="boat-title">A bold step</span><span class="boat-sub">and the next 30 days</span></a>
   <a class="boat" style="--i:7" href="{{ '/plan/first-steps/' | relative_url }}">{% include mark.html name="lantern" %}<span class="boat-no">8</span><span class="boat-title">Each person’s step</span><span class="boat-sub">and the next meeting</span></a>
 </nav>
 <nav class="side side-right" aria-label="Learning and roots">

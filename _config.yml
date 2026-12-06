@@ -47,6 +47,9 @@ nav:
   - title: Manual
     url: /manual/
     group: Doing it
+  - title: About David
+    url: /about-david/
+    group: Roots
   - title: Stories
     url: /stories/
     group: Roots

@@ -816,3 +816,5 @@ a.ext::after { content: "↗"; font-size: .75em; margin-left: .15em; color: var(
 .seal svg .h { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
 .seal svg .s { fill: var(--red); stroke: none; }
 .seal { width: 2.7rem; height: 2.7rem; }
+/* the side boats carry wide words, so their icons ride further out toward the bow */
+.raft.sterns-in .boat[style*="--i:2"] > .mark, .raft.sterns-in .boat[style*="--i:6"] > .mark { transform: translate(-50%, -50%) translate(calc(cos(var(--angle)) * 8.6cqw), calc(sin(var(--angle)) * 8.6cqw)); }

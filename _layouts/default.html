@@ -71,7 +71,7 @@
     {%- assign is_person = false -%}{%- if page.url == "/roles/person-at-center/" -%}{%- assign is_person = true -%}{%- endif %}
     {% include stepnav.html where="top" %}
     <section class="page-hero{% if is_person %} is-person-hero{% endif %}{% if lead == '' %} no-lead{% endif %}">
-      <div class="hero-hull{% if page.title.size > 22 %} long{% endif %}"{% if page.workbook %} data-progress="{{ page.url | relative_url }}"{% endif %}>
+      <div class="hero-hull{% if page.title.size > 18 %} long{% endif %}"{% if page.workbook %} data-progress="{{ page.url | relative_url }}"{% endif %}>
         {%- if page.step %}<span class="boat-no" aria-hidden="true">{{ page.step }}</span>{% endif -%}
         {%- if page.mark %}{% include mark.html name=page.mark %}{% endif -%}
         <h1>{{ page.title }}</h1>
