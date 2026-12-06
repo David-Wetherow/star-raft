@@ -29,3 +29,56 @@ ol.steps li { margin-bottom: .5rem; }
 .site-footer { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--muted); font-size: .9rem; }
 .site-footer .draft { font-style: italic; }
 @media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 1.7rem; } }
+
+/* ---------- Home: the raft ---------- */
+.home-intro { text-align: center; }
+.home-intro h1 { margin-bottom: .25rem; }
+.raft {
+  position: relative; width: min(100%, 640px); aspect-ratio: 1; margin: 1.5rem auto .5rem;
+  container-type: inline-size;
+}
+.raft-water { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ripple { fill: none; stroke: var(--sea); }
+.ripple.r1 { stroke-opacity: .10; stroke-width: .3; }
+.ripple.r2 { stroke-opacity: .14; stroke-width: .3; stroke-dasharray: 1 1.6; }
+.ripple.r3 { fill: #e4eef1; stroke-opacity: .25; stroke-width: .4; }
+.stern-line { fill: none; stroke: #8a6a3d; stroke-width: .45; stroke-dasharray: 1.4 .8; opacity: .7; }
+.anchor-line { stroke: #8a6a3d; stroke-width: .45; opacity: .55; }
+.hub, .boat {
+  position: absolute; left: 50%; top: 50%; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; text-decoration: none; font-family: system-ui, sans-serif;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.hub {
+  width: 30cqw; height: 30cqw; transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 50% 40%, #24708f, var(--sea-dark));
+  color: #fff; box-shadow: 0 0 0 1.2cqw rgba(217,164,0,.35), 0 6px 18px rgba(20,63,82,.35); z-index: 2;
+}
+.hub-star { color: var(--star); font-size: 7cqw; line-height: 1; }
+.hub-title { font-weight: 700; font-size: clamp(11px, 2.9cqw, 18px); line-height: 1.15; padding: 0 2cqw; margin-top: .6cqw; }
+.hub-sub { font-size: clamp(9px, 2cqw, 13px); opacity: .8; padding: 0 3cqw; margin-top: .4cqw; }
+.boat {
+  --angle: calc(var(--i) * 45deg - 90deg);
+  width: 21cqw; height: 21cqw; z-index: 1;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateX(37cqw) rotate(calc(-1 * var(--angle)));
+  background: #fff; color: var(--sea-dark); border: .5cqw solid var(--sea);
+  box-shadow: 0 4px 12px rgba(20,63,82,.18);
+}
+.boat-icon { font-size: 5cqw; line-height: 1; }
+.boat-title { font-weight: 700; font-size: clamp(10px, 2.5cqw, 16px); line-height: 1.15; margin-top: .5cqw; padding: 0 1cqw; }
+.boat-sub { font-size: clamp(8px, 1.7cqw, 12px); color: var(--muted); line-height: 1.2; padding: 0 2.2cqw; margin-top: .3cqw; }
+.boat:hover, .boat:focus-visible {
+  background: var(--sea); color: #fff; border-color: var(--star);
+  box-shadow: 0 8px 20px rgba(20,63,82,.35);
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateX(37cqw) rotate(calc(-1 * var(--angle))) scale(1.08);
+}
+.boat:hover .boat-sub, .boat:focus-visible .boat-sub { color: #d6e6ee; }
+.hub:hover, .hub:focus-visible { transform: translate(-50%, -50%) scale(1.05); }
+.boat:focus-visible, .hub:focus-visible { outline: 3px solid var(--star); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .raft-water .ripple.r2 { animation: drift 60s linear infinite; transform-origin: 50% 50%; }
+  @keyframes drift { to { transform: rotate(360deg); } }
+}
+@media (max-width: 480px) { .boat-sub, .hub-sub { display: none; } }
+.raft-caption { text-align: center; color: var(--muted); font-size: .95rem; max-width: 600px; margin: 0 auto 1rem; }
