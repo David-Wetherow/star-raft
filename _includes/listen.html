@@ -1,19 +1,30 @@
-<div class="listen" data-audio="{% if page.audio %}{{ page.audio | relative_url }}{% endif %}" hidden>
-  <button type="button" class="listen-play" aria-pressed="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 8.5c1.5 2 1.5 5 0 7M19 6c3 3.5 3 8.5 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    <span class="listen-label">Listen to this page</span>
-  </button>
-  <button type="button" class="listen-stop" hidden>Stop</button>
-  <label class="listen-opt">Voice
-    <select class="listen-voice">
-      <option value="david"{% unless page.audio %} disabled{% endunless %}>David's own voice{% unless page.audio %} (coming soon){% endunless %}</option>
-    </select>
-  </label>
-  <label class="listen-opt">Speed
-    <select class="listen-rate">
-      <option value="0.8">Slower</option>
-      <option value="1" selected>Normal</option>
-      <option value="1.2">Faster</option>
-    </select>
-  </label>
+<div class="listen" data-audio="{% if page.audio %}{{ page.audio | relative_url }}{% endif %}" data-steps="{% if page.workbook or page.url == '/planner/' %}on{% endif %}" hidden>
+  <div class="listen-controls">
+    <button type="button" class="listen-btn listen-back" title="Back one section" aria-label="Back one section" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="listen-play" aria-pressed="false">
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 8.5c1.5 2 1.5 5 0 7M19 6c3 3.5 3 8.5 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="listen-label">Listen to this page</span>
+    </button>
+    <button type="button" class="listen-btn listen-next" title="Skip to the next section" aria-label="Skip to the next section" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="listen-stop" hidden>Stop</button>
+    <span class="listen-where" aria-live="polite"></span>
+  </div>
+  <div class="listen-settings">
+    <label class="listen-opt">Voice
+      <select class="listen-voice">
+        <option value="david"{% unless page.audio %} disabled{% endunless %}>David's own voice{% unless page.audio %} (coming soon){% endunless %}</option>
+      </select>
+    </label>
+    <label class="listen-opt">Speed
+      <select class="listen-rate">
+        <option value="0.8">Slower</option>
+        <option value="1" selected>Normal</option>
+        <option value="1.2">Faster</option>
+      </select>
+    </label>
+    <label class="listen-opt listen-steps"><input type="checkbox"> Pause after each step</label>
+  </div>
 </div>

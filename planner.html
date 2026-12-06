@@ -74,4 +74,4 @@ no_story: true
 <div id="print-view" aria-hidden="true"></div>
 
 <script>window.STAR_RAFT_ROLES = {{ site.data.roles | jsonify }};</script>
-<script src="{{ '/assets/planner.js' | relative_url }}"></script>
+<script src="{{ '/assets/planner.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
