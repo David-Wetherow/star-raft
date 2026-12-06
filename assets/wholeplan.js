@@ -7,7 +7,7 @@
   var script = document.currentScript;
   var DEFS_URL = script && script.getAttribute("data-defs");
   var defs = null;
-  function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function get(k) { try { return JSON.parse(SRStore().getItem(k)); } catch (e) { return null; } }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function loadDefs() {
     if (defs) return Promise.resolve(defs);
@@ -15,8 +15,9 @@
   }
   function collect() {
     var wb = {};
-    for (var i = 0; i < localStorage.length; i++) {
-      var k = localStorage.key(i);
+    var S = SRStore();
+    for (var i = 0; i < S.length; i++) {
+      var k = S.key(i);
       if (k && k.indexOf(PFX) === 0) wb[k.slice(PFX.length)] = get(k);
     }
     return { kind: "star-raft-whole-plan", version: 1, saved: new Date().toISOString(), plan: get(PLAN), workbooks: wb };
@@ -126,11 +127,10 @@
   }
   function applyPending() {
     if (!pending) return;
-    var keep = localStorage.getItem(LISTEN);
-    Object.keys(localStorage).forEach(function (k) { if (k.indexOf(PFX) === 0 || k === PLAN) localStorage.removeItem(k); });
-    if (pending.plan) localStorage.setItem(PLAN, JSON.stringify(pending.plan));
-    Object.keys(pending.workbooks || {}).forEach(function (u) { localStorage.setItem(PFX + u, JSON.stringify(pending.workbooks[u])); });
-    if (keep) localStorage.setItem(LISTEN, keep);
+    var S = SRStore();
+    Object.keys(S).forEach(function (k) { if (k.indexOf(PFX) === 0 || k === PLAN) S.removeItem(k); });
+    if (pending.plan) S.setItem(PLAN, JSON.stringify(pending.plan));
+    Object.keys(pending.workbooks || {}).forEach(function (u) { S.setItem(PFX + u, JSON.stringify(pending.workbooks[u])); });
     pending = null;
     location.reload();
   }

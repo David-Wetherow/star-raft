@@ -54,13 +54,14 @@ title: Home
     w.classList.add('animate'); r.classList.add('animate'); })();
 </script>
 <div class="home-whole">
-  <p class="home-whole-warn"><strong>This site doesn’t keep your plan for you.</strong> What you type stays only in this browser, and can be lost. <strong>Download the plan at the end of every planning session</strong>, and open it again at the next one.</p>
+  <p class="home-whole-warn"><strong>This site doesn’t keep your plan for you.</strong> Nothing you type is sent anywhere. <strong>Download the plan at the end of every planning session</strong>, and open it again at the next one.</p>
   <div class="home-whole-btns">
     <button type="button" class="btn" data-whole="download">Download the plan</button>
     <label class="btn file-btn">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label>
     <button type="button" class="btn" data-whole="print">Print</button>
   </div>
   <p class="whole-note" aria-live="polite"></p>
+  <details class="store-more"><summary>Where is my plan kept while I work?</summary>{% include store-choice.html %}</details>
 </div>
 <p class="raft-caption">When boats ‘raft up’ on the lake, they tie alongside one another - one boat at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when the wind shifts. Pick a boat, and come aboard.</p>
 

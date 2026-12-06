@@ -10,12 +10,12 @@
 
   function blank() { return { fields: {}, members: [{ name: "", role: "center", brings: "", anchored: "", firstStep: "" }], checks: {} }; }
   function load() {
-    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.fields) return s; } catch (e) {}
+    try { var s = JSON.parse(SRStore().getItem(KEY)); if (s && s.fields) return s; } catch (e) {}
     return blank();
   }
   var t;
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); note.textContent = "Saved on this device."; }
+    try { SRStore().setItem(KEY, JSON.stringify(state)); note.textContent = SRStoreMode() === "session" ? "Saved in this tab until you close it." : "Saved in this browser."; }
     catch (e) { note.textContent = "This browser can't save the plan; use “Save a copy” instead."; }
     clearTimeout(t); t = setTimeout(function () { note.textContent = ""; }, 2500);
   }
@@ -133,7 +133,7 @@
   var clearArmed = false;
   document.getElementById("clear").addEventListener("click", function (ev) {
     if (!clearArmed) { clearArmed = true; ev.target.textContent = "Press again to clear everything"; setTimeout(function () { clearArmed = false; ev.target.textContent = "Clear this plan"; }, 4000); return; }
-    localStorage.removeItem(KEY); state = blank(); bindFields(); renderMembers(); renderChecks();
+    SRStore().removeItem(KEY); state = blank(); bindFields(); renderMembers(); renderChecks();
     clearArmed = false; ev.target.textContent = "Clear this plan"; note.textContent = "Plan cleared from this device.";
   });
 

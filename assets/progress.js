@@ -2,8 +2,8 @@
 (function () {
   "use strict";
   var PFX = "star-raft-wb:", PLAN = "star-raft-plan-v1";
-  function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function get(k) { try { return JSON.parse(SRStore().getItem(k)); } catch (e) { return null; } }
+  function put(k, v) { try { SRStore().setItem(k, JSON.stringify(v)); } catch (e) {} }
   function norm(u) { try { var p = new URL(u, location.href).pathname; return p.endsWith("/") ? p : p + "/"; } catch (e) { return u; } }
 
   function plannerState() { return get(PLAN); }

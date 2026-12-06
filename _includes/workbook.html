@@ -3,7 +3,7 @@
 <section class="workbook" data-wb="{{ page.url | relative_url }}" data-total="{{ wb.checks | size }}">
   <h2 id="workbook">{{ wb.title | default: "Your planning" }}</h2>
   {%- if wb.intro %}<p class="hint">{{ wb.intro }}</p>{% endif %}
-  <p class="wb-privacy">Nothing is sent anywhere, and the site doesn’t keep it for you: it stays only in this browser. <strong>Download the whole plan at the end of each planning session.</strong></p>
+  <p class="wb-privacy">Nothing is sent anywhere, and the site keeps no copy. <strong>Download the whole plan at the end of each planning session.</strong> <a href="#store-choice-wb">Where is it kept while I work?</a></p>
   {%- for p in wb.prompts %}
   <label class="wb-prompt">{{ p.label }}{% if p.hint %}<small>{{ p.hint }}</small>{% endif %}{% if p.type %}<input type="{{ p.type }}" data-wbk="{{ p.k }}"{% if p.plan %} data-plan="{{ p.plan }}"{% endif %}>{% else %}<textarea rows="{{ p.rows | default: 3 }}" data-wbk="{{ p.k }}"{% if p.plan %} data-plan="{{ p.plan }}"{% endif %}></textarea>{% endif %}</label>
   {%- endfor %}
@@ -22,6 +22,7 @@
     <label class="btn file-btn">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label>
   </div>
   <p class="whole-note" aria-live="polite"></p>
+  <div id="store-choice-wb">{% include store-choice.html %}</div>
   <div class="wb-print-sheet" aria-hidden="true">
     <h2>Checklist: {{ page.title }}</h2>
     <ul>{% for c in wb.checks %}<li data-print-c="{{ c.k }}">☐ {{ c.label }}</li>{% endfor %}</ul>

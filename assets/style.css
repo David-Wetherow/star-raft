@@ -630,3 +630,18 @@ nav.topnav a.stepdot.started, nav.topnav a.stepdot.done { border-bottom-color: v
 .home-whole-warn strong { color: var(--ink); }
 .home-whole .btn { font-size: .82rem; padding: .28rem .75rem; }
 .home-whole .whole-note { font-size: .85rem; }
+
+/* ---------- Where the plan is kept: the person's choice ---------- */
+.store-choice { border: 1px solid #d8cfc1; border-radius: .7rem; padding: .6rem .9rem .5rem; margin: .8rem 0 0; font-size: .88rem; text-align: left; background: rgba(255,255,255,.35); }
+.store-choice legend { font: 600 .9rem var(--serif-head); padding: 0 .3rem; }
+.store-choice label { display: block; margin: .25rem 0; cursor: pointer; }
+.store-choice input { accent-color: var(--red); margin-right: .35rem; }
+.store-choice small { color: var(--muted); font-style: italic; }
+.store-info { margin: .45rem 0 .2rem; color: var(--ink-soft); }
+.store-note { margin: .2rem 0 0; color: var(--red); }
+.store-note:empty { display: none; }
+.store-more { margin-top: .5rem; font-size: .85rem; }
+.store-more summary { cursor: pointer; color: var(--ink-soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.more-whole .store-choice { flex-basis: 100%; margin-top: .3rem; }
+.privacy-note .store-choice { background: transparent; }
+@media print { .store-choice, .store-more { display: none !important; } }
