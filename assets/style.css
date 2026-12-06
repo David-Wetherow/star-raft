@@ -505,3 +505,39 @@ nav.topnav { margin-left: auto; }
 .pebble-item:not(.is-person) .pebble, .pebble-item:nth-child(n):not(.is-person) .pebble { padding: .8rem 4.6rem .8rem 2rem !important; }
 .pebble-item:not(.is-person) .pebble .mark { right: 9.5%; width: 1.7rem; height: 1.7rem; }
 @media (max-width: 600px) { .pebble-item:not(.is-person) .pebble, .pebble-item:nth-child(n):not(.is-person) .pebble { padding: .7rem 4.1rem .7rem 2rem !important; } }
+
+/* ---------- Home: the planning raft with the method's pages as tabs at either side ---------- */
+.raft-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1.2rem;
+  width: min(100vw - 2rem, 1060px); margin: 1rem 50% 0; transform: translateX(-50%); }
+.raft-wrap .raft { margin: 0; }
+.side { display: flex; flex-direction: column; gap: .8rem; }
+.side-left { align-items: flex-end; }
+.side-right { align-items: flex-start; }
+.tab { display: inline-flex; align-items: center; gap: .55rem; min-width: 10.5rem; padding: .6rem 1rem; text-decoration: none; color: var(--ink);
+  background: var(--paper); border: 1.4px solid var(--ink); border-radius: .9rem .7rem .8rem .75rem / .75rem .9rem .7rem .85rem;
+  font: 600 .95rem/1.2 var(--serif-head); transition: background .3s, color .3s, transform .3s; }
+.side-left .tab { flex-direction: row-reverse; text-align: right; }
+.tab .mark { width: 1.35rem; height: 1.35rem; color: var(--red); flex: none; }
+.tab:hover, .tab:focus-visible { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+.tab:hover .mark { color: #e8a093; }
+.boat-no { display: block; font: 700 .9em/1 var(--serif-head); color: var(--red); margin-bottom: .25em; }
+.boat:hover .boat-no { color: #e8a093; }
+@media (max-width: 900px) {
+  .raft-wrap { grid-template-columns: 1fr 1fr; width: 100%; margin: 1rem 0 0; transform: none; }
+  .raft-wrap .raft { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+  .side { grid-row: 2; gap: .55rem; }
+  .side-left { align-items: stretch; } .side-right { align-items: stretch; }
+  .side-left .tab { flex-direction: row; text-align: left; }
+  .tab { min-width: 0; font-size: .9rem; padding: .5rem .8rem; }
+}
+/* step pages */
+.step-kicker { font: italic 1rem/1.3 var(--serif-body); color: var(--red); margin: -.6rem 0 1rem; }
+.step-nav { margin-top: 2rem; font-family: var(--serif-head); }
+.wb-prompt input { display: block; margin-top: .3rem; padding: .45rem .6rem; font: 400 1rem/1.4 var(--serif-body); background: rgba(255,255,255,.55); border: 1.2px solid var(--stone); border-radius: 8px; }
+.raft-wrap .raft { width: clamp(320px, min(600px, calc(100svh - 7.5rem), calc(100vw - 27rem)), 600px); }
+@media (max-width: 900px) { .raft-wrap .raft { width: min(100%, 600px); } }
+nav.side { flex-wrap: nowrap; justify-content: center; }
+nav.side a.tab { border-bottom: 1.4px solid var(--ink); padding: .6rem 1rem; color: var(--ink); }
+nav.side a.tab:hover, nav.side a.tab:focus-visible { color: var(--paper); border-bottom-color: var(--ink); }
+@media (max-width: 900px) { nav.side { justify-content: flex-start; } nav.side a.tab { padding: .5rem .8rem; } }
+.raft-wrap + .raft-caption { margin-top: 1.4rem; }

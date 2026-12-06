@@ -21,9 +21,29 @@
     st.total = parseInt(wbEl.dataset.total || "0", 10);
     st.visited = true; // having been here at all counts as a start
     wbEl.querySelectorAll("[data-wbk]").forEach(function (t) {
-      t.value = st.fields[t.dataset.wbk] || "";
-      t.addEventListener("input", function () { st.fields[t.dataset.wbk] = t.value; put(key, st); });
+      var pk = t.dataset.plan;
+      if (pk) {
+        // shared with the planner: read and write the planner's own field
+        var ps = plannerState() || {};
+        t.value = (ps.fields && ps.fields[pk]) || "";
+        if (t.value) st.fields[t.dataset.wbk] = t.value;
+        t.addEventListener("input", function () {
+          var s2 = plannerState() || { fields: {}, members: [{ name: "", role: "center", brings: "", anchored: "", firstStep: "" }], checks: {} };
+          s2.fields = s2.fields || {}; s2.fields[pk] = t.value; put(PLAN, s2);
+          st.fields[t.dataset.wbk] = t.value; put(key, st);
+          refreshAuto();
+        });
+      } else {
+        t.value = st.fields[t.dataset.wbk] || "";
+        t.addEventListener("input", function () { st.fields[t.dataset.wbk] = t.value; put(key, st); });
+      }
     });
+    function refreshAuto() {
+      wbEl.querySelectorAll("[data-wbc][data-auto]").forEach(function (c) {
+        var a = c.dataset.auto; if (AUTO[a]) { c.checked = AUTO[a](); st.checks[c.dataset.wbc] = c.checked; }
+      });
+      put(key, st);
+    }
     wbEl.querySelectorAll("[data-wbc]").forEach(function (c) {
       var a = c.dataset.auto;
       if (a && AUTO[a]) { c.checked = AUTO[a](); st.checks[c.dataset.wbc] = c.checked; c.disabled = true; }

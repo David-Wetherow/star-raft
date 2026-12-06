@@ -11,12 +11,16 @@ stones:
     sub: "self-determination, with integrity"
     href: "#your-voice"
     mark: sun
+  - title: "Gather your circle"
+    sub: "one invitation at a time"
+    href: "#gather"
+    mark: people
   - title: "Getting to know you"
     sub: "an orientation for the circle"
     href: "#workbook"
     mark: heart
 workbook:
-  title: "Getting to know the person at the center"
+  title: "Getting to know the person, and gathering the circle"
   intro: "Before we plan anything, we listen. Use this to gather what the circle needs to know - ideally with the person, in their words, at the speed of trust. Write only what they are happy for the circle to hold."
   prompts:
     - k: name
@@ -54,8 +58,21 @@ workbook:
       label: "I know the boundaries and safety agreements they have set"
     - k: invited
       label: "I understand that this is their circle, and that they invited me"
+    - k: first
+      label: "The person has invited the first person, someone they already know and trust"
+    - k: circle
+      label: "At least two people are named in the planner"
+      auto: circle
+    - k: agreements
+      label: "Everyone in the circle has heard the core agreements"
 ---
 This is *your* circle. You choose who’s in it. Your hopes and dreams set the direction. Everyone else is here because you invited them.
+
+## Gather your circle {#gather}
+
+Build a conscious, on-purpose circle, one invitation at a time. Start with people whom you already know and trust, and who know and trust you: a friend, a neighbour, an extended family member, someone from work, school or your faith community.
+
+Make the first question modest: *"Come, have coffee, and help us think about this for a while."* Tell them, *"I'm inviting you because..."* As soon as the first person joins, it's a circle, and the [planning steps]({{ '/plan/' | relative_url }}) can begin.
 
 ## What you do {#what-you-do}
 

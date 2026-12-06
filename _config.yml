@@ -33,6 +33,9 @@ nav:
   - title: Card deck
     url: /card-deck/
     group: The method
+  - title: Planning steps
+    url: /plan/
+    group: Doing it
   - title: Planner
     url: /planner/
     group: Doing it

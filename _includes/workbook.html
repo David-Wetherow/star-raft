@@ -5,7 +5,7 @@
   {%- if wb.intro %}<p class="hint">{{ wb.intro }}</p>{% endif %}
   <p class="wb-privacy">Saved only in this browser. Nothing is sent anywhere.</p>
   {%- for p in wb.prompts %}
-  <label class="wb-prompt">{{ p.label }}{% if p.hint %}<small>{{ p.hint }}</small>{% endif %}<textarea rows="{{ p.rows | default: 3 }}" data-wbk="{{ p.k }}"></textarea></label>
+  <label class="wb-prompt">{{ p.label }}{% if p.hint %}<small>{{ p.hint }}</small>{% endif %}{% if p.type %}<input type="{{ p.type }}" data-wbk="{{ p.k }}"{% if p.plan %} data-plan="{{ p.plan }}"{% endif %}>{% else %}<textarea rows="{{ p.rows | default: 3 }}" data-wbk="{{ p.k }}"{% if p.plan %} data-plan="{{ p.plan }}"{% endif %}></textarea>{% endif %}</label>
   {%- endfor %}
   {%- if wb.checks %}
   <h3>Checklist</h3>

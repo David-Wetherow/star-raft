@@ -7,7 +7,14 @@ title: Home
   <p class="lead">Building enduring circles of support, connection and opportunity, one small step at a time.</p>
 </div>
 
-<nav class="raft sterns-in" aria-label="Explore the Star Raft">
+<div class="raft-wrap">
+<nav class="side side-left" aria-label="About the method">
+  <a class="tab" href="{{ '/about/' | relative_url }}">{% include mark.html name="stone" %}<span>What it is</span></a>
+  <a class="tab" href="{{ '/metaphor/' | relative_url }}">{% include mark.html name="drift" %}<span>Metaphor</span></a>
+  <a class="tab" href="{{ '/agreements/' | relative_url }}">{% include mark.html name="knot" %}<span>Agreements</span></a>
+  <a class="tab" href="{{ '/roles/' | relative_url }}">{% include mark.html name="people" %}<span>Roles</span></a>
+</nav>
+<nav class="raft sterns-in" aria-label="The planning steps, around the person at the center">
   <svg class="raft-water" viewBox="0 0 100 100" aria-hidden="true">
     <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter></defs>
     <g filter="url(#rough)">
@@ -22,18 +29,24 @@ title: Home
       <path d="M35.5 24.5c3.6 6.6 8.2 11.2 14.6 15.6 6.2-4.2 10.8-9 14.4-15.8"/>
       <path d="M50.2 54.6c-3.1 5.6-6.2 10.6-10.4 15.4M50.4 54.8c3.3 5 6.8 9.8 10.8 14.4"/>
     </svg>
-    <span class="hub-title">The person at the center</span><span class="hub-sub">whose dream sets our course</span></a>
-  <a class="boat" style="--i:0" href="{{ '/about/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5c0-4.2 4.1-7.5 9-7.5 4.6 0 7.2 2.4 7 5.8-.2 3.6-4.2 6.2-9 6.2-4.3 0-7-1.8-7-4.5z"/><path d="M8 12.5c1.5-1.2 3.5-1.8 5.5-1.6" opacity=".6"/></svg><span class="boat-title">What it is</span><span class="boat-sub">is &amp; is not</span></a>
-  <a class="boat" style="--i:1" href="{{ '/agreements/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="12" r="5"/><circle cx="14.5" cy="12" r="5"/></svg><span class="boat-title">Agreements</span><span class="boat-sub">how we sail together</span></a>
-  <a class="boat" style="--i:2" href="{{ '/metaphor/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 14.2c2.8-1.6 6-.9 9-1.4 3-.5 5.2-2.2 8.2-1.7 1.3.2 1.7 1.5.6 2.2-2.1 1.3-5.1 1.2-7.6 2-3 .9-6.3 1.7-9.3.8-1.1-.3-1.3-1.5-.9-1.9z"/><path d="M12.4 12.6c.7-1.7 2-2.9 3.7-3.5"/><path d="M5.5 15.1c2.2.1 4.4-.4 6.4-.9" opacity=".6"/></svg><span class="boat-title">Metaphor</span><span class="boat-sub">rafting up</span></a>
-  <a class="boat" style="--i:3" href="{{ '/roles/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="7" r="1.7"/><circle cx="12" cy="6" r="1.7"/><circle cx="18.5" cy="7" r="1.7"/><path d="M5.5 9v5.5M12 8v6M18.5 9v5.5M3.5 11.5l2 -.5 4.5 0 2-1 2 1 4.5 0 2 .5M5.5 14.5l-1.5 4M5.5 14.5l1.5 4M12 14l-1.5 4.5M12 14l1.5 4.5M18.5 14.5l-1.5 4M18.5 14.5l1.5 4"/></svg><span class="boat-title">Roles</span><span class="boat-sub">a place for each of us</span></a>
-  <a class="boat" style="--i:4" href="{{ '/planning/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20c3-1 4-4 7-5s6 0 7-3 0-4 1-5.5" stroke-dasharray="1.6 2.2"/><path d="M19 2.8l.9 2 2.2.2-1.7 1.4.6 2.1-2-1.2-1.9 1.2.5-2.1-1.6-1.4 2.2-.2z"/></svg><span class="boat-title">Planning &amp; PATH</span><span class="boat-sub">set a good direction</span></a>
-  <a class="boat" style="--i:5" href="{{ '/card-deck/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="10" height="14" rx="1.5" transform="rotate(-8 9 13)"/><rect x="10" y="4.5" width="10" height="14" rx="1.5" transform="rotate(7 15 11.5)"/></svg><span class="boat-title">Card deck</span><span class="boat-sub">the pattern language</span></a>
-  <a class="boat" style="--i:6" href="{{ '/training/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5C9.5 5.6 6.5 5.4 3.5 6.3v11.2c3-.9 6-.6 8.5 1.3 2.5-1.9 5.5-2.2 8.5-1.3V6.3c-3-.9-6-.7-8.5 1.2z"/><path d="M12 7.5v11.3"/></svg><span class="boat-title">Training</span><span class="boat-sub">the four-session series</span></a>
-  <a class="boat" style="--i:7" href="{{ '/teachers/' | relative_url }}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 21c.6-2.4.2-4.2-.8-5.8-.8-1.3-.4-2.8.8-3.8M12.5 21c.2-2 1.2-3.4 2.6-4.4 1-.7 1.4-1.8 1.2-3"/><path d="M6 12.5c-2-.3-3-2.2-2.2-3.8.6-1.2 2-1.6 3-1.2.2-2 2-3.4 4-3 1.2-1.6 3.6-1.8 5-.4 1.8-.4 3.6 1 3.4 2.9 1.5.6 2 2.4 1 3.6-.8 1-2.2 1.3-3.3.9-1 1.3-2.8 1.6-4.2.8-1.2 1-3 1.2-4.3.4-.8.4-1.6.6-2.4-.2z"/></svg><span class="boat-title">Our teachers</span><span class="boat-sub">whose work we stand on</span></a>
+    <span class="hub-title">The person at the center</span><span class="hub-sub">start here: gather your circle</span></a>
+  <a class="boat" style="--i:0" href="{{ '/plan/vision/' | relative_url }}">{% include mark.html name="sun" %}<span class="boat-title"><span class="boat-no">1</span>The dream</span><span class="boat-sub">capture the vision</span></a>
+  <a class="boat" style="--i:1" href="{{ '/plan/waypoint/' | relative_url }}">{% include mark.html name="path" %}<span class="boat-title"><span class="boat-no">2</span>A waypoint</span><span class="boat-sub">a positive, possible future</span></a>
+  <a class="boat" style="--i:2" href="{{ '/plan/now/' | relative_url }}">{% include mark.html name="stone" %}<span class="boat-title"><span class="boat-no">3</span>Where we are now</span><span class="boat-sub">capture the now</span></a>
+  <a class="boat" style="--i:3" href="{{ '/plan/circle/' | relative_url }}">{% include mark.html name="people" %}<span class="boat-title"><span class="boat-no">4</span>Who's with us</span><span class="boat-sub">the circle</span></a>
+  <a class="boat" style="--i:4" href="{{ '/plan/enroll/' | relative_url }}">{% include mark.html name="ring" %}<span class="boat-title"><span class="boat-no">5</span>Who to enroll</span><span class="boat-sub">where the gift is mirrored</span></a>
+  <a class="boat" style="--i:5" href="{{ '/plan/stronger/' | relative_url }}">{% include mark.html name="knot" %}<span class="boat-title"><span class="boat-no">6</span>Getting stronger</span><span class="boat-sub">staying on track</span></a>
+  <a class="boat" style="--i:6" href="{{ '/plan/bold-step/' | relative_url }}">{% include mark.html name="wave" %}<span class="boat-title"><span class="boat-no">7</span>A bold step</span><span class="boat-sub">and the next 30 days</span></a>
+  <a class="boat" style="--i:7" href="{{ '/plan/first-steps/' | relative_url }}">{% include mark.html name="lantern" %}<span class="boat-title"><span class="boat-no">8</span>First steps</span><span class="boat-sub">and the next meeting</span></a>
 </nav>
+<nav class="side side-right" aria-label="Learning and roots">
+  <a class="tab" href="{{ '/card-deck/' | relative_url }}">{% include mark.html name="cards" %}<span>Card deck</span></a>
+  <a class="tab" href="{{ '/training/' | relative_url }}">{% include mark.html name="book" %}<span>Training</span></a>
+  <a class="tab" href="{{ '/teachers/' | relative_url }}">{% include mark.html name="tree" %}<span>Our teachers</span></a>
+  <a class="tab" href="{{ '/stories/' | relative_url }}">{% include mark.html name="feather" %}<span>Stories</span></a>
+</nav>
+</div>
 
-<script>if(/boats=bows-in/.test(location.search))document.querySelector(".raft").classList.remove("sterns-in")</script>
 <p class="raft-caption">When boats ‘raft up’ on the lake, they tie alongside one another - one boat at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when the wind shifts. Pick a boat, and come aboard.</p>
 
 ## Why I call it a Star Raft
