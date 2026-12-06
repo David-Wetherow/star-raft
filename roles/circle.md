@@ -2,10 +2,19 @@
 layout: default
 title: The role of the circle as a whole
 permalink: /roles/circle/
+stones:
+  - title: "What we do together"
+    sub: "creators, makers, solution-seekers"
+    href: "#together"
+    mark: people
+  - title: "Keeping it strong"
+    sub: "warm, welcoming, accessible"
+    href: "#strong"
+    mark: heart
 ---
 A Star Raft circle isn’t a committee of helpers. It’s a crew - creators, inventors, makers, solution-seekers. Together we act as introducers, interpreters, emissaries, inviters, educators and role models.
 
-## What we do together
+## What we do together {#together}
 
 - **Use the action patterns** - the Invitation Pattern, the [Planning Pattern]({{ '/planning/' | relative_url }}), and the opportunity / action strategies.
 - **Move from ‘activity’ to companionship, connection and contribution.**
@@ -15,7 +24,7 @@ A Star Raft circle isn’t a committee of helpers. It’s a crew - creators, inv
 - **Track progress and challenges.** Watch for windows of opportunity.
 - **Celebrate success.**
 
-## Keeping the circle strong
+## Keeping the circle strong {#strong}
 
 - Keep everyone connected - and feeling safe, loved, loving, and engaged.
 - Remember, diversity works. Include young people in the circles - it will change their lives.

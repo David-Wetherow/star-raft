@@ -2,10 +2,27 @@
 layout: default
 title: Planning and PATH
 permalink: /planning/
+stones:
+  - title: "The Planning Pattern"
+    sub: "nine steps, from dream to first step"
+    href: "#planning-pattern"
+    mark: path
+  - title: "Before the PATH"
+    sub: "quiet conversations first"
+    href: "#before-path"
+    mark: leaf
+  - title: "A good life"
+    sub: "for any of us"
+    href: "#good-life"
+    mark: heart
+  - title: "Start here ..."
+    sub: "a modest first question"
+    href: "#start-here"
+    mark: stone
 ---
 Setting a good direction starts - and continues - with a person-centred plan, or simply a good conversation. Our Planning Pattern follows the shape of **PATH** (Planning Alternative Tomorrows with Hope), which we learned from Jack Pearpoint, John O’Brien and Marsha Forest, and adds a few steps for building the circle as we go.
 
-## The Planning Pattern
+## The Planning Pattern {#planning-pattern}
 
 <ol class="steps">
   <li><strong>Capture the vision.</strong> Listen as closely as possible to the hopes and dreams of the person at the centre. “Look inside the dream.” (Sometimes I ask, “What would you be doing if you won the lottery?”) The person invites friends and family to share their hopes and dreams too - but has every right to say, “I don’t want that one on my PATH.”</li>
@@ -19,11 +36,11 @@ Setting a good direction starts - and continues - with a person-centred plan, or
   <li><strong>Set the date(s) and time(s) for the next meeting.</strong></li>
 </ol>
 
-## Before the PATH
+## Before the PATH {#before-path}
 
 A good PATH usually begins with a few **pre-PATH conversations** - smaller, quieter talks with the person and the family about gifts, hopes, and who might be invited. By the time the big paper goes up on the wall, the room already feels familiar and safe.
 
-## A good life (for any of us)
+## A good life (for any of us) {#good-life}
 
 The direction we set is guided by the pattern of a good life - the same one any of us would want:
 
@@ -31,7 +48,7 @@ The direction we set is guided by the pattern of a good life - the same one any 
 - **A meaningful life, a life of purpose** - meaningful contribution, meaningful employment, meaningful life-long learning; membership, meaning, and presence.
 - **A balance between autonomy and interdependence** - a home of one’s own, financial security, safety and security, effective communication, supported decision-making, and self-directed support services and assistants.
 
-## Start here ...
+## Start here ... {#start-here}
 
 - Spend a bit of time learning about the Star Raft.
 - Start by listening.

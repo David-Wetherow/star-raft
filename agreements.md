@@ -2,10 +2,23 @@
 layout: default
 title: Core agreements and understandings
 permalink: /agreements/
+stones:
+  - title: "Core agreements"
+    sub: "what we promise each other"
+    href: "#core-agreements"
+    mark: knot
+  - title: "Core understandings"
+    sub: "what we hold to be true"
+    href: "#core-understandings"
+    mark: leaf
+  - title: "Safety"
+    sub: "\u2018major safeties\u2019, and their boundaries"
+    href: "#safety"
+    mark: lantern
 ---
 Before we push off, we agree on a few things. You’ll find these agreements in every role in the Star Raft, because every one of us carries them on board.
 
-## Core agreements
+## Core agreements {#core-agreements}
 
 - **Circle members are chosen by the person at the centre.** It’s the *person’s* circle.
 - **Conversations at the speed of trust.**
@@ -15,7 +28,7 @@ Before we push off, we agree on a few things. You’ll find these agreements in 
 - **Work to ensure continuity.**
 - **Work towards shared understanding and consent.** Keep in mind the difference between consensus (what I agree with) and consent (what I can live with).
 
-## Core understandings
+## Core understandings {#core-understandings}
 
 - All of us are standing between two ‘maps’.
 - As soon as the first person joins ... everything changes.
@@ -27,7 +40,7 @@ Before we push off, we agree on a few things. You’ll find these agreements in 
 - The presumption of competence.
 - Understand the boundaries of the circle - its focus, its circle of influence, and what lies beyond the boundary.
 
-## A note on safety
+## A note on safety {#safety}
 
 NB I want to distinguish between ‘keeping the person safe’ and ensuring safety *in what we do*. The person’s safety in general may be part of the *Important-For* discussion in PATH; it’s included in the Family Pattern; and it’s part of the broad pattern called *A Good Life*. But it’s not the circle’s role or responsibility to ensure or enforce safety outside the scope of the Star Raft circle’s work.
 

@@ -2,10 +2,23 @@
 layout: default
 title: Coach, facilitator and convenor
 permalink: /roles/coach/
+stones:
+  - title: "The coach / guide"
+    sub: "a temporary \u2018second boat in\u2019"
+    href: "#coach"
+    mark: lantern
+  - title: "The facilitator"
+    sub: "coffee, and a modest question"
+    href: "#facilitator"
+    mark: knot
+  - title: "The convenor"
+    sub: "persistence, and a little stubbornness"
+    href: "#convenor"
+    mark: stone
 ---
 These are the roles that help a circle get started, and keep it going. If you take one of them on, go into the work with this mindset: *my role is to teach others to do this!*
 
-## The coach / the guide
+## The coach / the guide {#coach}
 
 - Introduce the person at the centre, and the family, to the Star Raft pattern - what it offers, why the work is important, and what happens as soon as the first person joins.
 - Introduce the idea of abundance, and of extending connections.
@@ -14,14 +27,14 @@ These are the roles that help a circle get started, and keep it going. If you ta
 - Serve as a temporary ‘second boat in’.
 - Teach and learn ‘the ropes’. Teach and learn to sail.
 
-## The facilitator
+## The facilitator {#facilitator}
 
 - Help the family ‘map’ their relationships, and invite the first circle candidates.
 - Start with people whom they already know and trust. And make the first question modest: *“Come, have coffee, and help us think about this for a while.”*
 - Lead the initial planning sessions, using a framework for setting a good direction.
 - Hold the core agreements, and the agreements on ‘major safeties’.
 
-## The convenor
+## The convenor {#convenor}
 
 The convenor organizes, renews and sustains the circle - generating excitement through invitation and inspiration. It’s possibly the first role, not the tenth.
 

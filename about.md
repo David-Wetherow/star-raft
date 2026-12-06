@@ -2,10 +2,27 @@
 layout: default
 title: What the Star Raft is
 permalink: /about/
+stones:
+  - title: "The Star Raft is ..."
+    sub: "nine things it is"
+    href: "#is"
+    mark: stone
+  - title: "... and is not"
+    sub: "what it isn\u2019t, and why that matters"
+    href: "#is-not"
+    mark: shell
+  - title: "Why \u2018free\u2019?"
+    sub: "free in eight different ways"
+    href: "#free"
+    mark: sun
+  - title: "Two maps"
+    sub: "the service system, and the shoreline"
+    href: "#two-maps"
+    mark: wave
 ---
 I’d like to avoid any confusion about what we’re building here, so let me say it both ways.
 
-## The Star Raft is ...
+## The Star Raft is ... {#is}
 
 - A focus on one person, or one person and their family.
 - An enduring circle of support, expanded connection and creative action.
@@ -17,7 +34,7 @@ I’d like to avoid any confusion about what we’re building here, so let me sa
 - On-purpose, visible, intentional.
 - Universally designed - readily adapted for people in very different circumstances.
 
-## The Star Raft is not ...
+## The Star Raft is not ... {#is-not}
 
 - A ‘placement’.
 - A cure, a panacea, or an easy fix. (There will be turbulent times.)
@@ -27,7 +44,7 @@ I’d like to avoid any confusion about what we’re building here, so let me sa
 - A replacement for the family.
 - A guarantee of safety in realms outside of what we are doing together.
 
-## Why ‘free’?
+## Why ‘free’? {#free}
 
 - ‘Free’ because we want people to freely learn it, share it, participate in it, facilitate it, teach it, and expand it.
 - ‘Free’ because it creates a free and safe space in the lives of families and friends who live with disabilities.
@@ -38,7 +55,7 @@ I’d like to avoid any confusion about what we’re building here, so let me sa
 - ‘Free’ because the family’s and the person’s dream is always at the centre.
 - ‘Free’ so families are free from the requirement to define themselves in catastrophic terms in order to get needed resources. (I’ve described this as a game of ‘competitive misery’.) The psychiatrist Thomas Szasz said, “In the animal world it’s eat or be eaten. In the human world it’s define or be defined.” We are taking back the power of definition.
 
-## Standing between two maps
+## Standing between two maps {#two-maps}
 
 All of us are standing between two ‘maps’.
 

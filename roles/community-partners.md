@@ -2,10 +2,19 @@
 layout: default
 title: The role of community partners
 permalink: /roles/community-partners/
+stones:
+  - title: "What we\u2019re asking"
+    sub: "stay for \u2018a while\u2019"
+    href: "#asking"
+    mark: knot
+  - title: "Where you\u2019re anchored"
+    sub: "standing, influence, trust"
+    href: "#anchored"
+    mark: tree
 ---
 You’re here because someone invited you - a friend, a neighbour, someone from work, from school, from your faith community. Thank you for coming aboard.
 
-## What we’re asking
+## What we’re asking {#asking}
 
 - **Spend a bit of time learning about the Star Raft.**
 - **Agree to stay for ‘a while’.**
@@ -18,7 +27,7 @@ You’re here because someone invited you - a friend, a neighbour, someone from 
 - **Invite people into collaboration,** share the dream, and take turns sharing the nautical roles.
 - **Make and keep agreements on ‘major safeties’.**
 
-## Where are you ‘anchored’?
+## Where are you ‘anchored’? {#anchored}
 
 Each of us is anchored somewhere - places where we have standing, influence and trust. A workplace. A community association, or a more informal one. A learning place. A neighbourhood. ‘A great good place’ - the coffee shop, the pub, the barber’s. And, of course, our relationships.
 

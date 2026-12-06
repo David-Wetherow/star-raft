@@ -2,8 +2,19 @@
 layout: default
 title: Nautical roles
 permalink: /roles/nautical/
+stones:
+  - title: "The roles"
+    sub: "skipper, navigator, map maker ..."
+    href: "#roles-table"
+    mark: drift
+  - title: "What we carry on board"
+    sub: "gifts in the hold"
+    href: "#carry-on-board"
+    mark: shell
 ---
 On a boat, everyone has a job - and the crew knows it. In a Star Raft we **take turns** sharing the nautical roles, so nobody carries the whole load, and everybody learns the ropes. (The Skipper’s job includes modelling each role and coaching others into it.)
+
+<span id="roles-table"></span>
 
 | Role | What it involves |
 |---|---|
@@ -20,6 +31,6 @@ On a boat, everyone has a job - and the crew knows it. In a Star Raft we **take 
 | **The Gift-Holder** | *To be described.* |
 | **The Coach / Guide** | See [Coach, facilitator and convenor]({{ '/roles/coach/' | relative_url }}). |
 
-## What does each person ‘carry on board’?
+## What does each person ‘carry on board’? {#carry-on-board}
 
 For each person in the circle, the Map Maker asks about their interests, passions, skills and gifts, profession, culture and traditions, values, dreams and hopes, projects, concrete resources, valued social roles, what they are curious about or searching for, and the burning questions they bring. You’ll be surprised what’s been sitting in the hold all along.

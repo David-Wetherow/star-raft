@@ -113,3 +113,38 @@ ol.steps li { margin-bottom: .8rem; }
 @media (max-width: 480px) { .boat-sub, .hub-sub { display: none; } }
 .raft-caption { text-align: center; color: var(--ink-soft); font-style: italic; font-size: 1rem; max-width: 560px; margin: 0 auto 1.5rem; }
 @media (max-width: 600px) { body { font-size: 17px; } h1 { font-size: 1.9rem; } .home-intro h1 { font-size: 2.2rem; } .site-header .wrap { justify-content: center; } nav:not(.raft) { justify-content: center; } }
+
+/* ---------- Scattered stones: each page's sections ---------- */
+.stones { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1.2rem 2.2rem; margin: 1.6rem 0 2.8rem; padding: .5rem 0 1rem; }
+.pebble-item { --size: 9.5rem; display: flex; flex-direction: column; align-items: center; width: calc(var(--size) + 2rem); text-decoration: none; color: var(--ink); }
+.pebble { width: var(--size); height: calc(var(--size) * .92); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background: var(--paper); border: 1.6px solid var(--ink); padding: .6rem;
+  border-radius: 48% 52% 50% 50% / 53% 47% 53% 47%; transform: rotate(var(--tilt, 0deg));
+  transition: transform .35s ease, background .35s ease, color .35s ease; }
+.pebble .mark { width: 2.5rem; height: 2.5rem; color: var(--red); stroke-width: 1.2; }
+.pebble-title { font: 700 1rem/1.2 var(--serif-head); margin-top: .35rem; }
+.pebble-note { margin-top: .55rem; font: italic .88rem/1.35 var(--serif-body); color: var(--muted); text-align: center; max-width: 11rem; }
+.pebble-item:hover .pebble, .pebble-item:focus-visible .pebble { background: var(--ink); color: var(--paper); transform: rotate(var(--tilt, 0deg)) translateY(-3px) scale(1.04); }
+.pebble-item:hover .mark, .pebble-item:focus-visible .mark { color: #e8a093; }
+.pebble-item:hover .pebble-note { color: var(--ink-soft); }
+.pebble-item:focus-visible { outline: none; }
+.pebble-item:focus-visible .pebble { outline: 2px solid var(--red); outline-offset: 4px; }
+/* a gentle, irregular scatter */
+.pebble-item:nth-child(6n+1) { --size: 10rem;  --tilt: -4deg; margin-top: .4rem; }
+.pebble-item:nth-child(6n+2) { --size: 8.6rem; --tilt: 3deg;  margin-top: 2.4rem; }
+.pebble-item:nth-child(6n+3) { --size: 9.6rem; --tilt: -1deg; margin-top: 0; }
+.pebble-item:nth-child(6n+4) { --size: 8.9rem; --tilt: 5deg;  margin-top: 1.8rem; }
+.pebble-item:nth-child(6n+5) { --size: 9.8rem; --tilt: -3deg; margin-top: .8rem; }
+.pebble-item:nth-child(6n)   { --size: 8.4rem; --tilt: 2deg;  margin-top: 2.8rem; }
+.pebble-item:nth-child(odd) .pebble  { border-radius: 52% 48% 46% 54% / 47% 53% 49% 51%; }
+.pebble-item:nth-child(3n) .pebble   { border-radius: 50% 50% 55% 45% / 51% 45% 55% 49%; }
+.stones + p, .stones + h2 { margin-top: 0; }
+h2[id] { scroll-margin-top: 1.2rem; }
+@media (max-width: 600px) {
+  .stones { gap: .6rem 1rem; }
+  .pebble-item { --size: 7.4rem !important; width: 8.6rem; margin-top: 0 !important; }
+  .pebble-item:nth-child(even) { margin-top: 1.4rem !important; }
+  .pebble .mark { width: 1.6rem; height: 1.6rem; }
+  .pebble-title { font-size: .9rem; }
+  .pebble-note { font-size: .8rem; }
+}

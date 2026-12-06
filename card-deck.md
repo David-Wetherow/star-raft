@@ -2,6 +2,19 @@
 layout: default
 title: The Star Raft card deck
 permalink: /card-deck/
+stones:
+  - title: "The suits"
+    sub: "nine chapters of the deck"
+    href: "#suits"
+    mark: cards
+  - title: "Named patterns"
+    sub: "family, invitation, planning ..."
+    href: "#named-patterns"
+    mark: knot
+  - title: "Strategies"
+    sub: "opportunity and action"
+    href: "#strategies"
+    mark: path
 ---
 I’ve written the Star Raft as a **pattern language**, and I’m publishing it as a deck of cards. The idea comes from the architect Christopher Alexander’s *A Pattern Language*, and from friends like the GroupWorks folks, who have applied it to the way groups work together. Peter Kaminski put it beautifully:
 
@@ -9,7 +22,7 @@ I’ve written the Star Raft as a **pattern language**, and I’m publishing it 
 
 A pattern language isn’t a story, and it isn’t a complete course. Practice is best learned by doing, alongside someone who has done it before. The cards are a companion for that - something to browse, reflect on, and put to work right away, alone or with your circle. We like to start each circle meeting with a card deck exercise.
 
-## The suits of the deck
+## The suits of the deck {#suits}
 
 - **A Good Life (for any of us)**
 - **A Nautical Metaphor**
@@ -21,11 +34,11 @@ A pattern language isn’t a story, and it isn’t a complete course. Practice i
 - **Participant Roles**
 - **Opportunity <> Action Strategies**
 
-## Named patterns
+## Named patterns {#named-patterns}
 
 The Family Pattern · The Invitation Pattern · The Planning Pattern · The Pattern for ‘Rafting Up’ · The Pattern for Continuity · The Pattern for Taking Leave · The 4-Meeting Series Pattern · The Navigation Pattern · Reflection Patterns (Judith Snow’s, Michael Smull’s, and your own)
 
-## Opportunity <> Action Strategies
+## Opportunity <> Action Strategies {#strategies}
 
 - Build a conscious, on-purpose circle, one invitation at a time.
 - Start with a good map.
