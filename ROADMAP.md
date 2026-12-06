@@ -36,6 +36,15 @@ Needs a hosted backend, a privacy policy, and security rules agreed with David b
 - [ ] Orientation for new circle members from the team's own plan
 - [ ] Sharing links for social media and messaging
 
+## Voice and coaching (ideas, needs David's consent)
+
+- [ ] "Listen to this page" button using the browser's built-in voice (free, no server)
+- [ ] Gather clean recordings of David's voice (talks, videos) with his written OK
+- [ ] David's voice clone (e.g. ElevenLabs Professional Voice Cloning; David verifies it himself) to pre-record page readings as audio files
+- [ ] Rules for the clone: only his own words, labelled as an AI voice, David can withdraw it
+- [ ] AI coach (needs the server and logins): reads a circle's PATH plan and workbooks against the method (agreements, roles, PATH steps, card deck) and suggests what's missing, next steps and questions to ask; never decides for the circle
+- [ ] Privacy rules for the coach agreed with David before any real plans go through it
+
 ## Card deck and training
 
 - [ ] Animated presentations for each suit of the card deck
