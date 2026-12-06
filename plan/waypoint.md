@@ -23,6 +23,7 @@ workbook:
     type: date
     label: By when?
   - k: picture
+    icon: path
     plan: future.picture
     label: Describe it as if it has already happened
     hint: “That’s great! How did that happen? Who helped?”

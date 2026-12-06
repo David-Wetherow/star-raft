@@ -5,7 +5,7 @@
   {%- if wb.intro %}<p class="hint">{{ wb.intro }}</p>{% endif %}
   <p class="wb-privacy">Nothing is sent anywhere, and the site keeps no copy. <strong>Download the whole plan at the end of each planning session.</strong> <a href="#store-choice-wb">Where is it kept while I work?</a></p>
   {%- for p in wb.prompts %}
-  <label class="wb-prompt">{{ p.label }}{% if p.hint %}<small>{{ p.hint }}</small>{% endif %}{% if p.type %}<input type="{{ p.type }}" data-wbk="{{ p.k }}"{% if p.plan %} data-plan="{{ p.plan }}"{% endif %}>{% else %}<textarea rows="{{ p.rows | default: 3 }}" data-wbk="{{ p.k }}"{% if p.plan %} data-plan="{{ p.plan }}"{% endif %}></textarea>{% endif %}</label>
+  <label class="wb-prompt{% if p.icon %} has-icon{% endif %}">{% if p.icon %}<span class="wb-icon">{% include mark.html name=p.icon %}</span>{% endif %}{{ p.label }}{% if p.hint %}<small>{{ p.hint }}</small>{% endif %}{% if p.type %}<input type="{{ p.type }}" data-wbk="{{ p.k }}"{% if p.plan %} data-plan="{{ p.plan }}"{% endif %}>{% else %}<textarea rows="{{ p.rows | default: 3 }}" data-wbk="{{ p.k }}"{% if p.plan %} data-plan="{{ p.plan }}"{% endif %}></textarea>{% endif %}</label>
   {%- endfor %}
   {%- if wb.checks %}
   <h3>Checklist</h3>

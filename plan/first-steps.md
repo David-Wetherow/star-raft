@@ -23,10 +23,12 @@ workbook:
   intro: Anything you write here also fills in the same part of the planner, so you can work step by step or all at once.
   prompts:
   - k: next
+    icon: cup
     plan: steps.nextMeeting
     type: datetime-local
     label: Next meeting
   - k: where
+    icon: house
     label: Where, and who’s hosting?
     rows: 2
   checks:

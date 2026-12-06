@@ -23,15 +23,18 @@ workbook:
   intro: Anything you write here also fills in the same part of the planner, so you can work step by step or all at once.
   prompts:
   - k: gifts
+    icon: hearts
     plan: person.gifts
     label: Their gifts
     hint: What do people love and admire about them?
   - k: dream
+    icon: sun
     plan: person.dream
     label: Their dream, in their words
     hint: “Look inside the dream.”
     rows: 5
   - k: others
+    icon: people
     label: Dreams others hold for them, that they want on their PATH
     hint: Only the ones the person has said yes to.
   checks:

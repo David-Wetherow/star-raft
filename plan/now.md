@@ -19,6 +19,7 @@ workbook:
   intro: Anything you write here also fills in the same part of the planner, so you can work step by step or all at once.
   prompts:
   - k: snapshot
+    icon: person
     plan: now.snapshot
     label: What’s happening now
   - k: helping

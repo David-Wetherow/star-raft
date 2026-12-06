@@ -19,9 +19,11 @@ workbook:
   intro: Anything you write here also fills in the same part of the planner, so you can work step by step or all at once.
   prompts:
   - k: mirrored
+    icon: house
     plan: grow.mirrored
     label: Where in the community is the person’s gift or interest ‘mirrored’?
   - k: enroll
+    icon: enroll
     plan: grow.enroll
     label: Whom do we need to enroll, and what will we ask them?
   checks:

@@ -19,10 +19,12 @@ workbook:
   intro: Anything you write here also fills in the same part of the planner, so you can work step by step or all at once.
   prompts:
   - k: bold
+    icon: foot
     plan: steps.bold
     label: At least one bold step
     rows: 2
   - k: days30
+    icon: arrow
     plan: steps.days30
     label: What we can do in the next 30 days
   checks:

@@ -837,3 +837,10 @@ a.ext::after { content: "↗"; font-size: .75em; margin-left: .15em; color: var(
 .hero-hull h1 { font-size: clamp(1.2rem, 2.2vw, 1.7rem); line-height: 1.2; }
 .hero-hull.long h1 { font-size: clamp(1.05rem, 1.7vw, 1.3rem); }
 @media (max-width: 760px) { .hero-hull h1 { font-size: clamp(1.05rem, 5.2vw, 1.45rem); } .hero-hull.long h1 { font-size: clamp(.9rem, 4.1vw, 1.1rem); letter-spacing: 0; } }
+
+/* David's drawings beside the key planning prompts */
+.wb-prompt.has-icon { position: relative; padding-left: 3.6rem; min-height: 3rem; padding-top: .35rem; }
+.wb-icon { position: absolute; left: 0; top: -.1rem; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; color: var(--red); border: 1.3px solid var(--stone); border-radius: 50%; background: rgba(255,255,255,.5); }
+.wb-icon .mark { width: 2.1rem !important; height: 2.1rem !important; position: static; }
+.wb-prompt.has-icon textarea, .wb-prompt.has-icon input { margin-left: -3.6rem; width: calc(100% + 3.6rem); }
+@media print { .wb-icon { color: #000; } }

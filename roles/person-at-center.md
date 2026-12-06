@@ -25,9 +25,11 @@ workbook:
   intro: "Before we plan anything, we listen. Use this to gather what the circle needs to know - ideally with the person, in their words, at the speed of trust. Write only what they are happy for the circle to hold."
   prompts:
     - k: name
+      icon: person
       label: "Who are you, and what do you like to be called?"
       rows: 2
     - k: gifts
+      icon: hearts
       label: "Your gifts"
       hint: "What do people love and admire about you? What do you bring to a room?"
     - k: to
@@ -37,11 +39,14 @@ workbook:
       label: "What is important FOR you"
       hint: "Health, safety and the supports that matter - held with equal value."
     - k: voice
+      icon: cloud
       label: "How you communicate, and how we can listen best"
       hint: "Words, signs, looks, devices, the people who know you well."
     - k: people
+      icon: people
       label: "Who is already in your life, and who do you trust?"
     - k: dream
+      icon: sun
       label: "Your hopes and dreams, as you tell them"
       rows: 4
   checks:

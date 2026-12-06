@@ -23,6 +23,7 @@ workbook:
   intro: Anything you write here also fills in the same part of the planner, so you can work step by step or all at once.
   prompts:
   - k: stronger
+    icon: arrow
     plan: grow.stronger
     label: What do we need to do to get stronger?
   checks:

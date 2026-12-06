@@ -23,12 +23,15 @@ workbook:
   intro: Anything you write here also fills in the same part of the planner, so you can work step by step or all at once.
   prompts:
   - k: who
+    icon: people
     label: Who is already in here with us?
     hint: Add each person, with their role, in the planner.
   - k: carry
+    icon: hearts
     label: What do we carry on board?
     hint: Gifts, skills, connections, time, resources.
   - k: anchored
+    icon: house
     label: Where are we anchored?
     hint: Places where someone has standing, influence and trust.
   checks:
