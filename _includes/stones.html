@@ -2,7 +2,7 @@
 <div class="stones" role="navigation" aria-label="On this page">
 {%- for s in page.stones %}
   {%- assign href = s.href -%}{%- unless href contains '#' -%}{%- assign href = s.href | relative_url -%}{%- endunless %}
-  <a class="pebble-item" href="{{ href }}">
+  <a class="pebble-item{% if s.href contains 'person-at-center' %} is-person{% endif %}" href="{{ href }}">
     <span class="pebble">{% include mark.html name=s.mark %}<span class="pebble-title">{{ s.title }}</span></span>
     {%- if s.sub %}<span class="pebble-note">{{ s.sub }}</span>{% endif %}
   </a>

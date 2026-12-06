@@ -142,8 +142,68 @@ ol.steps li { margin-bottom: .8rem; }
 h2[id] { scroll-margin-top: 1.2rem; }
 @media (max-width: 600px) {
   .stones { gap: .6rem 1rem; }
-  .pebble-item { --size: 8.2rem !important; width: 9rem; margin-top: 0 !important; }
+  .pebble-item { --size: 7.6rem !important; margin-top: 0 !important; }
   .pebble-item:nth-child(even) { margin-top: 1.4rem !important; }
   .pebble .mark { width: 1.6rem; height: 1.6rem; }
   .pebble-note { font-size: .8rem; }
+}
+
+/* ---------- Hulls: everything that gathers around the person ---------- */
+/* Boats seen from above: an irregular block with a gently pointed bow. The person stays a circle. */
+.pebble-item { width: auto; }
+.pebble {
+  position: relative; width: calc(var(--size) * 1.32); height: calc(var(--size) * .78);
+  padding: .9rem 1.6rem .9rem 1.2rem;
+  border-radius: 16% 50% 50% 14% / 26% 50% 50% 24%;
+}
+.pebble::before { content: ""; position: absolute; inset: 6px 9px 6px 7px; border: 1px solid currentColor; opacity: .18; border-radius: inherit; pointer-events: none; }
+.pebble-item:nth-child(odd) .pebble  { border-radius: 50% 15% 13% 50% / 50% 24% 28% 50%; padding: .9rem 1.2rem .9rem 1.6rem; }
+.pebble-item:nth-child(3n) .pebble   { border-radius: 13% 52% 47% 17% / 30% 50% 50% 22%; }
+.pebble-item:nth-child(4n) .pebble   { border-radius: 47% 18% 14% 53% / 50% 30% 22% 50%; padding: .9rem 1.2rem .9rem 1.6rem; }
+.pebble-note { max-width: 13rem; }
+.pebble-title { font-size: min(1.05rem, 9.6cqw); }
+/* the person at the centre is always a circle */
+.pebble-item.is-person .pebble { width: calc(var(--size) * 1.02); height: var(--size); padding: .8rem;
+  border-radius: 49% 51% 47% 53% / 52% 48% 52% 48% !important; background: var(--red); color: var(--paper); border-color: var(--red); }
+.pebble-item.is-person .pebble::before { display: none; }
+.pebble-item.is-person .mark { color: var(--paper); }
+.pebble-item.is-person:hover .pebble { background: var(--red-deep); }
+
+/* home raft: boats as hulls around the circle */
+.boat { width: 25cqw; height: 15.5cqw; padding: 0 3cqw 0 2.2cqw;
+  border-radius: 16% 50% 50% 14% / 26% 50% 50% 24%; }
+.boat::before { content: ""; position: absolute; inset: .9cqw 1.3cqw .9cqw 1cqw; border: 1px solid currentColor; opacity: .18; border-radius: inherit; pointer-events: none; }
+.boat:nth-of-type(odd) { border-radius: 50% 15% 13% 50% / 50% 24% 28% 50%; padding: 0 2.2cqw 0 3cqw; }
+.boat:nth-of-type(3n)  { border-radius: 13% 52% 47% 17% / 30% 50% 50% 22%; }
+.boat .mark { width: 5.4cqw; height: 5.4cqw; }
+.boat-title { font-size: clamp(10px, 2.45cqw, 16px); }
+.boat-sub { padding: 0 1cqw; }
+@media (max-width: 600px) {
+  .pebble-item { width: auto; }
+  .pebble { width: calc(var(--size) * 1.18); height: calc(var(--size) * .82); padding: .6rem 1.1rem .6rem .8rem; }
+  .pebble-item:nth-child(odd) .pebble, .pebble-item:nth-child(4n) .pebble { padding: .6rem .8rem .6rem 1.1rem; }
+  .pebble-note { max-width: 10rem; }
+}
+/* breathing room inside the home raft */
+.boat { width: 26.5cqw; height: 16.5cqw; padding: 0 3.6cqw 0 2.8cqw; }
+.boat:nth-of-type(odd) { padding: 0 2.8cqw 0 3.6cqw; }
+.boat-sub { font-size: clamp(8px, 1.5cqw, 11.5px); padding: 0; }
+.hub-title { padding: 0 4.5cqw; font-size: clamp(11px, 2.6cqw, 17px); }
+.hub-sub { padding: 0 6.5cqw; font-size: clamp(9px, 1.7cqw, 12px); }
+.hub-art { width: 12cqw; height: 12cqw; }
+@media (max-width: 600px) {
+  .pebble-title { font-size: min(1rem, 12.5cqw); }
+  .pebble { height: auto; min-height: calc(var(--size) * .82); }
+}
+@media (max-width: 600px) {
+  .pebble-item { --size: 8.4rem !important; }
+  .pebble { padding: .7rem 1.3rem .7rem 1rem; }
+  .pebble-item:nth-child(odd) .pebble, .pebble-item:nth-child(4n) .pebble { padding: .7rem 1rem .7rem 1.3rem; }
+  .pebble-title { font-size: min(1rem, 11.5cqw); }
+}
+@media (max-width: 420px) {
+  .boat, .boat:nth-of-type(odd) { padding: 0 1.6cqw; }
+  .boat-title { font-size: clamp(9px, 3cqw, 12px); }
+  .hub-art { width: 9cqw; height: 9cqw; }
+  .hub-title { font-size: clamp(9.5px, 3.2cqw, 12px); padding: 0 4cqw; }
 }
