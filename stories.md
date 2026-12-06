@@ -8,8 +8,8 @@ I’ve always found that the method makes the most sense through stories - about
 
 <p class="note">Stories are being gathered now. Each one will be shared with the permission of the people in it.</p>
 
-{% assign story_pages = site.pages | where_exp: "p", "p.stones or p.stones_collection" | where_exp: "p", "p.no_story != true" | sort: "url" %}
-{% for p in story_pages %}
+{% assign all_pages = site.pages | sort: "url" %}
+{% for p in all_pages %}{% if p.no_story != true %}{% if p.stones or p.stones_collection %}
 <h2 id="{{ p.url | slugify }}">{{ p.title }}</h2>
 <p class="note">A story for <a href="{{ p.url | relative_url }}">{{ p.title }}</a> is coming.</p>
-{% endfor %}
+{% endif %}{% endif %}{% endfor %}
