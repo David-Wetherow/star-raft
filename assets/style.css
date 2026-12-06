@@ -818,3 +818,7 @@ a.ext::after { content: "↗"; font-size: .75em; margin-left: .15em; color: var(
 .seal { width: 2.7rem; height: 2.7rem; }
 /* the side boats carry wide words, so their icons ride further out toward the bow */
 .raft.sterns-in .boat[style*="--i:2"] > .mark, .raft.sterns-in .boat[style*="--i:6"] > .mark { transform: translate(-50%, -50%) translate(calc(cos(var(--angle)) * 8.6cqw), calc(sin(var(--angle)) * 8.6cqw)); }
+.journey .pebble-item:not(.is-person) .pebble { align-items: flex-start; text-align: left; padding: .5rem 4.6rem .5rem 2.3rem !important; }
+.journey .pebble-item:not(.is-person) .pebble-title { text-align: left; }
+.journey .pebble-item:not(.is-person) .pebble .mark { right: 20%; }
+@media (max-width: 600px) { .journey .pebble-item:not(.is-person) .pebble { padding: .5rem 4.2rem .5rem 2.2rem !important; } }
