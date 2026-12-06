@@ -387,3 +387,29 @@ body.is-listening .site-header { position:relative; }
 ::highlight(sr-word) { background-color: rgba(168,38,27,.28); color: var(--ink); }
 main { scroll-margin-top: 0; }
 @media print { .listen { display:none !important; } }
+
+/* ---------- Home raft: bows pointed in toward the person ----------
+   The hull is drawn by ::after and turned to face the centre; the words stay upright inside it. */
+.raft .boat { --dy: 0cqw !important; background: transparent !important; border: none !important; isolation: isolate;
+  width: 19cqw; height: 13cqw; padding: 0 !important; border-radius: 0 !important; }
+.raft .boat::after, .raft .boat::before { content: ""; position: absolute; left: 50%; top: 50%; pointer-events: none;
+  transform: translate(-50%, -50%) rotate(calc(var(--angle) + 180deg)); border-radius: 16% 50% 50% 14% / 26% 50% 50% 24%; }
+.raft .boat::after { z-index: -1; width: 26cqw; height: 17cqw; background: var(--paper); border: 1.6px solid var(--ink);
+  transition: background .35s ease; }
+.raft .boat::before { z-index: 0; right: auto; bottom: auto; width: 23.6cqw; height: 14.9cqw; border: 1px solid currentColor; opacity: .18; }
+.raft .boat:nth-of-type(3n)::after, .raft .boat:nth-of-type(3n)::before,
+.raft .boat:nth-of-type(4n+1)::after, .raft .boat:nth-of-type(4n+1)::before { border-radius: 13% 52% 47% 17% / 30% 50% 50% 22%; }
+.raft .boat:hover, .raft .boat:focus-visible { background: transparent !important; }
+.raft .boat:hover::after, .raft .boat:focus-visible::after { background: var(--ink); }
+/* top and bottom boats lie lengthwise up and down: give their words a narrower, taller box */
+.raft .boat[style*="--i:0"], .raft .boat[style*="--i:4"] { width: 15.5cqw; height: 22cqw; }
+/* corner boats sit at 45 degrees: keep the words to the middle of the hull */
+.raft .boat[style*="--i:1"], .raft .boat[style*="--i:3"], .raft .boat[style*="--i:5"], .raft .boat[style*="--i:7"] { width: 14.5cqw; height: 16cqw; }
+.raft .boat .boat-title { padding: 0; }
+.raft .boat .progress-dot { top: 50%; right: auto; left: 50%; transform: rotate(calc(var(--angle) + 180deg)) translateX(-11.5cqw) translate(-50%, -50%); transform-origin: 0 0; }
+
+.raft .boat { transform: translate(-50%, -50%) rotate(var(--angle)) translateX(35cqw) rotate(calc(-1 * var(--angle))); }
+.raft .boat:hover, .raft .boat:focus-visible { transform: translate(-50%, -50%) rotate(var(--angle)) translateX(35cqw) rotate(calc(-1 * var(--angle))) scale(1.05); }
+.raft .boat[style*="--i:1"]::after, .raft .boat[style*="--i:3"]::after, .raft .boat[style*="--i:5"]::after, .raft .boat[style*="--i:7"]::after { width: 26.5cqw; height: 19.5cqw; }
+.raft .boat[style*="--i:1"]::before, .raft .boat[style*="--i:3"]::before, .raft .boat[style*="--i:5"]::before, .raft .boat[style*="--i:7"]::before { width: 24.1cqw; height: 17.3cqw; }
+.raft .boat[style*="--i:1"], .raft .boat[style*="--i:3"], .raft .boat[style*="--i:5"], .raft .boat[style*="--i:7"] { width: 13cqw; }

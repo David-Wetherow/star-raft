@@ -11,7 +11,7 @@ title: Home
   <svg class="raft-water" viewBox="0 0 100 100" aria-hidden="true">
     <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter></defs>
     <g filter="url(#rough)">
-    <circle class="thread" cx="50" cy="50" r="37"/>
+    <circle class="thread" cx="50" cy="50" r="35"/>
     </g>
   </svg>
   <a class="hub" href="{{ '/roles/person-at-center/' | relative_url }}">
