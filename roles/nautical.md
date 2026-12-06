@@ -12,24 +12,24 @@ stones:
     href: "#carry-on-board"
     mark: shell
 ---
-On a boat, everyone has a job - and the crew knows it. In a Star Raft we **take turns** sharing the nautical roles, so nobody carries the whole load, and everybody learns the ropes. (The Skipper’s job includes modelling each role and coaching others into it.)
+On a boat, everyone has a job - and the crew knows it. Here are the jobs in a Star Raft, in plain language first, with the nautical name in brackets. In a Star Raft we **take turns** sharing the nautical roles, so nobody carries the whole load, and everybody learns the ropes. (The Skipper’s job includes modelling each role and coaching others into it.)
 
 <span id="roles-table"></span>
 
-| Role | What it involves |
+| Who | What it involves |
 |---|---|
-| **The Owner** | The person at the centre. Sets a good direction, invites people into collaboration, and invites the hopes, dreams and commitments of others. |
-| **The Skipper** | Organises the overall work of the circle, models each nautical role and coaches others into them, and works towards consent in times of disagreement, confusion or disappointment. |
-| **The Convenor** | Gathers people and keeps the circle going. See [Coach, facilitator and convenor]({{ '/roles/coach/' | relative_url }}). |
-| **The Navigator** | Facilitates planning, keeps in view the big picture and the long haul, sails "with your thumb on the chart" in close quarters, and tracks progress and challenges. |
-| **The Map Maker** | Identifies what each person carries on board and where each person is anchored, keeps the tracking maps, and spots windows of opportunity. |
-| **The Log Keeper** | Maps and tracks changes over time, including how the circle pays it forward. |
-| **The Harbour Pilot** | Opens doors to places where they have standing and influence, and anchors the circle in the "sweet places" in community. |
-| **The Hospitality Officer** | Keeps meetings warm, welcoming and accessible: invitations, refreshments, transport, adapted materials, online meeting support, and recognising everyone's contribution. |
-| **The Radio Operator** | Keeps everyone connected: dates, times and places, confirming who's coming, inviting the people agreed at the last meeting, and linking to the wider Star Raft community. |
-| **The Safety Officer** | Brings risk questions to the table, maps hazards, keeps the "man overboard" drill down pat, and holds what is important *to* and *for* the person with equal value. |
-| **The Gift-Holder** | *To be described.* |
-| **The Coach / Guide** | See [Coach, facilitator and convenor]({{ '/roles/coach/' | relative_url }}). |
+| **The person at the centre** *(Owner)* | Whose circle it is. Chooses who is invited, and their hopes and dreams set the direction. |
+| **Organizer** *(Skipper)* | Keeps the overall work of the circle moving, helps others learn each role, and helps the group find agreement when things get hard. |
+| **Gathers the circle** *(Convenor)* | Brings people together, invites new members, and keeps energy and excitement up. |
+| **Planning lead** *(Navigator)* | Leads planning conversations, keeps the big picture and the long haul in view, and tracks progress. |
+| **Maps people and connections** *(Map Maker)* | Notes what each person brings, where each person has standing and trust, and spots new opportunities. |
+| **Keeps the record** *(Log Keeper)* | Takes notes, keeps track of changes over time, and records how the circle pays it forward. |
+| **Community connector** *(Harbour Pilot)* | Opens doors to places where they have standing and influence, and brings the person into them. |
+| **Host** *(Hospitality Officer)* | Makes meetings warm, welcoming and accessible - invitations, food, transport, accessible materials, online setup. |
+| **Keeps everyone in touch** *(Radio Operator)* | Sends dates and places, confirms who is coming, invites the people agreed on, and links to the wider Star Raft community. |
+| **Safety lead** *(Safety Officer)* | Raises safety questions, keeps the circle's safety agreements, and holds what matters TO the person and FOR the person equally. |
+| **Coach or guide** *(Second boat in)* | Helps a new circle get started, models good conversations, and teaches others to do the work. |
+| **Circle member** *(Crew)* | Shares the dream, offers their gifts and connections, and takes a turn at the other roles. |
 
 ## What does each person ‘carry on board’? {#carry-on-board}
 

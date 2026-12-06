@@ -251,3 +251,46 @@ h2[id] { scroll-margin-top: 1.2rem; }
 .teacher-years { font-style: italic; color: var(--muted); margin-top: -.6rem; }
 .links li::marker { color: var(--red); }
 .site-footer .copyright, .site-footer .copyright a { color: var(--muted); font-size: .85rem; }
+
+/* ---------- Planner ---------- */
+.privacy-note { border: 1.5px solid var(--ink); border-radius: 14px 26px 22px 12px; padding: .9rem 1.1rem; margin: 1rem 0 2rem; font-size: .95rem; background: rgba(255,255,255,.35); }
+.plan-step { margin: 2.2rem 0; }
+.plan-step h2 { display: flex; align-items: center; gap: .7rem; }
+.step-no { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border: 1.5px solid var(--red); color: var(--red); border-radius: 50%; font-size: 1rem; flex: none; }
+#planner label { display: block; margin: .8rem 0; font: 600 .95rem/1.4 var(--serif-head); }
+#planner label small { display: block; font: italic 400 .88rem var(--serif-body); color: var(--muted); }
+#planner input[type=text], #planner input[type=date], #planner input[type=datetime-local], #planner textarea, #planner select {
+  display: block; width: 100%; margin-top: .3rem; padding: .55rem .7rem; font: 400 1rem/1.5 var(--serif-body); color: var(--ink);
+  background: rgba(255,255,255,.55); border: 1.2px solid var(--stone); border-radius: 8px; }
+#planner input:focus, #planner textarea:focus, #planner select:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--ink); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+.hint { color: var(--muted); font-style: italic; font-size: .95rem; }
+.member { border: 1.5px solid var(--ink); border-radius: 18px 46px 46px 16px / 22px 50px 50px 20px; padding: .8rem 2.4rem 1rem 1.2rem; margin: 1rem 0; background: rgba(255,255,255,.3); }
+.member.is-centre { border-radius: 40px; border-color: var(--red); }
+.member-head { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 0 1rem; align-items: end; }
+.role-what { margin: .2rem 0 .4rem; font-size: .93rem; color: var(--ink-soft); font-style: italic; }
+.btn { display: inline-block; font: 600 .95rem var(--serif-head); padding: .55rem 1.1rem; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 999px; cursor: pointer; margin: .3rem .3rem .3rem 0; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover { background: var(--red-deep); border-color: var(--red-deep); }
+.btn.quiet { border-color: var(--line); color: var(--muted); }
+.member-head .remove { margin-bottom: .8rem; }
+.file-btn input { display: none; }
+#planner label.file-btn { display: inline-block; margin: .3rem .3rem .3rem 0; font: 600 .95rem var(--serif-head); }
+.plan-actions { border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 2rem; }
+.saved-note { color: var(--muted); font-style: italic; font-size: .9rem; min-height: 1.4em; }
+label.check { display: flex !important; gap: .6rem; align-items: flex-start; font: 400 1rem/1.5 var(--serif-body) !important; }
+label.check input { margin-top: .35rem; accent-color: var(--red); }
+#print-view { display: none; }
+@media (max-width: 600px) { .two-col, .member-head { grid-template-columns: 1fr; } .member { padding-right: 1.4rem; } }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .site-header, .site-footer, main > h1, main > .lead, .privacy-note, #planner, .stones { display: none !important; }
+  #print-view { display: block !important; }
+  #print-view h1 { font-size: 20pt; margin: 0 0 .5rem; }
+  #print-view h1::after { display: none; }
+  #print-view h3 { margin: 1rem 0 .2rem; font-size: 12pt; }
+  #print-view table { font-size: 9.5pt; }
+  .print-checks { list-style: none; padding: 0; }
+  .print-foot { margin-top: 2rem; color: #666; font-size: 9pt; }
+}

@@ -1,0 +1,77 @@
+---
+layout: default
+title: PATH planner
+permalink: /planner/
+no_story: true
+---
+<p class="lead">Build your circle and your plan, one small step at a time. Fill in what you can; come back to the rest.</p>
+
+<div class="privacy-note">
+  <strong>Your plan stays on this device.</strong> Nothing you type here is sent anywhere. It is saved in this browser only, so use the buttons at the bottom to print it, email it to yourself, or save a copy as a file. On a shared computer, press “Clear this plan” when you’re done.
+</div>
+
+<form id="planner" autocomplete="off" onsubmit="return false">
+
+<section class="plan-step">
+  <h2><span class="step-no">1</span> The person at the centre</h2>
+  <label>Name <input type="text" data-k="person.name" placeholder="Who is this circle for?"></label>
+  <label>Their gifts <small>What do people love and admire about them?</small><textarea data-k="person.gifts" rows="3"></textarea></label>
+  <label>Their dream <small>Listen as closely as you can. “Look inside the dream.”</small><textarea data-k="person.dream" rows="4"></textarea></label>
+</section>
+
+<section class="plan-step">
+  <h2><span class="step-no">2</span> A positive, possible future</h2>
+  <label>By when? <input type="date" data-k="future.date"></label>
+  <label>Describe it as if it has already happened. <small>“That’s great! How did that happen? Who helped?”</small><textarea data-k="future.picture" rows="4"></textarea></label>
+</section>
+
+<section class="plan-step">
+  <h2><span class="step-no">3</span> Where we are now</h2>
+  <label>What’s happening now <textarea data-k="now.snapshot" rows="3"></textarea></label>
+  <div class="two-col">
+    <label>What’s helping <textarea data-k="now.helping" rows="3"></textarea></label>
+    <label>What’s in the way <textarea data-k="now.inway" rows="3"></textarea></label>
+  </div>
+</section>
+
+<section class="plan-step">
+  <h2><span class="step-no">4</span> The circle - who is in here with us?</h2>
+  <p class="hint">Start with people you already know and trust, and who know and trust you. Pick a role for each person; the description explains it in plain language.</p>
+  <div id="members"></div>
+  <button type="button" class="btn" id="add-member">+ Add a person</button>
+</section>
+
+<section class="plan-step">
+  <h2><span class="step-no">5</span> Growing and getting stronger</h2>
+  <label>Who do we need to enroll, and what will we ask them? <textarea data-k="grow.enroll" rows="3"></textarea></label>
+  <label>Where in the community is the person’s gift or interest ‘mirrored’? <textarea data-k="grow.mirrored" rows="3"></textarea></label>
+  <label>What do we need to do to get stronger? <textarea data-k="grow.stronger" rows="3"></textarea></label>
+</section>
+
+<section class="plan-step">
+  <h2><span class="step-no">6</span> Steps</h2>
+  <label>At least one bold step <textarea data-k="steps.bold" rows="2"></textarea></label>
+  <label>What we can do in the next 30 days <textarea data-k="steps.days30" rows="3"></textarea></label>
+  <p class="hint">Each person’s own first step is in their row above.</p>
+  <label>Next meeting <input type="datetime-local" data-k="steps.nextMeeting"></label>
+</section>
+
+<section class="plan-step">
+  <h2><span class="step-no">7</span> Checklist</h2>
+  <div id="checklist"></div>
+</section>
+
+<div class="plan-actions">
+  <button type="button" class="btn primary" id="print">Print or save as PDF</button>
+  <button type="button" class="btn" id="email">Email it to myself</button>
+  <button type="button" class="btn" id="download">Save a copy (file)</button>
+  <label class="btn file-btn">Open a saved copy<input type="file" id="upload" accept=".json,application/json"></label>
+  <button type="button" class="btn quiet" id="clear">Clear this plan</button>
+</div>
+<p class="saved-note" id="saved-note" aria-live="polite"></p>
+</form>
+
+<div id="print-view" aria-hidden="true"></div>
+
+<script>window.STAR_RAFT_ROLES = {{ site.data.roles | jsonify }};</script>
+<script src="{{ '/assets/planner.js' | relative_url }}"></script>

@@ -3,6 +3,10 @@ layout: default
 title: Planning and PATH
 permalink: /planning/
 stones:
+  - title: "Make your plan"
+    sub: "the interactive PATH planner"
+    href: "/planner/"
+    mark: path
   - title: "The Planning Pattern"
     sub: "nine steps, from dream to first step"
     href: "#planning-pattern"
