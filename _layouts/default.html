@@ -32,6 +32,14 @@
               {% endif %}{% endfor %}
             </div>
             {% endfor %}
+            <div class="more-whole">
+              <p class="more-head">The whole plan</p>
+              <p class="more-hint">Every form and checklist on the site, filled in or not, as one document.</p>
+              <button type="button" class="btn" data-whole="print">Print it</button>
+              <button type="button" class="btn" data-whole="download">Download it</button>
+              <label class="btn file-btn">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label>
+              <p class="whole-note" aria-live="polite"></p>
+            </div>
           </div>
         </details>
       </nav>
@@ -54,6 +62,7 @@
   </footer>
   <script>document.addEventListener('click',function(e){var d=document.querySelector('details.more');if(d&&d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'){var d=document.querySelector('details.more');if(d)d.open=false}});</script>
   <script src="{{ '/assets/progress.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ '/assets/wholeplan.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-defs="{{ '/assets/workbooks.json' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script src="{{ '/assets/listen.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

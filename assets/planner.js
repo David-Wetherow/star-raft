@@ -2,22 +2,7 @@
   "use strict";
   var KEY = "star-raft-plan-v1";
   var ROLES = window.STAR_RAFT_ROLES || [];
-  var CHECKS = [
-    ["start-learn", "Spend a bit of time learning about the Star Raft method"],
-    ["start-listen", "Start by listening to the person at the center"],
-    ["start-first", "Invite the first person, someone already known and trusted"],
-    ["start-modest", "Make the first question modest: “Come, have coffee, and help us think about this for a while.”"],
-    ["agree", "Talk through the core agreements together"],
-    ["safety", "Make agreements on ‘major safeties’ in the work we do together"],
-    ["roles", "Everyone has a role (and knows we take turns)"],
-    ["agenda", "Send the agenda in advance and go over it with the person at the center"],
-    ["access", "Meetings are accessible: materials, language, transport, support"],
-    ["mirrored", "Find one place where the person’s interest is ‘mirrored’"],
-    ["bold", "Choose at least one bold step"],
-    ["firststeps", "Each person has declared their own first step"],
-    ["next", "Set the date and time of the next meeting"],
-    ["reflect", "Take time to reflect on how we’re doing as a circle"]
-  ];
+  var CHECKS = (window.STAR_RAFT_CHECKS || []).map(function (c) { return [c.k, c.label]; });
   var form = document.getElementById("planner");
   var membersEl = document.getElementById("members");
   var note = document.getElementById("saved-note");
@@ -130,13 +115,13 @@
     var body = asText(); if (body.length > 1800) body = body.slice(0, 1800) + "\n\n(Plan shortened for email. Use “Save a copy” or “Print” for the whole plan.)";
     location.href = "mailto:?subject=" + encodeURIComponent("My Star Raft plan") + "&body=" + encodeURIComponent(body);
   });
-  document.getElementById("download").addEventListener("click", function () {
+  var dlBtn = document.getElementById("download"); if (dlBtn) dlBtn.addEventListener("click", function () {
     var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
     a.download = "star-raft-plan" + (f("person.name") ? "-" + f("person.name").replace(/[^a-z0-9]+/gi, "-").toLowerCase() : "") + ".json";
     document.body.appendChild(a); a.click(); a.remove();
   });
-  document.getElementById("upload").addEventListener("change", function (e) {
+  var upIn = document.getElementById("upload"); if (upIn) upIn.addEventListener("change", function (e) {
     var file = e.target.files[0]; if (!file) return;
     var rd = new FileReader();
     rd.onload = function () {

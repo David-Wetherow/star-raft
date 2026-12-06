@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /assets/workbooks.json
+---
+{%- assign steps = site.pages | where_exp: "p", "p.step" | sort: "step" -%}
+{%- assign person = site.pages | where: "url", "/roles/person-at-center/" | first -%}
+{
+  "base": {{ site.baseurl | jsonify }},
+  "roles": {{ site.data.roles | jsonify }},
+  "plannerChecks": {{ site.data.planner_checks | jsonify }},
+  "pages": [
+    { "url": {{ person.url | relative_url | jsonify }}, "title": {{ person.workbook.title | jsonify }}, "workbook": {{ person.workbook | jsonify }} }
+    {%- for p in steps %},
+    { "url": {{ p.url | relative_url | jsonify }}, "title": {{ p.workbook.title | jsonify }}, "step": {{ p.step }}, "workbook": {{ p.workbook | jsonify }} }
+    {%- endfor %}
+    {%- for p in site.pages %}{% if p.workbook and p.step == nil and p.url != "/roles/person-at-center/" %},
+    { "url": {{ p.url | relative_url | jsonify }}, "title": {{ p.workbook.title | jsonify }}, "workbook": {{ p.workbook | jsonify }} }
+    {%- endif %}{% endfor %}
+  ]
+}

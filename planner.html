@@ -64,14 +64,15 @@ no_story: true
 <div class="plan-actions">
   <button type="button" class="btn primary" id="print">Print or save as PDF</button>
   <button type="button" class="btn" id="email">Email it to myself</button>
-  <button type="button" class="btn" id="download">Save a copy (file)</button>
-  <label class="btn file-btn">Open a saved copy<input type="file" id="upload" accept=".json,application/json"></label>
+  <button type="button" class="btn" data-whole="download">Download the whole plan</button>
+  <label class="btn file-btn">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label>
   <button type="button" class="btn quiet" id="clear">Clear this plan</button>
 </div>
 <p class="saved-note" id="saved-note" aria-live="polite"></p>
+<p class="whole-note" aria-live="polite"></p>
 </form>
 
 <div id="print-view" aria-hidden="true"></div>
 
-<script>window.STAR_RAFT_ROLES = {{ site.data.roles | jsonify }};</script>
+<script>window.STAR_RAFT_ROLES = {{ site.data.roles | jsonify }}; window.STAR_RAFT_CHECKS = {{ site.data.planner_checks | jsonify }};</script>
 <script src="{{ '/assets/planner.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

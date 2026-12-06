@@ -595,3 +595,14 @@ nav.topnav a.stepdot.started, nav.topnav a.stepdot.done { border-bottom-color: v
 @media (min-width: 901px) { nav.side { justify-content: space-between; } }
 .raft.sterns-in .boat > .boat-title, .raft.sterns-in .boat > .boat-sub { left: calc(cos(var(--angle)) * -1.4cqw); top: calc(sin(var(--angle)) * -1.4cqw); }
 .raft.sterns-in .boat .progress-dot.numbered { left: calc(50% + cos(var(--angle)) * -10.7cqw); top: calc(50% + sin(var(--angle)) * -10.7cqw); width: 2.9cqw; height: 2.9cqw; }
+
+/* ---------- The whole plan: print / download / open, in More and on every form ---------- */
+.more-whole { grid-column: 1 / -1; border-top: 1px solid #d8cfc1; margin-top: .6rem; padding-top: .7rem; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .5rem; }
+.more-whole .more-head, .more-whole .more-hint, .more-whole .whole-note { flex-basis: 100%; margin: 0; }
+.more-hint { font-style: italic; font-size: .85rem; color: var(--muted); }
+.more-whole .btn { font-size: .85rem; padding: .3rem .8rem; }
+.whole-note { font-size: .9rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.whole-note:empty { display: none; }
+.file-btn input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-btn { position: relative; cursor: pointer; }
+@media print { .more-whole, .whole-note { display: none !important; } }
