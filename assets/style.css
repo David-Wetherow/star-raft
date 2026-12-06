@@ -207,3 +207,7 @@ h2[id] { scroll-margin-top: 1.2rem; }
   .hub-art { width: 9cqw; height: 9cqw; }
   .hub-title { font-size: clamp(9.5px, 3.2cqw, 12px); padding: 0 4cqw; }
 }
+/* home raft: every boat faces right (bow to the right) */
+.boat, .boat:nth-of-type(odd) { border-radius: 16% 50% 50% 14% / 26% 50% 50% 24%; padding: 0 3.6cqw 0 2.8cqw; }
+.boat:nth-of-type(3n), .boat:nth-of-type(4n+1) { border-radius: 13% 52% 47% 17% / 30% 50% 50% 22%; }
+@media (max-width: 420px) { .boat, .boat:nth-of-type(odd) { padding: 0 2cqw 0 1.4cqw; } }
