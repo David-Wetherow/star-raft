@@ -27,6 +27,34 @@ stones:
     sub: "Skipper, navigator, map maker ... we take turns."
     href: "/roles/nautical/"
     mark: drift
+workbook:
+  title: "Who is doing what"
+  intro: "Build your circle in the planner, then note here who is taking which role for now. Roles rotate - that's how everyone learns the ropes."
+  prompts:
+    - k: roles
+      label: "Who is taking which role right now?"
+      hint: "For example: Pat - community connector; Lee - keeps the record."
+      rows: 4
+    - k: rotate
+      label: "When will we swap roles next?"
+      rows: 1
+  checks:
+    - k: circle
+      label: "The person at the centre and at least one other person are in the planner"
+      auto: circle
+    - k: dream
+      label: "The person's dream is written in the planner"
+      auto: dream
+    - k: everyone
+      label: "Everyone in the circle has a role"
+    - k: explained
+      label: "Each person knows, in plain language, what their role involves"
+    - k: rotate
+      label: "We've agreed when we'll take turns"
+  related:
+    - "The PATH planner"
+    - "Nautical roles, in plain language"
+    - "Core agreements"
 ---
 Everyone in a Star Raft has a place on the water, and each place comes with its own way of helping. Pick your stone. Whatever your role, we all carry the same [core agreements]({{ '/agreements/' | relative_url }}) on board.
 

@@ -9,7 +9,7 @@
     {%- assign t = s.title -%}{%- assign sub = s.sub -%}
     {%- assign href = s.href -%}{%- unless href contains '#' -%}{%- assign href = s.href | relative_url -%}{%- endunless -%}
   {%- endif %}
-  <a class="pebble-item{% if s.href contains 'person-at-center' %} is-person{% endif %}" href="{{ href }}">
+  <a class="pebble-item{% if s.href contains 'person-at-center' %} is-person{% endif %}" href="{{ href }}"{% unless href contains '#' %} data-progress="{{ href }}"{% endunless %}>
     <span class="pebble">{% include mark.html name=s.mark %}<span class="pebble-title">{{ t }}</span></span>
     {%- if sub %}<span class="pebble-note">{{ sub }}</span>{% endif %}
   </a>

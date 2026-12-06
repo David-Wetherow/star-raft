@@ -294,3 +294,49 @@ label.check input { margin-top: .35rem; accent-color: var(--red); }
   .print-checks { list-style: none; padding: 0; }
   .print-foot { margin-top: 2rem; color: #666; font-size: 9pt; }
 }
+
+/* ---------- Sticky top bar ---------- */
+.site-header { position: sticky; top: 0; z-index: 50; padding: .7rem 0 0; background: rgba(245,240,230,.96); backdrop-filter: blur(6px); }
+.site-header::after { margin-top: .6rem; }
+.seal { width: 2.2rem; height: 2.2rem; }
+.brand-name { font-size: 1.3rem; }
+h2[id], h3[id], [id] { scroll-margin-top: 7.5rem; }
+@media (max-width: 600px) {
+  .site-header .wrap { flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: .35rem; }
+  .brand { justify-content: center; }
+  nav:not(.raft) { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: .3rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  nav:not(.raft)::-webkit-scrollbar { display: none; }
+  nav:not(.raft) a { white-space: nowrap; }
+  [id] { scroll-margin-top: 6.5rem; }
+}
+
+/* ---------- Progress circles ---------- */
+.progress-dot { position: absolute; top: .55rem; right: 1.1rem; width: .95rem; height: .95rem; border-radius: 50%; border: 1.4px solid var(--stone); background: var(--paper); }
+.progress-dot.started { border-color: var(--red); background: linear-gradient(90deg, var(--red) 50%, var(--paper) 50%); }
+.progress-dot.done { border-color: var(--red); background: var(--red); }
+.progress-dot.done::after { content: ""; position: absolute; left: 30%; top: 12%; width: 28%; height: 52%; border: solid var(--paper); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+.boat .progress-dot, .hub .progress-dot { top: 1.8cqw; right: 4.2cqw; width: 2.3cqw; height: 2.3cqw; }
+.hub .progress-dot { top: 4cqw; right: 7cqw; }
+.pebble-item.is-story .progress-dot { display: none; }
+
+/* ---------- Workbook ---------- */
+.workbook { margin-top: 3rem; padding-top: 1rem; border-top: 1.5px solid var(--ink); }
+.wb-privacy { font-size: .88rem; color: var(--muted); font-style: italic; }
+.wb-prompt { display: block; margin: .9rem 0; font: 600 .95rem/1.4 var(--serif-head); }
+.wb-prompt small { display: block; font: italic 400 .88rem var(--serif-body); color: var(--muted); }
+.wb-prompt textarea { display: block; width: 100%; margin-top: .3rem; padding: .55rem .7rem; font: 400 1rem/1.5 var(--serif-body); background: rgba(255,255,255,.55); border: 1.2px solid var(--stone); border-radius: 8px; }
+.wb-checks label.check { display: flex; gap: .6rem; align-items: flex-start; margin: .5rem 0; }
+.wb-checks input { margin-top: .35rem; accent-color: var(--red); }
+.auto-note { color: var(--muted); font-size: .85rem; }
+.wb-print-sheet { display: none; }
+@media print {
+  .site-header, .site-footer, .stones, .plan-actions, .wb-privacy, .back { display: none !important; }
+  .site-header { position: static; }
+  body { background: #fff; }
+  .workbook textarea { border: 1px solid #999; min-height: 4rem; }
+  .wb-print-sheet { display: block !important; break-before: page; page-break-before: always; }
+  .wb-print-sheet ul { list-style: none; padding: 0; }
+  .wb-print-sheet li { margin: .45rem 0; }
+}
+.print-val { display: none; }
+@media print { .workbook textarea { display: none !important; } .print-val { display: block !important; white-space: pre-wrap; border-left: 2px solid #999; padding: .2rem .6rem; margin: .3rem 0 .8rem; } }

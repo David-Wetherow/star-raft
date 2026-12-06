@@ -13,7 +13,7 @@ stones:
     mark: leaf
   - title: "Safety"
     sub: "\u2018major safeties\u2019, and their boundaries"
-    href: "#safety"
+    href: "/agreements/safety/"
     mark: lantern
 ---
 Before we push off, we agree on a few things. You’ll find these agreements in every role in the Star Raft, because every one of us carries them on board.
@@ -47,3 +47,5 @@ NB I want to distinguish between ‘keeping the person safe’ and ensuring safe
 Within that scope, we take safety very seriously. The person (or their representative) may set a boundary on what we agree to do - in the same way that a dive master or an airline pilot has the authority to cancel a dive or a flight. They may insist on police checks. It’s the *person’s* circle. And we hold what is *important to* the person and what is *important for* the person with equal value.
 
 From time to time we stop and ask each other: *How have we kept the safety agreements?*
+
+[Make your circle’s safety plan →]({{ '/agreements/safety/' | relative_url }})

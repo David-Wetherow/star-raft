@@ -3,6 +3,10 @@ layout: default
 title: Training series
 permalink: /training/
 stones:
+  - title: "Your training plan"
+    sub: "what to do to get ready"
+    href: "/training/plan/"
+    mark: path
   - title: "The sessions"
     sub: "four weeks, four movements"
     href: "#sessions"
@@ -11,6 +15,10 @@ stones:
     sub: "by role"
     href: "#who"
     mark: people
+  - title: "Train the trainer"
+    sub: "the arc of the facilitator"
+    href: "/manual/train-the-trainer/"
+    mark: lantern
 ---
 We’ve offered the Star Raft as a live series several times - for example, *The Star Raft 2022-23: Building Enduring Circles of Support, Connection and Opportunity, One Small Step at a Time*, four weekly Tuesday sessions on Zoom. Here’s the shape of the series, following the four movements of the card deck, with material for each role from the [process guide]({{ '/roles/' | relative_url }}).
 

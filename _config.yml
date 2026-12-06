@@ -6,7 +6,7 @@ author: David Wetherow
 baseurl: /star-raft
 url: https://david-wetherow.github.io
 markdown: kramdown
-exclude: [README.md]
+exclude: [README.md, ROADMAP.md]
 collections:
   teachers:
     output: true
