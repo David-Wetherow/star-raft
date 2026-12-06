@@ -7,6 +7,10 @@ baseurl: /star-raft
 url: https://david-wetherow.github.io
 markdown: kramdown
 exclude: [README.md]
+collections:
+  teachers:
+    output: true
+    permalink: /teachers/:name/
 nav:
   - title: Home
     url: /
@@ -14,7 +18,7 @@ nav:
     url: /about/
   - title: Agreements
     url: /agreements/
-  - title: Nautical metaphor
+  - title: Metaphor
     url: /metaphor/
   - title: Roles
     url: /roles/
@@ -22,7 +26,15 @@ nav:
     url: /planning/
   - title: Card deck
     url: /card-deck/
-  - title: Training series
+  - title: Training
     url: /training/
+  - title: Manual
+    url: /manual/
+  - title: Stories
+    url: /stories/
+  - title: Philosophy
+    url: /philosophy/
+  - title: Connections
+    url: /connections/
   - title: Our teachers
     url: /teachers/

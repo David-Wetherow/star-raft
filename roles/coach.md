@@ -20,7 +20,7 @@ These are the roles that help a circle get started, and keep it going. If you ta
 
 ## The coach / the guide {#coach}
 
-- Introduce the person at the centre, and the family, to the Star Raft pattern - what it offers, why the work is important, and what happens as soon as the first person joins.
+- Introduce the person at the centre, and the family, to the Star Raft method - what it offers, why the work is important, and what happens as soon as the first person joins.
 - Introduce the idea of abundance, and of extending connections.
 - Help the person and the family invite the first person into collaboration.
 - Model early, exemplary conversations.

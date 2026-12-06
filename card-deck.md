@@ -3,6 +3,10 @@ layout: default
 title: The Star Raft card deck
 permalink: /card-deck/
 stones:
+  - title: "Presentations"
+    sub: "the deck, animated - coming"
+    href: "#presentations"
+    mark: sun
   - title: "The suits"
     sub: "nine chapters of the deck"
     href: "#suits"
@@ -52,3 +56,9 @@ The Family Pattern · The Invitation Pattern · The Planning Pattern · The Patt
 - Open the door and see all the people.
 - Recognize abundance, welcoming, possibility.
 - Work to ensure continuity.
+
+## Presentations {#presentations}
+
+In time, each suit of the card deck will become a short animated presentation that a circle can watch together, one card at a time.
+
+<p class="note">Coming soon.</p>

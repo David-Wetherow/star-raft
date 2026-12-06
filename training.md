@@ -30,4 +30,6 @@ We’ve offered the Star Raft as a live series several times - for example, *The
 | Session 3 | ✓ | ✓ | | ✓ |
 | Session 4 | ✓ | ✓ | ✓ | ✓ |
 
+The agendas, worksheets and checklists for running the series - and for training trainers and teams - are in [the manual]({{ '/manual/' | relative_url }}).
+
 <p class="note">Recordings, slides and handouts will be linked here as they’re prepared.</p>

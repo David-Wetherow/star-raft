@@ -37,7 +37,7 @@ title: Home
 
 ## Why I call it a Star Raft
 
-The Star Raft is a way of gathering an enduring circle of support, connection and creative action around one person - or one person and their family - one small step at a time.
+The Star Raft is a method for gathering an enduring circle of support, connection and creative action around one person - or one person and their family - one small step at a time.
 
 It grows out of a lifetime of learning from people who built circles of support, from person-centred planning (PATH in particular), and from the families and friends who have shown us, over and over, what a good life looks like when it’s rich in relationships. I’ve tried to gather that learning into a **pattern language**: small, friendly pieces of practice wisdom that you can pick up and use right where you are.
 

@@ -1,0 +1,17 @@
+---
+layout: teacher
+title: "John McGee"
+years: ""
+short: "creating a culture of gentleness"
+mark: heart
+order: 7
+---
+John McGee developed Gentle Teaching, which puts companionship, safety and unconditional valuing at the heart of support, rather than control. His phrase ‘creating a culture of gentleness’ runs all through the Star Raft.
+
+## Key work
+
+Gentle Teaching; *Gentle Teaching: A Nonaversive Approach to Helping Persons with Mental Retardation* (with Menolascino, Hobbs and Menousek, 1987).
+
+## What David learned
+
+<p class="note">David will add his own reflection here.</p>

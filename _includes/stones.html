@@ -1,11 +1,25 @@
-{%- if page.stones -%}
+{%- assign items = page.stones -%}
+{%- if page.stones_collection -%}{%- assign items = site[page.stones_collection] | sort: "order" -%}{%- endif -%}
+{%- if items and items.size > 0 -%}
 <div class="stones" role="navigation" aria-label="On this page">
-{%- for s in page.stones %}
-  {%- assign href = s.href -%}{%- unless href contains '#' -%}{%- assign href = s.href | relative_url -%}{%- endunless %}
+{%- for s in items %}
+  {%- if page.stones_collection -%}
+    {%- assign href = s.url | relative_url -%}{%- assign t = s.title -%}{%- assign sub = s.short -%}
+  {%- else -%}
+    {%- assign t = s.title -%}{%- assign sub = s.sub -%}
+    {%- assign href = s.href -%}{%- unless href contains '#' -%}{%- assign href = s.href | relative_url -%}{%- endunless -%}
+  {%- endif %}
   <a class="pebble-item{% if s.href contains 'person-at-center' %} is-person{% endif %}" href="{{ href }}">
-    <span class="pebble">{% include mark.html name=s.mark %}<span class="pebble-title">{{ s.title }}</span></span>
-    {%- if s.sub %}<span class="pebble-note">{{ s.sub }}</span>{% endif %}
+    <span class="pebble">{% include mark.html name=s.mark %}<span class="pebble-title">{{ t }}</span></span>
+    {%- if sub %}<span class="pebble-note">{{ sub }}</span>{% endif %}
   </a>
 {%- endfor %}
+{%- unless page.no_story %}
+  {%- assign story_id = page.url | slugify -%}
+  <a class="pebble-item is-story" href="{{ '/stories/' | relative_url }}#{{ story_id }}">
+    <span class="pebble">{% include mark.html name="feather" %}<span class="pebble-title">A story</span></span>
+    <span class="pebble-note">from David, coming soon</span>
+  </a>
+{%- endunless %}
 </div>
 {%- endif -%}

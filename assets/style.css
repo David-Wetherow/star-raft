@@ -231,3 +231,23 @@ h2[id] { scroll-margin-top: 1.2rem; }
 .pebble-item.is-person .mark { color: var(--red); }
 .pebble-item.is-person:hover .pebble { background: var(--ink); color: var(--paper); }
 .pebble-item.is-person:hover .mark { color: #e8a093; }
+
+/* ---------- Page hulls: tidy rows, all facing right ---------- */
+.stones { justify-content: center; align-items: flex-start; gap: 1.6rem 1.8rem; }
+.pebble-item, .pebble-item:nth-child(n) { --size: 9.2rem; --tilt: 0deg; margin-top: 0; width: calc(var(--size) * 1.32 + .4rem); }
+.pebble-item:not(.is-person) .pebble,
+.pebble-item:nth-child(n):not(.is-person) .pebble { border-radius: 16% 50% 50% 14% / 26% 50% 50% 24%; padding: .9rem 1.6rem .9rem 1.2rem; }
+.pebble-item.is-person { width: calc(var(--size) * 1.32 + .4rem); }
+@media (max-width: 600px) {
+  .pebble-item, .pebble-item:nth-child(n) { --size: 8.4rem !important; margin-top: 0 !important; width: calc(var(--size) * 1.18 + .2rem); }
+  .pebble-item:nth-child(n):not(.is-person) .pebble { padding: .7rem 1.3rem .7rem 1rem; }
+}
+/* story hull: dashed, waiting to be filled */
+.pebble-item.is-story .pebble { border-style: dashed; background: transparent; }
+.pebble-item.is-story .pebble::before { display: none; }
+.back { font: 500 .9rem var(--serif-head); margin: -.8rem 0 1.2rem; }
+.back a { color: var(--muted); text-decoration: none; }
+.back a:hover { color: var(--red); }
+.teacher-years { font-style: italic; color: var(--muted); margin-top: -.6rem; }
+.links li::marker { color: var(--red); }
+.site-footer .copyright, .site-footer .copyright a { color: var(--muted); font-size: .85rem; }
