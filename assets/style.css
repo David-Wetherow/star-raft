@@ -826,3 +826,6 @@ a.ext::after { content: "↗"; font-size: .75em; margin-left: .15em; color: var(
 .journey .pebble-item:not(.is-person) .pebble { align-items: center; text-align: center; padding: .5rem 4.2rem .5rem 2.4rem !important; }
 .journey .pebble-item:not(.is-person) .pebble-title { text-align: center; }
 @media (max-width: 600px) { .journey .pebble-item:not(.is-person) .pebble { padding: .5rem 3.9rem .5rem 2.3rem !important; } }
+.david-drawing { margin: 1.6rem 0 .6rem; }
+.david-drawing img { display: block; width: 100%; height: auto; border-radius: .9rem .7rem .8rem .75rem / .75rem .9rem .7rem .85rem; border: 1.2px solid var(--line); background: #fff; }
+.david-drawing figcaption { font: italic .85rem var(--serif-body); color: var(--muted); margin-top: .45rem; text-align: center; }

@@ -28,6 +28,11 @@ stones:
 ---
 I've spent my working life on one question: how do we make sure that people who live with disabilities are surrounded by people who know them, love them, and will stand with them over the long haul? The Star Raft is what that question has taught me so far. My wife Faye and I did most of this work together.
 
+<figure class="david-drawing">
+  <img src="{{ '/assets/img/david-key-lies-in-the-circle.jpg' | relative_url }}" alt="David's hand-drawn graphic: a circle of little marker figures holding hands, beside the words 'When communication is a challenge, the key lies in the circle: a creative assembly of people who know you and love you, and have been listening to you for some time.'" width="1400" height="622" loading="lazy">
+  <figcaption>One of my graphics, from the Star Raft slideshow.</figcaption>
+</figure>
+
 ## The work {#work}
 
 For more than forty years I've worked in community living as a facilitator, trainer, consultant and builder of new kinds of supports. Faye and I worked for many years with ACL Winnipeg, where our job was to find new ways for people to live well-supported lives in their own communities. Some of what came out of that:
