@@ -355,3 +355,4 @@ h2[id], h3[id], [id] { scroll-margin-top: 7.5rem; }
 .is-reading { background: linear-gradient(transparent 62%, rgba(168,38,27,.16) 62%); }
 .pebble-title.is-reading { background:none; text-decoration: underline var(--red) 2px; text-underline-offset:3px; }
 @media print { .listen { display:none !important; } }
+.listen [hidden] { display:none !important; }
