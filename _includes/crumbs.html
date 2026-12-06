@@ -1,0 +1,14 @@
+{% if page.url != '/' %}{% assign parts = page.url | split: '/' %}{% assign path = '/' %}
+<ol class="crumbs" aria-label="You are here">
+  {% for part in parts %}{% if part == '' %}{% continue %}{% endif %}
+    {% assign path = path | append: part | append: '/' %}
+    {% if forloop.last or path == page.url %}
+      <li aria-current="page">{{ page.crumb | default: page.title }}</li>
+    {% else %}
+      {% assign navitem = site.nav | where: "url", path | first %}
+      {% assign parent = site.pages | where: "url", path | first %}
+      {% if navitem %}<li><a href="{{ path | relative_url }}">{{ navitem.title }}</a></li>{% elsif parent %}<li><a href="{{ path | relative_url }}">{{ parent.crumb | default: parent.title }}</a></li>{% endif %}
+    {% endif %}
+  {% endfor %}
+</ol>
+{% endif %}

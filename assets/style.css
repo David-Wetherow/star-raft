@@ -438,3 +438,36 @@ main { scroll-margin-top: 0; }
 .raft.sterns-in .boat > .boat-title, .raft.sterns-in .boat > .boat-sub { left: calc(cos(var(--angle)) * -2.4cqw); top: calc(sin(var(--angle)) * -2.4cqw); }
 .raft.sterns-in .boat .progress-dot { transform: rotate(var(--angle)) translateX(-12.7cqw) translate(-50%, -50%); width: 2cqw; height: 2cqw; }
 .raft.sterns-in .boat[style*="--i:1"], .raft.sterns-in .boat[style*="--i:3"], .raft.sterns-in .boat[style*="--i:5"], .raft.sterns-in .boat[style*="--i:7"] { width: 12cqw; }
+
+/* ---------- Header row: name, breadcrumb trail, essentials, More ---------- */
+.site-header .wrap { max-width: 1080px; justify-content: flex-start; gap: 1.4rem; }
+.site-header::after { max-width: 1080px; }
+nav.topnav { margin-left: auto; }
+.crumbs { list-style: none; margin: 0 0 0 -.4rem; padding: 0; display: flex; align-items: center; min-width: 0; overflow: hidden;
+  font: 500 .88rem/1.3 var(--serif-head); color: var(--ink-soft); white-space: nowrap; }
+.crumbs li { display: flex; align-items: center; min-width: 0; }
+.crumbs li::before { content: ""; width: .38rem; height: .38rem; margin: 0 .55rem; border-radius: 50%; border: 1.2px solid var(--red); flex: none; }
+.crumbs li[aria-current] { color: var(--ink); overflow: hidden; text-overflow: ellipsis; display: block; }
+.crumbs li[aria-current]::before { display: inline-block; vertical-align: middle; position: relative; top: -1px; }
+.crumbs a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+.crumbs a:hover { border-bottom-color: var(--red); }
+@media (max-width: 980px) { nav.topnav .topnav-link { display: none; } }
+@media (max-width: 600px) { .crumbs li:not([aria-current]) { display: none; } .crumbs { font-size: .8rem; } .brand-name { font-size: 1.05rem; } }
+
+/* ---------- Home raft, tighter: boats closer to the person, sized to fit a landscape screen ---------- */
+.raft { width: min(100%, 600px, calc(100svh - 7.5rem)); min-width: min(100%, 340px); margin-top: 1rem; }
+.raft.sterns-in .boat { transform: translate(-50%, -50%) rotate(var(--angle)) translateX(32cqw) rotate(calc(-1 * var(--angle))); }
+.raft.sterns-in .boat:hover, .raft.sterns-in .boat:focus-visible { transform: translate(-50%, -50%) rotate(var(--angle)) translateX(32cqw) rotate(calc(-1 * var(--angle))) scale(1.05); }
+.raft.sterns-in .boat::after { width: 30cqw !important; height: 19.5cqw !important; }
+.raft.sterns-in .boat .progress-dot { transform: rotate(var(--angle)) translateX(-13.2cqw) translate(-50%, -50%); }
+.raft.sterns-in .boat > .mark { transform: translate(-50%, -50%) translate(calc(cos(var(--angle)) * 8cqw), calc(sin(var(--angle)) * 8cqw)); }
+.raft.sterns-in .boat > .boat-title, .raft.sterns-in .boat > .boat-sub { left: calc(cos(var(--angle)) * -2.6cqw); top: calc(sin(var(--angle)) * -2.6cqw); }
+/* the person: figure and words drawn together */
+.hub-art { margin-top: 0; margin-bottom: -2.2cqw; }
+.hub-title { margin-top: 0; }
+.home-intro { margin-bottom: 0; }
+
+/* Listen settings (voice, speed, steps) only appear once someone presses Listen */
+.listen:not(.is-active) .listen-settings { display: none; }
+.listen { margin-bottom: 1.2rem; }
+@media (max-width: 600px) { .crumbs { display: none; } }
