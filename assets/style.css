@@ -495,7 +495,7 @@ nav.topnav { margin-left: auto; }
 
 /* ---------- The person's check circle takes the place of the little star above their head ---------- */
 .hub-art .tiny-star { display: none; }
-.raft .hub .progress-dot { position: relative; top: auto; right: auto; order: -1; flex: none; width: 2.6cqw; height: 2.6cqw; margin: 0 0 -1.4cqw; }
+.raft .hub .progress-dot { position: relative; top: auto; right: auto; order: -1; flex: none; width: 2.6cqw; height: 2.6cqw; margin: 0 0 .5cqw; }
 .pebble-item:not(.is-person) .pebble, .pebble-item:nth-child(n):not(.is-person) .pebble { width: calc(var(--size) * 1.6); height: calc(var(--size) * .88); padding: .8rem 3.7rem .8rem 2rem !important; }
 .pebble-item, .pebble-item:nth-child(n) { width: calc(var(--size) * 1.6 + .4rem); }
 @media (max-width: 600px) {
