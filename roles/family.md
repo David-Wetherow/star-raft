@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: heart
+illo: family
 title: The role of family members
 permalink: /roles/family/
 stones:

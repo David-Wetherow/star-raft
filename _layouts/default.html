@@ -71,11 +71,17 @@
     {%- assign is_person = false -%}{%- if page.url == "/roles/person-at-center/" -%}{%- assign is_person = true -%}{%- endif %}
     {% include stepnav.html where="top" %}
     <section class="page-hero{% if is_person %} is-person-hero{% endif %}{% if lead == '' %} no-lead{% endif %}">
+      {%- assign illo = page.illo | default: page.mark -%}
+      <div class="hero-side">
       <div class="hero-hull{% if page.title.size > 18 %} long{% endif %}"{% if page.workbook %} data-progress="{{ page.url | relative_url }}"{% endif %}>
         {%- if page.step %}<span class="boat-no" aria-hidden="true">{{ page.step }}</span>{% endif -%}
         {%- if page.mark %}{% include mark.html name=page.mark %}{% endif -%}
         <h1>{{ page.title }}</h1>
         {%- if page.step %}{% elsif page.years and page.years != "" %}<span class="hero-sub">{{ page.years }} · {{ page.short }}</span>{% elsif page.short %}<span class="hero-sub">{{ page.short }}</span>{% endif -%}
+      </div>
+      {%- if illo %}
+      <figure class="hero-illo">{% include illo/{{ illo }}.svg %}</figure>
+      {%- endif %}
       </div>
       {%- if lead != "" %}
       <div class="hero-text">{{ lead }}</div>
@@ -107,6 +113,9 @@
   <script src="{{ '/assets/wholeplan.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-defs="{{ '/assets/workbooks.json' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script src="{{ '/assets/listen.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script src="{{ '/assets/coach.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script>/* each section heading takes the mark of its quick link, drawn in one of the cove colours */
+  (function(){var i=0;document.querySelectorAll('.quick-link[href^="#"]').forEach(function(a){var h=document.getElementById(a.getAttribute('href').slice(1)),m=a.querySelector('svg.mark');
+    if(!h||!m||!/^H[23]$/.test(h.tagName)||h.querySelector('.h-mark'))return;var c=m.cloneNode(true);c.setAttribute('class','h-mark '+(/person|heart/.test(a.innerHTML)&&m.innerHTML.indexOf('M14.9 5.4')>-1?'tone-person':'tone-'+(i++%4)));h.insertBefore(c,h.firstChild);});})();</script>
   <script>/* links to other sites open in a new tab, so the plan stays open here */
   document.querySelectorAll('a[href]').forEach(function(a){if(a.host&&a.host!==location.host&&/^https?:$/.test(a.protocol)){a.target='_blank';a.rel='noopener';a.classList.add('ext');var s=document.createElement('span');s.className='sr-only';s.textContent=' (opens in a new tab)';a.appendChild(s);}});</script>
 </body>

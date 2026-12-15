@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: stone
+illo: about
 title: What a Good Life Circle is
 permalink: /about/
 stones:

@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: shell
+illo: connections
 title: Connections and acknowledgements
 permalink: /connections/
 stones:

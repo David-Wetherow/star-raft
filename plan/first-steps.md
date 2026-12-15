@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: lantern
+illo: first-steps
 title: Each person’s step, and the next meeting
 crumb: Step 8
 permalink: /plan/first-steps/

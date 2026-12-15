@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: sun
+illo: vision
 title: Capture the vision
 crumb: Step 1
 permalink: /plan/vision/

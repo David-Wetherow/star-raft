@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: foot
+illo: bold-step
 title: A bold step, and the next 30 days
 crumb: Step 7
 permalink: /plan/bold-step/

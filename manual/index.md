@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: book
+illo: book
 title: The Good Life Circles manual
 permalink: /manual/
 stones:

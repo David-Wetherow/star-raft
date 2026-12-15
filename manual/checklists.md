@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: book
+illo: checklists
 title: Checklists
 permalink: /manual/checklists/
 ---
