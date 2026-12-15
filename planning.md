@@ -6,8 +6,8 @@ title: Planning and PATH
 permalink: /planning/
 stones:
   - title: "Make your plan"
-    sub: "the interactive PATH planner"
-    href: "/planner/"
+    sub: "one question at a time, in the Wayfinder"
+    href: "/journey/"
     mark: path
   - title: "The Planning Pattern"
     sub: "nine steps, from dream to first step"

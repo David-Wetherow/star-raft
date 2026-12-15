@@ -5,16 +5,27 @@ title: The Good Life Wayfinder
 <div class="home-intro">
   <h1>The Good Life Wayfinder</h1>
   <p class="lead">A good life, for any of us. Built one small step at a time, by a circle you choose.</p>
-  <p class="home-sub">Plan with <a href="{{ '/about/' | relative_url }}">Good Life Circles</a>, David Wetherow’s method, one question at a time. Start wherever you are: every answer builds your plan.</p>
+  <p class="home-sub">Plan with <a href="{{ '/about/' | relative_url }}">Good Life Circles</a>, David Wetherow’s method, one question at a time. Every answer builds your plan, and at the end you’ll have it on one page, drawn as a PATH.</p>
 </div>
 
+<div class="home-begin">
+  <a class="btn primary begin-main" data-begin href="{{ '/journey/' | relative_url }}#q-name">Begin with the person at the center <span aria-hidden="true">→</span></a>
+  <a class="btn begin-alt" href="{{ '/journey/' | relative_url }}#q-arrive">We already have a circle</a>
+  <p class="begin-open"><label class="file-btn linkish">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label></p>
+  <p class="whole-note" aria-live="polite"></p>
+</div>
+<script>
+  // Coming back to a plan already started in this browser: carry on from the next empty question.
+  (function () { try {
+    var p = JSON.parse(SRStore().getItem("star-raft-plan-v1")), n = p && p.fields && (p.fields["person.name"] || "").trim();
+    if (!n) return;
+    var a = document.querySelector("[data-begin]");
+    a.href = a.href.replace(/#.*$/, "#next");
+    a.innerHTML = "Carry on with " + n.replace(/[&<>"]/g, "") + "’s plan <span aria-hidden=\"true\">→</span>";
+  } catch (e) {} })();
+</script>
+
 <div class="raft-wrap">
-<nav class="side side-left" aria-label="About the method">
-  <a class="tab" href="{{ '/about/' | relative_url }}">{% include mark.html name="stone" %}<span>What it is</span></a>
-  <a class="tab" href="{{ '/directions/' | relative_url }}">{% include mark.html name="path" %}<span>Directions</span></a>
-  <a class="tab" href="{{ '/agreements/' | relative_url }}">{% include mark.html name="knot" %}<span>Agreements</span></a>
-  <a class="tab" href="{{ '/roles/' | relative_url }}">{% include mark.html name="people" %}<span>Roles</span></a>
-</nav>
 <nav class="raft sterns-in" aria-label="The planning steps, around the person at the center">
   <svg class="raft-water" viewBox="0 0 100 100" aria-hidden="true">
     <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter></defs>
@@ -37,26 +48,11 @@ title: The Good Life Wayfinder
   <a class="boat" style="--i:6" data-fly href="{{ '/journey/' | relative_url }}#q-bold">{% include mark.html name="foot" %}<span class="boat-no">7</span><span class="boat-title">A bold step</span><span class="boat-sub">and the next 30 days</span></a>
   <a class="boat" style="--i:7" data-fly href="{{ '/journey/' | relative_url }}#q-mystep">{% include mark.html name="lantern" %}<span class="boat-no">8</span><span class="boat-title">Each person’s step</span><span class="boat-sub">and the next meeting</span></a>
 </nav>
-<nav class="side side-right" aria-label="Learning and roots">
-  <a class="tab" href="{{ '/card-deck/' | relative_url }}">{% include mark.html name="cards" %}<span>Card deck</span></a>
-  <a class="tab" href="{{ '/training/' | relative_url }}">{% include mark.html name="book" %}<span>Training</span></a>
-  <a class="tab" href="{{ '/teachers/' | relative_url }}">{% include mark.html name="tree" %}<span>Our teachers</span></a>
-  <a class="tab" href="{{ '/stories/' | relative_url }}">{% include mark.html name="feather" %}<span>Stories</span></a>
-</nav>
 </div>
 <div class="raft-more">
   <a class="tab-boat" data-fly href="{{ '/journey/' | relative_url }}#q-arrive"><span class="boat-no">↻</span><span>Each time we meet</span></a>
   <a class="tab-boat" data-fly href="{{ '/journey/' | relative_url }}#q-grown"><span class="boat-no">∞</span><span>Over the years</span></a>
 </div>
-<section class="tracks" aria-labelledby="tracks-head">
-  <h2 id="tracks-head">Other ways in</h2>
-  <p class="tracks-lead">The same method, for the other people who carry it. Each will work like the circle's plan: one question at a time, ending in a plan of its own. David is still building these.</p>
-  <div class="tracks-list">
-  {%- for t in site.data.tracks %}{% unless t.live %}
-    <a class="track" href="{{ t.url | relative_url }}">{% include mark.html name=t.mark %}<span class="track-t">{{ t.title }}</span><span class="track-s">{{ t.sub }}</span><span class="track-soon">coming later</span></a>
-  {%- endunless %}{% endfor %}
-  </div>
-</section>
 
 <script>
   // The steps gather round in order: on the first visit in a session, or whenever someone presses the person.
@@ -65,17 +61,21 @@ title: The Good Life Wayfinder
     w.classList.add('animate'); r.classList.add('animate'); })();
 </script>
 <script src="{{ '/assets/raftfly.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-<div class="home-whole">
-  <p class="home-whole-warn"><strong>This site doesn’t keep your plan for you.</strong> Nothing you type is sent anywhere. <strong>Download the plan at the end of every planning session</strong>, and open it again at the next one.</p>
-  <div class="home-whole-btns">
-    <button type="button" class="btn" data-whole="download">Download the plan</button>
-    <label class="btn file-btn">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label>
-    <button type="button" class="btn" data-whole="print">Print</button>
-  </div>
-  <p class="whole-note" aria-live="polite"></p>
-  <details class="store-more"><summary>Where is my plan kept while I work?</summary>{% include store-choice.html %}</details>
-</div>
-<p class="raft-caption">A circle gathers around one person - one new member at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when things get hard. Pick a step, and begin. Or see <a href="{{ '/map/' | relative_url }}">the whole journey on one page</a>.</p>
+<p class="raft-caption">A circle gathers around one person - one new member at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when things get hard. Press any step to go straight there, or see <a href="{{ '/map/' | relative_url }}">the whole journey on one page</a>.</p>
+
+<section class="learn" aria-labelledby="learn-head">
+  <h2 id="learn-head">Learn the method</h2>
+  <nav class="learn-row" aria-label="About the method">
+  <a class="tab" href="{{ '/about/' | relative_url }}">{% include mark.html name="stone" %}<span>What it is</span></a>
+  <a class="tab" href="{{ '/directions/' | relative_url }}">{% include mark.html name="path" %}<span>Directions</span></a>
+  <a class="tab" href="{{ '/agreements/' | relative_url }}">{% include mark.html name="knot" %}<span>Agreements</span></a>
+  <a class="tab" href="{{ '/roles/' | relative_url }}">{% include mark.html name="people" %}<span>Roles</span></a>
+  <a class="tab" href="{{ '/card-deck/' | relative_url }}">{% include mark.html name="cards" %}<span>Card deck</span></a>
+  <a class="tab" href="{{ '/training/' | relative_url }}">{% include mark.html name="book" %}<span>Training</span></a>
+  <a class="tab" href="{{ '/teachers/' | relative_url }}">{% include mark.html name="tree" %}<span>Our teachers</span></a>
+  <a class="tab" href="{{ '/stories/' | relative_url }}">{% include mark.html name="feather" %}<span>Stories</span></a>
+  </nav>
+</section>
 
 <section class="doors" aria-labelledby="doors-head">
   <h2 id="doors-head">Where are you in the journey?</h2>
@@ -87,6 +87,15 @@ title: The Good Life Wayfinder
       <span class="pebble-note">{{ d.sub }}</span>
     </a>
   {%- endfor %}
+  </div>
+</section>
+<section class="tracks" aria-labelledby="tracks-head">
+  <h2 id="tracks-head">Other ways in</h2>
+  <p class="tracks-lead">The same method, for the other people who carry it. Each will work like the circle's plan: one question at a time, ending in a plan of its own. David is still building these.</p>
+  <div class="tracks-list">
+  {%- for t in site.data.tracks %}{% unless t.live %}
+    <a class="track" href="{{ t.url | relative_url }}">{% include mark.html name=t.mark %}<span class="track-t">{{ t.title }}</span><span class="track-s">{{ t.sub }}</span><span class="track-soon">coming later</span></a>
+  {%- endunless %}{% endfor %}
   </div>
 </section>
 

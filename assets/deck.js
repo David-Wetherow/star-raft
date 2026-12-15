@@ -93,7 +93,8 @@
     var pg = document.getElementById("q-" + id); if (!pg) return;
     rail.querySelectorAll(".dk-g").forEach(function (g) { g.classList.toggle("on", g.dataset.g === pg.dataset.g); });
     rail.querySelectorAll(".dk-subs li").forEach(function (li) { li.classList.toggle("here", li.dataset.to === id); });
-    document.querySelector(".dk-where").innerHTML = "<b>" + esc(pg.dataset.label) + "</b> · question " + pg.dataset.n + " of " + pg.dataset.of;
+    document.querySelector(".dk-where").innerHTML = pg.dataset.finish ? "<b>Finish for today</b>" : "<b>" + esc(pg.dataset.label) + "</b> · question " + pg.dataset.n + " of " + pg.dataset.of;
+    if (pg.dataset.finish) drawFinish();
     try { history.replaceState(history.state, "", "#q-" + id); } catch (e) {}
   }
   function topOf(el) { return el.getBoundingClientRect().top - deck.getBoundingClientRect().top + deck.scrollTop; }
@@ -166,7 +167,7 @@
     }
     if (e.target.closest("[data-find]")) { closeSheets(); var nx = nextEmpty(); if (nx) jump(nx, true, true); return; }
     var sh = e.target.closest("[data-sheet]");
-    if (sh) { if (sh.dataset.sheet === "plan") drawPlan(); else drawWork(); document.getElementById("sheet-" + sh.dataset.sheet).hidden = false; return; }
+    if (sh) { e.preventDefault(); if (sh.dataset.sheet === "plan") drawPlan(); else drawWork(); document.getElementById("sheet-" + sh.dataset.sheet).hidden = false; return; }
     if (e.target.closest("[data-close]")) { closeSheets(); return; }
     if (e.target.closest("[data-back]")) { if (history.length > 1) history.back(); else location.href = BASE + "/"; }
   });
@@ -187,7 +188,7 @@
   /* ---------- what needs work ---------- */
   function nextEmpty() {
     var i = Math.max(0, ids.indexOf(cur)), n = ids.length;
-    for (var k = 1; k <= n; k++) { var id = ids[(i + k) % n]; if (!filled(id)) return id; }
+    for (var k = 1; k <= n; k++) { var id = ids[(i + k) % n]; if (id !== "finish" && !filled(id)) return id; }
     return null;
   }
   function drawWork() {
@@ -220,8 +221,51 @@
     document.querySelector(".dk-plan-body").innerHTML = out;
   }
 
+
+  /* ---------- the finish line ----------
+     The end of a planning session: what got written, the plan drawn as a PATH, a copy to keep,
+     and the few things David asks a circle to do before anyone leaves the room. */
+  var KEPT = "glc-kept-today";
+  document.addEventListener("click", function (e) {
+    if (e.target.closest('[data-whole="download"],[data-whole="print"]')) { try { sessionStorage.setItem(KEPT, "1"); } catch (x) {} setTimeout(drawChecks, 50); }
+  });
+  function drawChecks() {
+    var box = document.querySelector(".dk-fin-check"); if (!box) return;
+    var kept = false; try { kept = !!sessionStorage.getItem(KEPT); } catch (x) {}
+    var items = [
+      [filled("mystep"), "Each of us has said our own first step, out loud", "mystep"],
+      [filled("next"), "We’ve set the date for our next meeting", "next"],
+      [filled("celebrate"), "We know what we’ll celebrate first, next time", "celebrate"],
+      [kept, "Someone has downloaded or printed a copy of the plan", null]
+    ];
+    box.innerHTML = '<li class="head">Before anyone leaves the room</li>' + items.map(function (it) {
+      return '<li class="' + (it[0] ? "ok" : "todo") + '"><i aria-hidden="true"></i><span class="sr-only">' + (it[0] ? "Done: " : "Not yet: ") + "</span>" +
+        (it[0] || !it[2] ? esc(it[1]) : '<a href="#q-' + it[2] + '" data-to="' + it[2] + '">' + esc(it[1]) + "</a>") + "</li>";
+    }).join("");
+  }
+  function drawFinish() {
+    var n = 0, steps = 0, all = 0;
+    rail.querySelectorAll(".dk-g").forEach(function (g) {
+      var got = g.querySelectorAll(".dk-subs li.filled").length; n += got; if (got) steps++; all++;
+    });
+    var name = val("name").trim() || "the person at the center";
+    document.querySelector(".dk-fin-tally").innerHTML = n
+      ? "<p>We’ve written <b>" + n + "</b> answer" + (n === 1 ? "" : "s") + " for " + esc(name) + ", in " + steps + " of the " + all + " parts of the plan.</p>"
+      : "<p>Nothing is written down yet, and that’s fine. Every plan starts with listening. <a href=\"#q-" + ids[0] + "\" data-to=\"" + ids[0] + "\">Start with the person at the center</a>.</p>";
+    drawChecks();
+    var fr = document.querySelector(".dk-fin-sheet iframe");
+    if (!fr || !window.StarRaftWhole) return;
+    window.StarRaftWhole.render().then(function (html) {
+      html = html.replace("</head>", "<style>.doc{display:none}body{margin:0;padding:0;background:transparent;max-width:none}.path{margin:0;box-shadow:none}</style></head>");
+      function fit() { try { fr.style.height = fr.contentDocument.documentElement.scrollHeight + "px"; } catch (x) {} }
+      fr.onload = function () { fit(); setTimeout(fit, 400); };
+      fr.srcdoc = html;
+    });
+  }
+
   refresh();
   var start = (location.hash.match(/^#q-(.+)$/) || [])[1];
+  if (location.hash === "#next") { cur = ids[ids.length - 1]; start = nextEmpty() || "finish"; cur = null; } // "carry on": the first question nobody has answered yet
   jump(document.getElementById("q-" + start) ? start : ids[0], false);
   // fonts and pictures arriving can shift the pages; keep the current question lined up while they do, and when the screen turns
   var settled = false;
@@ -229,4 +273,6 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!settled) realign(); });
   window.addEventListener("load", function () { if (!settled) realign(); setTimeout(function () { settled = true; }, 600); });
   window.addEventListener("resize", function () { clearTimeout(wt); setTimeout(realign, 120); });
+  var fr0 = document.querySelector(".dk-fin-sheet iframe");
+  if (fr0 && window.ResizeObserver) new ResizeObserver(function () { try { fr0.style.height = fr0.contentDocument.documentElement.scrollHeight + "px"; } catch (x) {} }).observe(fr0.parentNode);
 })();

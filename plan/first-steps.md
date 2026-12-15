@@ -9,8 +9,8 @@ permalink: /plan/first-steps/
 step: 8
 stones:
 - title: Each person's step
-  sub: in the planner
-  href: /planner/
+  sub: in the Wayfinder
+  href: /journey/
   mark: book
 - title: Meeting agendas
   sub: what each meeting covers

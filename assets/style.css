@@ -1105,3 +1105,18 @@ html, body { overflow-x: hidden; }
 @supports (overflow: clip) { html, body { overflow-x: clip; } } /* clip keeps the sticky header working */
 html { overscroll-behavior-x: none; }
 @media (max-width: 380px) { .stepdot { width: 1.2rem; height: 1.2rem; font-size: .62rem; } .stepstrip { gap: .1rem; } .site-header .wrap { gap: .5rem; } details.more .more-label { position: absolute; left: -9999px; } } /* the More menu stays on screen */
+
+/* ---- the front door: one clear way in ---- */
+.home-begin { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .7rem 1rem; margin: 1.2rem auto .4rem; max-width: 52rem; text-align: center; }
+.home-begin a.btn { text-decoration: none; }
+.home-begin .begin-main { font-size: 1.15rem; padding: .7rem 1.5rem; }
+.home-begin .begin-alt { font-size: 1rem; padding: .6rem 1.2rem; }
+.home-begin .begin-open { flex-basis: 100%; margin: 0; font-size: .9rem; color: var(--ink-soft); }
+.home-begin .linkish { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: var(--accent-deep); position: relative; }
+.home-begin .whole-note { flex-basis: 100%; margin: 0; font-size: .9rem; }
+.home-begin .whole-note:empty { display: none; }
+.raft-wrap:not(:has(.side)) { grid-template-columns: 1fr; justify-items: center; }
+.learn { margin: 2.2rem 0 1rem; text-align: center; }
+.learn h2 { margin-bottom: .8rem; }
+.learn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.learn-row a.tab { min-width: 0; border: 1.4px solid var(--ink); border-radius: 999px; padding: .45rem 1rem; color: var(--ink); background: rgba(255,255,255,.5); }

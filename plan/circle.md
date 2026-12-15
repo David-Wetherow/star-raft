@@ -13,8 +13,8 @@ stones:
   href: /roles/
   mark: people
 - title: Add people
-  sub: in the planner
-  href: /planner/
+  sub: in the Wayfinder
+  href: /journey/
   mark: book
 - title: Agreements
   sub: what we promise each other
