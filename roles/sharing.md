@@ -1,6 +1,6 @@
 ---
 layout: default
-mark: wave
+mark: people
 illo: sharing
 title: Sharing the roles
 permalink: /roles/sharing/
@@ -8,7 +8,7 @@ stones:
   - title: "The roles"
     sub: "organizer, planning lead, connector ..."
     href: "#roles-table"
-    mark: drift
+    mark: ring
   - title: "What each person brings"
     sub: "gifts waiting to be noticed"
     href: "#carry-on-board"

@@ -44,7 +44,7 @@ Before we begin, we agree on a few things. You’ll find these agreements in eve
 
 ## A note on safety {#safety}
 
-NB I want to distinguish between ‘keeping the person safe’ and ensuring safety *in what we do*. The person’s safety in general may be part of the *Important-For* discussion in PATH; it’s included in the Family Pattern; and it’s part of the broad pattern called *A Good Life*. But it’s not the circle’s role or responsibility to ensure or enforce safety outside the scope of the Star Raft circle’s work.
+NB I want to distinguish between ‘keeping the person safe’ and ensuring safety *in what we do*. The person’s safety in general may be part of the *Important-For* discussion in PATH; it’s included in the Family Pattern; and it’s part of the broad pattern called *A Good Life*. But it’s not the circle’s role or responsibility to ensure or enforce safety outside the scope of the circle’s work.
 
 Within that scope, we take safety very seriously. The person (or their representative) may set a boundary on what we agree to do - in the same way that a dive master or an airline pilot has the authority to cancel a dive or a flight. They may insist on police checks. It’s the *person’s* circle. And we hold what is *important to* the person and what is *important for* the person with equal value.
 

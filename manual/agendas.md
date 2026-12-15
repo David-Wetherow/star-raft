@@ -9,7 +9,7 @@ permalink: /manual/agendas/
 ## A meeting agenda, following the four movements
 
 1. **Gather your circle.** Who’s here? Who’s new? Who should we invite next time?
-2. **Set a good direction.** Return to the dream. What’s our next waypoint?
+2. **Set a good direction.** Return to the dream. What’s our next milestone?
 3. **Share the roles.** Who’s taking which role this time?
 4. **Keep the circle going.** Next steps, and the date and time of the next meeting.
 

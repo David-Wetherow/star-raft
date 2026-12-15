@@ -28,7 +28,7 @@ stones:
   - title: "Sharing the roles"
     sub: "Organizer, planning lead, connector ... we take turns."
     href: "/roles/sharing/"
-    mark: drift
+    mark: ring
 workbook:
   title: "Who is doing what"
   intro: "Build your circle in the planner, then note here who is taking which role for now. Roles rotate - that's how everyone learns the ropes."

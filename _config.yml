@@ -12,7 +12,7 @@ collections:
     output: true
     permalink: /teachers/:name/
 nav:
-  - title: Home
+  - title: The circle
     url: /
   - title: What it is
     url: /about/

@@ -2,7 +2,7 @@
 {%- assign cpage = site.data.coach.pages[page.url] | default: site.data.coach.default -%}
 <div class="coach no-read" data-base="{{ '/' | relative_url }}">
   <button type="button" class="coach-toggle" aria-expanded="false" aria-controls="coach-panel">
-    <svg class="coach-boat" viewBox="0 0 40 24" aria-hidden="true"><path d="M3 9.5 Q1.6 12 3 14.5 C12 19 24 18 37 12 C24 6 12 5 3 9.5 Z"/><path d="M9 12h14" opacity=".55"/></svg>
+    <svg class="coach-boat" viewBox="0 0 40 24" aria-hidden="true"><path d="M20 3.2c6.3 0 10.8 3.7 10.8 8.5s-4.5 8.5-10.8 8.5c-1.5 0-3-.2-4.3-.7L10.4 21.6l1.5-4.2C10.1 15.9 9.2 13.9 9.2 11.7 9.2 6.9 13.7 3.2 20 3.2Z"/><path d="M15.6 11.8h.01M20 11.8h.01M24.4 11.8h.01" stroke-width="2.6" stroke-linecap="round"/></svg>
     <span>Coach</span>
   </button>
   <section class="coach-panel" id="coach-panel" role="dialog" aria-label="Good Life coach" hidden>
