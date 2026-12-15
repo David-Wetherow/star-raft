@@ -28,7 +28,7 @@ title: The circle
     </svg>
     <span class="hub-title">The person at the center</span><span class="hub-sub">start here: gather your circle</span></a>
   <a class="boat" style="--i:0" href="{{ '/plan/vision/' | relative_url }}">{% include mark.html name="sun" %}<span class="boat-no">1</span><span class="boat-title">The dream</span><span class="boat-sub">capture the vision</span></a>
-  <a class="boat" style="--i:1" href="{{ '/plan/waypoint/' | relative_url }}">{% include mark.html name="path" %}<span class="boat-no">2</span><span class="boat-title">A possible future</span><span class="boat-sub">positive, and within reach</span></a>
+  <a class="boat" style="--i:1" href="{{ '/plan/waypoint/' | relative_url }}">{% include mark.html name="path" %}<span class="boat-no">2</span><span class="boat-title">A waypoint</span><span class="boat-sub">a positive, possible future</span></a>
   <a class="boat" style="--i:2" href="{{ '/plan/now/' | relative_url }}">{% include mark.html name="stone" %}<span class="boat-no">3</span><span class="boat-title">Where we are now</span><span class="boat-sub">capture the now</span></a>
   <a class="boat" style="--i:3" href="{{ '/plan/circle/' | relative_url }}">{% include mark.html name="people" %}<span class="boat-no">4</span><span class="boat-title">Who's with us</span><span class="boat-sub">the circle</span></a>
   <a class="boat" style="--i:4" href="{{ '/plan/enroll/' | relative_url }}">{% include mark.html name="enroll" %}<span class="boat-no">5</span><span class="boat-title">Who to enroll</span><span class="boat-sub">where the gift is mirrored</span></a>
@@ -88,6 +88,20 @@ It grows out of a lifetime of learning from people who built circles of support,
 For many years I called it the Star Raft, after a ring of boats I was invited into on Lake of the Woods. The raft is still at the heart of it - [here’s that story]({{ '/metaphor/' | relative_url }}). The star is the dream we steer by. The circle is the raft. And the goal is the one any of us would want: a good life.
 
 I don’t see a circle like this as ‘temporary’ - most of us will need allies to be ‘on purpose’ for a lifetime. But it is designed to operate - and in fact to find its greatest strength - at times when the ‘system’ is at its most turbulent, maladaptive, and maddening.
+
+## A journey, taken together {#journey}
+
+I think of this work as a journey that a circle takes together. The images help us find our way, but each one stands for something plain and practical that we actually *do*:
+
+| On the journey | What we actually do |
+|---|---|
+| **The North Star** | Listen, as closely as we possibly can, to the hopes and dreams of the person at the center. That dream sets the direction for everyone. |
+| **Travelling companions** | Gather a circle chosen by the person at the center, one invitation at a time, starting with people we already know and trust. |
+| **Getting our bearings** | Take an honest, kind look at where we are now: what’s helping, what’s hard, and what resources are already here. |
+| **A waypoint** | Picture a positive, possible future - about a year out - and describe it as if it has already happened. Then ask how it happened, and who helped. |
+| **Taking turns at the work** | Share the roles, so nobody has to carry everything, and everyone learns how. |
+| **Checking the route** | Meet at least once a month. Celebrate what’s done, notice what’s changed, and adjust. |
+| **The next step** | Before anyone leaves, each person says out loud the one small step they’ll take, and we set the date for the next meeting. |
 
 ## Four movements
 

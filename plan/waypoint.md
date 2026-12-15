@@ -2,7 +2,7 @@
 layout: default
 mark: path
 illo: waypoint
-title: Envision a possible future
+title: Envision a waypoint
 crumb: Step 2
 permalink: /plan/waypoint/
 step: 2
@@ -16,7 +16,7 @@ stones:
   href: /planner/
   mark: book
 workbook:
-  title: 'Step 2: Envision a possible future'
+  title: 'Step 2: Envision a waypoint'
   intro: Anything you write here also fills in the same part of the planner, so you can work step by step or all at once.
   prompts:
   - k: date
@@ -45,5 +45,5 @@ Pick a time far enough ahead to make some real progress - a year is often about 
 
 Describe it as if it has already happened. Then ask the questions that make it real: **"That's great! How did that happen?" "What made that possible?" "Who helped?"**
 
-This isn't the whole dream. It's a significant milestone on the way towards it: a positive, possible future that the circle can see and work towards.
+This isn't the whole dream. It's a significant waypoint on the way towards it: a positive, possible future that the circle can see and travel towards.
 

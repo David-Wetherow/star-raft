@@ -101,21 +101,21 @@ pages:
       - q: "Can family members add their own dreams?"
         a: "Yes - it’s legitimate for people to carry dreams for each other. But the person at the center has the right to say, “I don’t want that on my PATH.” And “no” doesn’t mean try to convince me."
   /plan/waypoint/:
-    intro: "Step 2 picks a milestone - not the whole dream, but a positive, possible future the circle can work towards."
+    intro: "Step 2 picks a waypoint - not the whole dream, but a positive, possible future the circle can travel towards."
     prompts:
       - q: "How far ahead should we look?"
         a: "Far enough to make some real progress. A year is often about right."
       - q: "How do we make it feel real?"
         a: "Describe it as if it has already happened. Then ask, “That’s great! How did that happen? What made that possible? Who helped?” The answers become the plan."
-      - q: "What if we pick the wrong milestone?"
-        a: "It’s a milestone, not a destination. At every meeting we check where we thought we’d be, celebrate what’s done, and adjust our course."
+      - q: "What if we pick the wrong waypoint?"
+        a: "It’s a waypoint, not a destination. At every meeting we check where we thought we’d be, celebrate what’s done, and adjust our course."
         href: /plan/first-steps/
         label: "Step 8"
   /plan/now/:
     intro: "Step 3 comes back to today, honestly and kindly."
     prompts:
       - q: "What should we write down?"
-        a: "What’s challenging us, what’s helping, and what opportunities and resources are already here that we might not have been seeing. Name the forces that drive us towards that future, and the ones that hold us back."
+        a: "What’s challenging us, what’s helping, and what opportunities and resources are already here that we might not have been seeing. Name the forces that drive us towards the waypoint, and the ones that hold us back."
       - q: "Why name the hazards?"
         a: "So we can make agreements about them. This is where safety in what we do together begins."
         href: /agreements/safety/
