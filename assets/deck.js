@@ -104,6 +104,7 @@
     var pg = document.getElementById("q-" + id); if (!pg) return;
     if (push) { try { history.pushState({ q: id }, "", "#q-" + id); } catch (e) {} }
     var top = topOf(pg), far = Math.abs(top - deck.scrollTop) > deck.clientHeight * 2.5; // long jumps go straight there
+    anchorOff = 0;
     deck.scrollTo({ top: top, behavior: smooth && !far ? "smooth" : "auto" });
     setCur(id);
   }
@@ -113,14 +114,50 @@
   pages.forEach(function (p) { io.observe(p); });
   // round the ends: settling on the page past the last question takes you to the first, and back
   var wt;
+  var moving = false, anchorOff = 0, fixing = false;
   deck.addEventListener("scroll", function () {
-    clearTimeout(wt);
+    clearTimeout(wt); moving = true;
     wt = setTimeout(function () {
+      moving = false;
+      var wrapped = false;
       deck.querySelectorAll("[data-wrap]").forEach(function (w) {
-        if (Math.abs(topOf(w) - deck.scrollTop) < deck.clientHeight * 0.3) jump(w.dataset.wrap, false);
+        if (Math.abs(topOf(w) - deck.scrollTop) < deck.clientHeight * 0.3) { jump(w.dataset.wrap, false); wrapped = true; }
       });
+      if (!wrapped) settle();
     }, 160);
   }, { passive: true });
+  /* Never come to rest between two questions. A page taller than the screen can be read down to its end,
+     but if the screen ends up showing the bottom of one page (its "Next question" button) above the top
+     of the next, it moves to whichever of the two fills more of the screen. */
+  function pageAt(y) {
+    var all = deck.querySelectorAll(".dk-pg"), hit = null;
+    for (var i = 0; i < all.length; i++) { var t = topOf(all[i]); if (t <= y + 1) hit = all[i]; else break; }
+    return hit;
+  }
+  function settle() {
+    if (fixing) return;
+    var top = deck.scrollTop, h = deck.clientHeight, pg = pageAt(top); if (!pg) return;
+    var pTop = topOf(pg), pBot = pTop + pg.offsetHeight, over = top + h - pBot;
+    var want = null;
+    if (over > 4) {
+      if (over > h / 2 && pg.nextElementSibling) want = pBot;      // mostly the next page: go to its top
+      else want = pg.offsetHeight > h ? pBot - h : pTop;            // mostly this page: show it whole, or its end
+    }
+    if (want != null && Math.abs(want - top) > 2) { fixing = true; deck.scrollTo({ top: want, behavior: "smooth" }); setTimeout(function () { fixing = false; }, 450); }
+    var here = pageAt(want != null ? want : top);
+    if (here && here.dataset.q && cur === here.dataset.q) anchorOff = (want != null ? want : top) - topOf(here);
+  }
+  /* Keep the current question where it is while pages above it change size (fonts arriving, a coaching
+     note opening, a reminder chip appearing), so the page above never slides into view. */
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function () {
+      if (moving || fixing || !cur) return;
+      var pg = document.getElementById("q-" + cur); if (!pg) return;
+      var want = topOf(pg) + anchorOff;
+      if (Math.abs(want - deck.scrollTop) > 1) deck.scrollTop = want;
+    });
+    deck.querySelectorAll(".dk-pg").forEach(function (p) { ro.observe(p); });
+  }
 
   /* ---------- the rail: tap a boat, or slide a thumb along it ---------- */
   var bubble = document.querySelector(".dk-bubble"), scrub = null;
