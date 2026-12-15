@@ -17,7 +17,7 @@ body.deck-page { height: 100vh; height: 100dvh; overflow: hidden; margin: 0; }
 .dk-where { flex: 1; margin: 0; text-align: center; font-size: .88rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dk-where b { color: var(--ink); font-weight: 600; }
 .dk-plan { background: var(--ink); color: var(--paper); }
-.dk-plan:hover { background: var(--ink-soft); color: var(--paper); }
+.dk-plan:hover { background: var(--hover); color: var(--paper); }
 .dk-count { background: var(--red); color: #fff; border-radius: 999px; padding: 0 .45rem; font-size: .8rem; }
 
 /* Rail and deck */
@@ -91,7 +91,7 @@ h1.dk-ask::after { display: none; }
 .dk-next { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
 .dk-next-b { display: inline-block; padding: .5rem 1.3rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 .95rem/1.2 var(--serif-head); }
 .dk-next.new-step .dk-next-b { background: var(--accent-deep); }
-.dk-next:hover .dk-next-b { background: var(--ink-soft); }
+.dk-next:hover .dk-next-b { background: var(--hover); }
 .dk-next-q { font-size: .85rem; color: var(--muted); }
 .dk-kicker { display: flex; align-items: center; gap: .45rem; }
 .dk-mark { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.4px solid var(--ink); display: grid; place-items: center; font: 700 .78rem/1 var(--serif-body); color: var(--ink); background: var(--paper); letter-spacing: 0; }

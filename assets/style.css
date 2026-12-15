@@ -2,7 +2,7 @@
    granite and lichen, with David's ink. The person at the center is deep ink
    with a lichen-gold ring (Dante's choice, December 2026), the seal's dot too. Colours only; the photo is not on the site. */
 :root {
-  --ink: #1c2321; --ink-soft: #3e4a48; --muted: #5f6b68;
+  --ink: #1c2321; --ink-soft: #3e4a48; --hover: #56625e; --muted: #5f6b68;
   --accent: #2f5a86; --accent-deep: #22446a;      /* deep water */
   --sky: #a9d8f2; --sky-soft: #dceff9;            /* sky, and its reflection */
   --conifer: #4f5847; --lichen: #c9a94f; --granite: #9aa39b;
@@ -112,7 +112,7 @@ ol.steps li { margin-bottom: .8rem; }
 .boat .mark { color: var(--accent); }
 .boat-title { font: 700 clamp(10px, 2.4cqw, 16px)/1.15 var(--serif-head); margin-top: .6cqw; padding: 0 1cqw; }
 .boat-sub { font: italic clamp(8px, 1.65cqw, 12.5px)/1.2 var(--serif-body); color: var(--muted); padding: 0 2.4cqw; margin-top: .3cqw; }
-.boat:hover, .boat:focus-visible { background: var(--ink); color: var(--paper);
+.boat:hover, .boat:focus-visible { background: var(--hover); color: var(--paper);
   transform: translate(-50%, -50%) rotate(var(--angle)) translateX(37cqw) rotate(calc(-1 * var(--angle))) scale(1.06); }
 .boat:hover .mark, .boat:focus-visible .mark { color: var(--sky); }
 .boat:hover .boat-sub, .boat:focus-visible .boat-sub { color: #c9d6d4; }
@@ -132,7 +132,7 @@ ol.steps li { margin-bottom: .8rem; }
 .pebble .mark { width: 2.5rem; height: 2.5rem; color: var(--accent); stroke-width: 1.2; }
 .pebble-title { font: 700 min(1rem, 11.5cqw)/1.2 var(--serif-head); margin-top: .35rem; max-width: 100%; }
 .pebble-note { margin-top: .55rem; font: italic .88rem/1.35 var(--serif-body); color: var(--muted); text-align: center; max-width: 11rem; }
-.pebble-item:hover .pebble, .pebble-item:focus-visible .pebble { background: var(--ink); color: var(--paper); transform: rotate(var(--tilt, 0deg)) translateY(-3px) scale(1.04); }
+.pebble-item:hover .pebble, .pebble-item:focus-visible .pebble { background: var(--hover); color: var(--paper); transform: rotate(var(--tilt, 0deg)) translateY(-3px) scale(1.04); }
 .pebble-item:hover .mark, .pebble-item:focus-visible .mark { color: var(--sky); }
 .pebble-item:hover .pebble-note { color: var(--ink-soft); }
 .pebble-item:focus-visible { outline: none; }
@@ -278,7 +278,7 @@ h2[id] { scroll-margin-top: 1.2rem; }
 .member-head { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 0 1rem; align-items: end; }
 .role-what { margin: .2rem 0 .4rem; font-size: .93rem; color: var(--ink-soft); font-style: italic; }
 .btn { display: inline-block; font: 600 .95rem var(--serif-head); padding: .55rem 1.1rem; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 999px; cursor: pointer; margin: .3rem .3rem .3rem 0; }
-.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:hover { background: var(--hover); color: var(--paper); }
 .btn.primary { background: var(--ink); color: var(--paper); }
 .btn.primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
 .btn.quiet { border-color: var(--line); color: var(--muted); }
@@ -408,7 +408,7 @@ main { scroll-margin-top: 0; }
 .raft .boat:nth-of-type(3n)::after, .raft .boat:nth-of-type(3n)::before,
 .raft .boat:nth-of-type(4n+1)::after, .raft .boat:nth-of-type(4n+1)::before { border-radius: 13% 52% 47% 17% / 30% 50% 50% 22%; }
 .raft .boat:hover, .raft .boat:focus-visible { background: transparent !important; }
-.raft .boat:hover::after, .raft .boat:focus-visible::after { background: var(--ink); }
+.raft .boat:hover::after, .raft .boat:focus-visible::after { background: var(--hover); }
 /* top and bottom boats lie lengthwise up and down: give their words a narrower, taller box */
 .raft .boat[style*="--i:0"], .raft .boat[style*="--i:4"] { width: 15.5cqw; height: 22cqw; }
 /* corner boats sit at 45 degrees: keep the words to the middle of the hull */
@@ -427,7 +427,7 @@ main { scroll-margin-top: 0; }
 .raft.sterns-in .boat::after { border: none; border-radius: 0; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M4%2011%20Q1.5%2030%204%2049%20C30%2061%2064%2055%2097%2030%20C64%205%2030%20-1%204%2011%20Z%22%20fill%3D%22%23fbfcfa%22%20stroke%3D%22%231c2321%22%20stroke-width%3D%221.6%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M8.5%2015%20Q6.5%2030%208.5%2045%20C32%2054.5%2062%2050%2089%2030%20C62%2010%2032%205.5%208.5%2015%20Z%22%20fill%3D%22none%22%20stroke%3D%22%231c2321%22%20stroke-opacity%3D%22.2%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   transform: translate(-50%, -50%) rotate(var(--angle)); width: 29cqw !important; height: 19.5cqw !important; }
 .raft.sterns-in .boat::before { display: none; }
-.raft.sterns-in .boat:hover::after, .raft.sterns-in .boat:focus-visible::after { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M4%2011%20Q1.5%2030%204%2049%20C30%2061%2064%2055%2097%2030%20C64%205%2030%20-1%204%2011%20Z%22%20fill%3D%22%231c2321%22%20stroke%3D%22%231c2321%22%20stroke-width%3D%221.6%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M8.5%2015%20Q6.5%2030%208.5%2045%20C32%2054.5%2062%2050%2089%2030%20C62%2010%2032%205.5%208.5%2015%20Z%22%20fill%3D%22none%22%20stroke%3D%22%231c2321%22%20stroke-opacity%3D%220%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.raft.sterns-in .boat:hover::after, .raft.sterns-in .boat:focus-visible::after { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M4%2011%20Q1.5%2030%204%2049%20C30%2061%2064%2055%2097%2030%20C64%205%2030%20-1%204%2011%20Z%22%20fill%3D%22%2356625e%22%20stroke%3D%22%231c2321%22%20stroke-width%3D%221.6%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M8.5%2015%20Q6.5%2030%208.5%2045%20C32%2054.5%2062%2050%2089%2030%20C62%2010%2032%205.5%208.5%2015%20Z%22%20fill%3D%22none%22%20stroke%3D%22%231c2321%22%20stroke-opacity%3D%220%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .raft.sterns-in .boat { transform: translate(-50%, -50%) rotate(var(--angle)) translateX(36cqw) rotate(calc(-1 * var(--angle))); }
 .raft.sterns-in .boat:hover, .raft.sterns-in .boat:focus-visible { transform: translate(-50%, -50%) rotate(var(--angle)) translateX(36cqw) rotate(calc(-1 * var(--angle))) scale(1.05); }
 /* words sit toward the wide stern end, away from the narrow bow */
@@ -492,7 +492,7 @@ nav.topnav { margin-left: auto; }
 .pebble-item:not(.is-person) .pebble .mark { position: absolute; right: 13%; top: 50%; transform: translateY(-50%); width: 1.9rem; height: 1.9rem; margin: 0; }
 .pebble-item:not(.is-person) .pebble-title { margin-top: 0; }
 .pebble-item.is-story .pebble { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M4%2011%20Q1.5%2030%204%2049%20C30%2061%2064%2055%2097%2030%20C64%205%2030%20-1%204%2011%20Z%22%20fill%3D%22none%22%20stroke%3D%22%231c2321%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22%20stroke-dasharray%3D%225%204%22/%3E%3C/svg%3E") center / 100% 100% no-repeat !important; border: none !important; }
-.pebble-item.is-story:hover .pebble { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M4%2011%20Q1.5%2030%204%2049%20C30%2061%2064%2055%2097%2030%20C64%205%2030%20-1%204%2011%20Z%22%20fill%3D%22%231c2321%22%20stroke%3D%22%231c2321%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center / 100% 100% no-repeat !important; }
+.pebble-item.is-story:hover .pebble { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M4%2011%20Q1.5%2030%204%2049%20C30%2061%2064%2055%2097%2030%20C64%205%2030%20-1%204%2011%20Z%22%20fill%3D%22%2356625e%22%20stroke%3D%22%231c2321%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center / 100% 100% no-repeat !important; }
 .pebble-item:not(.is-person) .progress-dot { right: auto; left: .55rem; top: 50%; transform: translateY(-50%); width: .85rem; height: .85rem; }
 .pebble-item, .pebble-item:nth-child(n) { width: calc(var(--size) * 1.42 + .4rem); }
 @media (max-width: 600px) {
@@ -526,7 +526,7 @@ nav.topnav { margin-left: auto; }
   font: 600 .95rem/1.2 var(--serif-head); transition: background .3s, color .3s, transform .3s; }
 .side-left .tab { flex-direction: row-reverse; text-align: right; }
 .tab .mark { width: 1.35rem; height: 1.35rem; color: var(--accent); flex: none; }
-.tab:hover, .tab:focus-visible { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+.tab:hover, .tab:focus-visible { background: var(--hover); color: var(--paper); transform: translateY(-2px); }
 .tab:hover .mark { color: var(--sky); }
 .boat-no { display: block; font: 700 .9em/1 var(--serif-head); color: var(--accent); margin-bottom: .25em; }
 .boat:hover .boat-no { color: var(--sky); }
@@ -573,7 +573,7 @@ nav.topnav a.stepdot { border-bottom: 1.3px solid var(--ink); }
 .stepdot.done { background: var(--accent); color: var(--paper); border-color: var(--accent); }
 nav.topnav a.stepdot.started, nav.topnav a.stepdot.done { border-bottom-color: var(--accent); }
 .stepdot.current { outline: 2px solid var(--accent); outline-offset: 2px; }
-.stepdot:hover { background: var(--ink); color: var(--paper); }
+.stepdot:hover { background: var(--hover); color: var(--paper); }
 @media (max-width: 600px) { .brand-name { display: none; } .stepdot { width: 1.4rem; height: 1.4rem; font-size: .7rem; } .stepstrip { gap: .2rem; } }
 
 /* ---------- Home: numbers ride at the stern, by the check circle ---------- */
@@ -615,19 +615,22 @@ nav.topnav a.stepdot.started, nav.topnav a.stepdot.done { border-bottom-color: v
 .file-btn { position: relative; cursor: pointer; }
 @media print { .more-whole, .whole-note { display: none !important; } }
 
-/* ---------- Home: the boats raft up around the person, one at a time, in step order ---------- */
+/* ---------- Home: the boats back in around the person, one at a time, in step order ----------
+   Each boat comes in stern first from open water, slows as it nears the raft, nudges up and settles.
+   About half a second between boats, so the whole raft gathers in roughly five seconds. */
 @keyframes raft-hub-in { from { opacity: 0; scale: .85; } to { opacity: 1; scale: 1; } }
 @keyframes raft-boat-in {
-  from { opacity: 0; scale: .7; translate: calc(cos(var(--angle)) * -7cqw) calc(sin(var(--angle)) * -7cqw); }
-  60% { opacity: 1; }
-  to { opacity: 1; scale: 1; translate: 0 0; }
+  0%   { opacity: 0; translate: calc(cos(var(--angle)) * 17cqw) calc(sin(var(--angle)) * 17cqw); rotate: -4deg; }
+  30%  { opacity: 1; }
+  78%  { translate: calc(cos(var(--angle)) * -.7cqw) calc(sin(var(--angle)) * -.7cqw); rotate: .8deg; }
+  100% { opacity: 1; translate: 0 0; rotate: 0deg; }
 }
 @keyframes raft-fade-in { from { opacity: 0; } to { opacity: 1; } }
-.raft.animate .hub { animation: raft-hub-in .6s ease-out both; }
-.raft.animate .raft-water { animation: raft-fade-in .8s ease-out .2s both; }
-.raft.animate .boat { animation: raft-boat-in .7s cubic-bezier(.2,.7,.3,1) both; animation-delay: calc(.55s + var(--i) * .28s); }
-.raft-wrap.animate .side { animation: raft-fade-in .8s ease-out 2.9s both; }
-@media (prefers-reduced-motion: reduce) { .raft.animate .hub, .raft.animate .raft-water, .raft.animate .boat, .raft-wrap.animate .side { animation: none; } }
+.raft.animate .hub { animation: raft-hub-in .7s ease-out both; }
+.raft.animate .raft-water { animation: raft-fade-in .9s ease-out .2s both; }
+.raft.animate .boat { animation: raft-boat-in 1.25s cubic-bezier(.25,.6,.35,1) both; animation-delay: calc(.6s + var(--i) * .5s); }
+body.raft-arriving { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { .raft.animate .hub, .raft.animate .raft-water, .raft.animate .boat { animation: none; } }
 .home-whole { max-width: 40rem; margin: 1.6rem auto 1.2rem; text-align: center; border: 1.2px solid var(--ink); border-radius: 1rem .8rem .9rem .85rem; padding: .9rem 1.2rem 1rem; background: rgba(255,255,255,.35); }
 .home-whole .more-head { margin: 0 0 .2rem; }
 .home-whole .more-hint { margin: 0 0 .7rem; }
@@ -690,7 +693,7 @@ body.has-stepnav .stepstrip { display: none; }
 .quick-link { display: inline-flex; align-items: center; gap: .4rem; padding: .32rem 1.5rem .32rem .8rem; text-decoration: none; color: var(--ink);
   font: 600 .88rem/1.2 var(--serif-head); background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M4%2011%20Q1.5%2030%204%2049%20C30%2061%2064%2055%2097%2030%20C64%205%2030%20-1%204%2011%20Z%22%20fill%3D%22%23fbfcfa%22%20stroke%3D%22%231c2321%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M8.5%2015%20Q6.5%2030%208.5%2045%20C32%2054.5%2062%2050%2089%2030%20C62%2010%2032%205.5%208.5%2015%20Z%22%20fill%3D%22none%22%20stroke%3D%22%231c2321%22%20stroke-opacity%3D%22.2%22%20stroke-width%3D%221%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .quick-link .mark { width: 1rem; height: 1rem; color: var(--accent); flex: none; }
-.quick-link:hover, .quick-link:focus-visible { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M4%2011%20Q1.5%2030%204%2049%20C30%2061%2064%2055%2097%2030%20C64%205%2030%20-1%204%2011%20Z%22%20fill%3D%22%231c2321%22%20stroke%3D%22%231c2321%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; color: var(--paper); }
+.quick-link:hover, .quick-link:focus-visible { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M4%2011%20Q1.5%2030%204%2049%20C30%2061%2064%2055%2097%2030%20C64%205%2030%20-1%204%2011%20Z%22%20fill%3D%22%2356625e%22%20stroke%3D%22%231c2321%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; color: var(--paper); }
 .quick-link:hover .mark { color: var(--sky); }
 .quick-link.is-form { color: var(--accent-deep); }
 .stones-head { margin-top: 2.6rem; }
@@ -709,7 +712,7 @@ body.has-stepnav .stepstrip { display: none; }
 .sn.started .sn-no { background: linear-gradient(90deg, rgba(47,90,134,.22) 50%, var(--paper) 50%); border-color: var(--accent); }
 .sn.done .sn-no { background: var(--accent); color: var(--paper); border-color: var(--accent); }
 .sn.done .sn-start .mark { color: var(--paper); }
-.sn:hover .sn-no { background: var(--ink); color: var(--paper); }
+.sn:hover .sn-no { background: var(--hover); color: var(--paper); }
 .sn:hover .sn-name { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (max-width: 600px) {
@@ -730,7 +733,7 @@ nav.quick a.quick-link.is-form { color: var(--accent-deep); }
 @media (max-width: 600px) { nav.stepnav { flex-wrap: wrap; row-gap: .5rem; } }
 /* quick links stay on this page, so they are rounded tabs, not hulls (a hull always sails to a new page) */
 nav.quick a.quick-link { background: var(--paper); border: 1.2px solid var(--ink); border-radius: .9rem .7rem .8rem .75rem / .75rem .9rem .7rem .85rem; padding: .3rem .8rem; }
-nav.quick a.quick-link:hover, nav.quick a.quick-link:focus-visible { background: var(--ink); }
+nav.quick a.quick-link:hover, nav.quick a.quick-link:focus-visible { background: var(--hover); }
 nav.quick a.quick-link.is-form { border-color: var(--accent); }
 .hero-hull { padding: 0 31% 0 22%; }
 .hero-hull .progress-dot { left: 10.5%; }
@@ -863,7 +866,7 @@ a.ext::after { content: "↗"; font-size: .75em; margin-left: .15em; color: var(
 .coach-toggle { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 60; display: inline-flex; align-items: center; gap: .45rem;
   padding: .5rem 1.15rem .5rem .8rem; font: 600 1rem var(--serif-head); color: var(--ink); background: var(--paper);
   border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer; box-shadow: 0 2px 0 rgba(27,25,24,.12); }
-.coach-toggle:hover, .coach.open .coach-toggle { background: var(--ink); color: var(--paper); }
+.coach-toggle:hover, .coach.open .coach-toggle { background: var(--hover); color: var(--paper); }
 .coach-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .coach-boat { width: 2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
 .coach-boat path:first-child { fill: var(--paper-2); }
@@ -988,7 +991,7 @@ a.ext::after { content: "↗"; font-size: .75em; margin-left: .15em; color: var(
 .substrip-label { font: italic .85rem var(--serif-body); color: var(--muted); margin-right: .2rem; }
 .subtab { display: inline-flex; align-items: center; gap: .4rem; padding: .28rem .75rem; text-decoration: none; color: var(--ink); background: var(--paper);
   border: 1.2px solid var(--ink); border-radius: .9rem .7rem .8rem .75rem / .75rem .9rem .7rem .85rem; font: 600 .86rem/1.2 var(--serif-head); }
-.subtab:hover, .subtab:focus-visible { background: var(--ink); color: var(--paper); }
+.subtab:hover, .subtab:focus-visible { background: var(--hover); color: var(--paper); }
 .subtab .sub-no { font: 700 .78rem/1 var(--serif-body); color: var(--accent); }
 .subtab:hover .sub-no { color: var(--sky); }
 .subtab.has-words::after { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent); }
@@ -1022,7 +1025,7 @@ a.ext::after { content: "↗"; font-size: .75em; margin-left: .15em; color: var(
   padding: .5rem 1.1rem .5rem .75rem; font: 600 1rem var(--serif-head); color: var(--ink); background: var(--paper);
   border: 1.5px solid var(--ink); border-radius: 999px; text-decoration: none; box-shadow: 0 2px 0 rgba(27,25,24,.12); }
 .faq-toggle svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
-.faq-toggle:hover, .faq-toggle.current { background: var(--ink); color: var(--paper); }
+.faq-toggle:hover, .faq-toggle.current { background: var(--hover); color: var(--paper); }
 .faq-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 600px) { .faq-toggle { left: .8rem; bottom: .8rem; } .faq-amp { display: none; } }
 @media print { .faq-toggle { display: none !important; } }
@@ -1099,7 +1102,7 @@ nav.side-right a.tab:nth-child(3) { background: #e7ecdf; }
 nav.side-right a.tab:nth-child(3) .mark { color: #4a5a3e; }
 nav.side-right a.tab:nth-child(4) { background: #f3e6d9; }
 nav.side-right a.tab:nth-child(4) .mark { color: #8a4f2a; }
-nav.side a.tab:hover, nav.side a.tab:focus-visible { background: var(--ink); }
+nav.side a.tab:hover, nav.side a.tab:focus-visible { background: var(--hover); }
 nav.side a.tab:hover .mark, nav.side a.tab:focus-visible .mark { color: var(--sky); }
 
 /* ---------- Phones: the page moves up and down only, never sideways (pinch-zoom still works) ---------- */
