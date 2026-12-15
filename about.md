@@ -4,6 +4,18 @@ mark: stone
 title: What the Star Raft is
 permalink: /about/
 stones:
+  - title: "Who will be there?"
+    sub: "the question families bring"
+    href: "#question"
+    mark: lantern
+  - title: "What a circle does"
+    sub: "five things, again and again"
+    href: "#does"
+    mark: ring
+  - title: "What it offers"
+    sub: "the person, the family, the community"
+    href: "#offers"
+    mark: hearts
   - title: "The Star Raft is ..."
     sub: "nine things it is"
     href: "#is"
@@ -21,6 +33,34 @@ stones:
     href: "#two-maps"
     mark: wave
 ---
+## Who will be there? {#question}
+
+Families come to this work carrying two questions. The first is often the hardest one to say out loud: *Who will be there for my son or daughter when we’re gone?* The second one is just as urgent: *How do we build a good life - now - while we’re still here to help?*
+
+The Star Raft is my best answer to both. It’s a field-tested, person-centered method for gathering friends and community allies around one person, on purpose, so that support doesn’t depend on one or two exhausted people, and so the good life doesn’t have to wait. It’s not about dying. It’s about new possibilities.
+
+## What a circle does {#does}
+
+A Star Raft circle does five things, over and over:
+
+1. **It helps the person and family form creative alliances**, get clear about what they hope for, and set a good direction.
+2. **It notices and mobilizes gifts** - the skills, capacities and interests of the person at the center, and of everyone who has come aboard.
+3. **It engages community partners** who have ‘standing’, influence and the ability to invite - in workplaces, learning spaces and associations where the person’s contributions can be noticed and valued.
+4. **It makes and keeps agreements on ‘major safeties’** for the person at the center, in the work we’re doing together.
+5. **It keeps itself going** - nurturing the group, working to ensure continuity, and always inviting new members aboard.
+
+## What it offers {#offers}
+
+**For the person at the center:** trustworthy allies. Acceptance. Real work, and valued roles in community life. A strong counter to isolation.
+
+**For the family:** lifelong, trustworthy continuity. Creative company for solving problems. And the peace of knowing that their family member will be surrounded by experienced, caring people when the family can no longer do it all.
+
+**For community partners:** a model that’s easy to understand, with commitments that are clear and manageable. Nobody has to be the hero. The raft is balanced, and it renews itself as people come and go.
+
+Where the circle goes from here is different for every person. Have a look at [transitions and directions]({{ '/directions/' | relative_url }}) for some of the places a Star Raft can take you.
+
+## So what is it, exactly?
+
 I’d like to avoid any confusion about what we’re building here, so let me say it both ways.
 
 ## The Star Raft is ... {#is}

@@ -4,6 +4,10 @@ mark: drift
 title: A nautical metaphor
 permalink: /metaphor/
 stones:
+  - title: "Where the name came from"
+    sub: "Lake of the Woods, early 1990s"
+    href: "#origin"
+    mark: sun
   - title: "Built-in safety"
     sub: "a safe place in the center"
     href: "#safety-measures"
@@ -30,6 +34,18 @@ stones:
     mark: stone
 ---
 On the water, when boats ‘raft up’, they tie alongside one another to make a shared, stable place to rest, visit, cook, and keep each other company. I’ve borrowed that image because it describes, better than anything else I’ve found, what a good circle feels like from the inside.
+
+## Where the name came from {#origin}
+
+For years we called this work ‘building a circle’. It’s a good word, but it never told anyone how to *do* it. We were looking for a better image - something people already understood, that carried the steps inside it.
+
+We found it in the early 1990s, sailing with friends on Lake of the Woods in northwestern Ontario. A friend invited us to come and join a ‘star raft’ that was forming. One boat had dropped anchor. The next came alongside, and the two tied together. Then another, and another, each one welcomed in turn, until there was a ring of boats around a calm place in the middle.
+
+Recreational sailors have been gathering ‘in community’ this way for a very long time. And all the traditions came with it: hospitality, keeping each other safe on the water, passing on ‘the ropes’, sharing word about the hazards up ahead, and inviting each other to the ‘sweet places’ on the lake.
+
+It struck me that the circle of boats was a step-by-step recipe. How you invite someone in. How you make room. How you tie on so the raft holds when the wind shifts. How you take leave without the circle peeling apart. Everything we’d been trying to teach about personal support circles was already there, in a form that anyone who’s ever been on a dock can picture - with roles, traditions and safety measures built in.
+
+Since then the Star Raft has grown into a whole toolkit - the roles, the agreements, a navigation chart for [standing between two maps]({{ '/about/' | relative_url }}#two-maps), and practical strategies for reaching the sweet places along the shoreline of community. But it all started with one invitation on the lake.
 
 ## Built-in safety measures {#safety-measures}
 
