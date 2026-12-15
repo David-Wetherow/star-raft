@@ -7,7 +7,7 @@
 #   why     one or two sentences, in David's voice
 #   input   text (default) | line | date | datetime-local
 #   ph      placeholder in the box
-#   plan    where the answer lives in the planner (shared with /planner/), e.g. person.dream
+#   plan    where the answer lives in the plan's own store (the old planner's fields), e.g. person.dream
 #   wb, k   or: the page store and key it lives under (kept from the old step pages, so saved plans still open)
 #           neither given: saved under this track's own page, keyed by id
 #   carry   ids of earlier answers shown as small reminders above the box
@@ -321,7 +321,6 @@ groups:
     why: Open the door and see all the people. As soon as the first person joins, it's a circle.
     wb: /plan/circle/
     k: who
-    more: "You can also write each person and their role into [the planner](/planner/)."
   - id: bring
     ask: What does each of us bring?
     why: Gifts, skills, interests, connections, time. Everybody brings something, and nobody has to bring everything.
@@ -398,6 +397,7 @@ groups:
 
 - id: s8
   n: 8
+  finish: true      # after this step comes the finish line: the plan so far, ready to download
   label: Each person’s step
   kicker: Set a good direction · step 8 of 8
   questions:

@@ -40,7 +40,7 @@ Here is the whole thing on one page: where a circle starts, the eight steps we w
   </div>
 </div>
 
-Along the way, the [planner]({{ '/planner/' | relative_url }}) holds the whole PATH in one place, and **Download the plan** (in the More menu) keeps a copy for your circle.
+Along the way, the [Wayfinder]({{ '/journey/' | relative_url }}) holds the whole plan in one place. At the end of each session it draws the plan as a PATH on one page, and **Download the plan** keeps a copy for your circle.
 
 ## Where to find help {#help}
 

@@ -107,9 +107,35 @@
         {%- endif %}
       </div>
       {%- assign ngroup = g -%}{%- unless g.questions[forloop.index] -%}{%- assign ngi = gi | plus: 1 -%}{%- assign ngroup = T.groups[ngi] | default: T.groups[0] -%}{%- endunless %}
+      {%- if g.finish and forloop.last %}
+      <a class="dk-next new-step" href="#q-finish" data-to="finish"><span class="dk-next-b">Finish for today <span aria-hidden="true">↓</span></span><span class="dk-next-q">See the plan so far, and keep a copy</span></a>
+      {%- else %}
       <a class="dk-next{% if ngroup.id != g.id %} new-step{% endif %}" href="#q-{{ nx.id }}" data-to="{{ nx.id }}"><span class="dk-next-b">{% if ngroup.id != g.id %}Next step: {{ ngroup.label }}{% else %}Next question{% endif %} <span aria-hidden="true">↓</span></span><span class="dk-next-q">{{ nx.ask | escape | replace: KN, NM | replace: KW, WH }}</span></a>
+      {%- endif %}
     </section>
     {%- endfor %}
+    {%- if g.finish %}{%- assign ngi = gi | plus: 1 -%}{%- assign ng = T.groups[ngi] | default: T.groups[0] -%}
+    {%- comment %} The finish line: the end of a planning session. The plan so far, drawn as a PATH, ready to keep. {% endcomment %}
+    <section class="dk-pg dk-finish" id="q-finish" data-q="finish" data-finish="true" data-g="finish" data-label="Finish for today">
+      <div class="dk-in">
+        <p class="dk-kicker"><span class="dk-mark is-hub" aria-hidden="true">{{ person }}</span>Before we go</p>
+        <h1 class="dk-ask">That’s a plan.</h1>
+        <div class="dk-why"><p>It isn’t finished, and it isn’t meant to be. A good plan is a living thing: we come back to it each time we meet, and it grows as we get to know {{ NM }} better. Here’s where we are today.</p></div>
+        <div class="dk-fin-tally" aria-live="polite"></div>
+        <div class="dk-fin-keep">
+          <p class="dk-fin-warn"><strong>Keep a copy before anyone leaves the room.</strong> This site doesn’t keep your plan for you. Download it now, and open it again at the next meeting.</p>
+          <div class="dk-plan-btns">
+            <button type="button" class="btn primary" data-whole="download">Download the plan</button>
+            <button type="button" class="btn" data-whole="print">Print it</button>
+          </div>
+          <p class="whole-note" aria-live="polite"></p>
+        </div>
+        <div class="dk-fin-sheet"><iframe title="Our PATH, as it stands today" tabindex="-1" loading="lazy"></iframe></div>
+        <ul class="dk-fin-check"></ul>
+        <p class="dk-fin-more">When the circle is ready for more: <a href="#q-{{ ng.questions[0].id }}" data-to="{{ ng.questions[0].id }}">{{ ng.label }}</a>{% assign lastg2 = T.groups | last %}{% if lastg2.id != ng.id %} · <a href="#q-{{ lastg2.questions[0].id }}" data-to="{{ lastg2.questions[0].id }}">{{ lastg2.label }}</a>{% endif %} · <a href="#" data-sheet="map">What still needs work</a></p>
+      </div>
+    </section>
+    {%- endif %}
     {%- endfor %}
     <section class="dk-pg dk-wrap" data-wrap="{{ firstq.id }}" aria-hidden="true"><p>↓ Round to the start<b>{{ firstq.ask | replace: KN, "the person" }}</b></p></section>
   </main>
@@ -149,6 +175,7 @@
     <label class="btn file-btn">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label>
   </div>
   <p class="whole-note" aria-live="polite"></p>
+  <p class="dk-to-finish"><a href="#q-finish" data-to="finish">See it drawn as a PATH, on one page <span aria-hidden="true">→</span></a></p>
   <div class="dk-plan-body"></div>
   <details class="store-more"><summary>Where is my plan kept while I work?</summary>{% include store-choice.html %}</details>
 </div></div>

@@ -14,7 +14,7 @@ stones:
   mark: sun
 - title: The planner
   sub: write it all down
-  href: /planner/
+  href: /journey/
   mark: book
 workbook:
   title: 'Step 2: Envision a waypoint'

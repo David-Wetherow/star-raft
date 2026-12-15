@@ -10,7 +10,7 @@ step: 7
 stones:
 - title: The planner
   sub: write it down
-  href: /planner/
+  href: /journey/
   mark: book
 - title: Safety planning
   sub: before we push off

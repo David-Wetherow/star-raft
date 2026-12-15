@@ -71,3 +71,9 @@ Needs a hosted backend, a privacy policy, and security rules agreed with David b
 - [ ] Questions for the other tracks, each with its own end-of-track report
 - [ ] Read-aloud and the coach panel on the question pages
 - [x] Old step pages (and the person page, /plan/, safety) now open their questions in the Wayfinder (front matter `wayfinder:`)
+- [x] Finish line after step 8 (/journey/#q-finish): the plan so far drawn as a PATH, Download / Print, and "before anyone leaves the room" checks (`finish: true` on a group in the questions file)
+- [x] The plan document opens with a one-page PATH (North Star, positive & possible, now to next steps, gifts, what matters), landscape when printed, a list on phones; blank parts print with room to write
+- [x] The old /planner/ is retired: it opens the Wayfinder. Plans saved from it still open, and its circle table still prints
+- [x] Front door: one "Begin" (or "Carry on with <name>'s plan", which goes to /journey/#next), "We already have a circle", and "Open a saved plan"; reading links moved below the raft
+- [ ] A first-session stopping point partway through "Gather your circle" (10 questions before the dream)
+- [ ] Ask David whether the PATH sheet should read in his usual order, and whether to add his "Sweet places" column
