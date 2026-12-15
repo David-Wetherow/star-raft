@@ -1137,3 +1137,14 @@ main.wrap { position: relative; }
   .listen.listen-corner:not(.is-active) .listen-play { padding: .45rem; border-radius: 50%; }
   .listen.listen-corner:not(.is-active) .listen-play::after { content: none; }
 }
+
+/* the raft leads the landing page again, with Begin just beneath it, all on the first screen */
+.raft-wrap .raft { width: clamp(300px, min(560px, calc(100svh - 19.5rem), calc(100vw - 2rem)), 560px); }
+@media (max-width: 900px) { .raft-wrap .raft { width: min(100%, 560px); } }
+.raft-wrap { margin-top: .4rem; }
+.home-intro h1 { margin-bottom: .2rem; }
+.home-intro .lead { margin-bottom: .2rem; }
+.home-begin { margin-top: .9rem; }
+.home-begin .begin-sub { flex-basis: 100%; order: 3; margin: .2rem auto 0; max-width: 36rem; font-size: .92rem; }
+.home-begin .begin-open { order: 4; }
+.home-begin .begin-kept, .home-begin .whole-note { order: 5; }
