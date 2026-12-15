@@ -193,7 +193,11 @@
     var h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (h && (main.contains(h))) return panelOf(yOf(h));
     var s = null; try { s = sessionStorage.getItem('sr-present-at:' + location.pathname); } catch (e) {}
-    if (s === 'last') return panels.length - 1;
+    if (s === 'last') return panels.length - 1; // stepping back from the next page lands on this page's end
+    // Coming in fresh (from the landing page, a link, a boat) always starts at the beginning.
+    // Only a reload, or the browser's Back and Forward buttons, picks up where you were.
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    if (nav.type !== 'reload' && nav.type !== 'back_forward') return 0;
     return s ? Math.min(+s || 0, panels.length - 1) : 0;
   }
   function update() {
