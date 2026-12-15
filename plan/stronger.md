@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: knot
+illo: stronger
 title: What do we need to get stronger?
 crumb: Step 6
 permalink: /plan/stronger/

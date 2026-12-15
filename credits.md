@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: stone
+illo: credits
 title: Credits and copyright
 permalink: /credits/
 no_story: true

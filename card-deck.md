@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: cards
+illo: cards
 title: The card deck
 permalink: /card-deck/
 stones:

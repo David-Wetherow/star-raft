@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: path
+illo: directions
 title: Transitions and directions
 permalink: /directions/
 stones:

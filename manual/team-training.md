@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: people
+illo: team-training
 title: Team training
 permalink: /manual/team-training/
 ---

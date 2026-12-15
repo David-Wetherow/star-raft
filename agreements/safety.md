@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: lantern
+illo: safety
 title: Safety planning
 permalink: /agreements/safety/
 stones:

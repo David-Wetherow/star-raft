@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: book
+illo: train-the-trainer
 title: Train the trainer
 permalink: /manual/train-the-trainer/
 ---

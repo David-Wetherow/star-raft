@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: person
+illo: person
 title: The role of the person at the center
 permalink: /roles/person-at-center/
 stones:

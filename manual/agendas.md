@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: book
+illo: agendas
 title: Agendas
 permalink: /manual/agendas/
 ---

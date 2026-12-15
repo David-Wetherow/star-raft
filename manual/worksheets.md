@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: book
+illo: worksheets
 title: Worksheets
 permalink: /manual/worksheets/
 ---

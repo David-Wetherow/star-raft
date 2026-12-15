@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: path
+illo: waypoint
 title: Envision a possible future
 crumb: Step 2
 permalink: /plan/waypoint/
