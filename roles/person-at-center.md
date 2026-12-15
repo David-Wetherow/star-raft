@@ -1,4 +1,5 @@
 ---
+wayfinder: name
 layout: default
 mark: person
 illo: person

@@ -1,4 +1,5 @@
 ---
+wayfinder: dream
 layout: default
 mark: sun
 illo: vision

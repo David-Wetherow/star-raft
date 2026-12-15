@@ -1,4 +1,5 @@
 ---
+wayfinder: mirror
 layout: default
 mark: enroll
 illo: enroll

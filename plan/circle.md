@@ -1,4 +1,5 @@
 ---
+wayfinder: who
 layout: default
 mark: people
 illo: circle

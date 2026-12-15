@@ -1,4 +1,5 @@
 ---
+wayfinder: mystep
 layout: default
 mark: lantern
 illo: first-steps

@@ -1,4 +1,5 @@
 ---
+wayfinder: bold
 layout: default
 mark: foot
 illo: bold-step

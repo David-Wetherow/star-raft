@@ -136,7 +136,7 @@
     {%- for t in site.data.tracks %}{% unless t.id == page.track %}<li><a href="{{ t.url | relative_url }}">{{ t.title }}</a>{% unless t.live %} <small>coming later</small>{% endunless %}</li>{% endunless %}{% endfor %}
   </ul>
   <h3>Reading</h3>
-  <p class="dk-lib">{% for n in site.nav %}{% unless n.url == "/" or n.url contains "/plan" %}<a href="{{ n.url | relative_url }}">{{ n.title }}</a>{% endunless %}{% endfor %}</p>
+  <p class="dk-lib">{% for n in site.nav %}{% unless n.url == "/" or n.url contains "/plan" or n.url contains "/journey" %}<a href="{{ n.url | relative_url }}">{{ n.title }}</a>{% endunless %}{% endfor %}</p>
 </div></div>
 
 <div class="dk-sheet" id="sheet-plan" hidden><div class="dk-scrim" data-close></div><div class="dk-panel" role="dialog" aria-label="Our plan">

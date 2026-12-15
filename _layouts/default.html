@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  {%- if page.wayfinder %}
+  {%- comment %}This page now lives in the Good Life Wayfinder, one question at a time.{% endcomment %}
+  {%- capture wf %}{{ '/journey/' | relative_url }}#q-{{ page.wayfinder }}{% endcapture %}
+  <meta http-equiv="refresh" content="0; url={{ wf }}">
+  <link rel="canonical" href="{{ '/journey/' | absolute_url }}">
+  <script>location.replace({{ wf | jsonify }});</script>
+  {%- endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
@@ -20,13 +27,13 @@
       <nav class="topnav" aria-label="Main">
         {% assign steps = site.pages | where_exp: "p", "p.step" | sort: "step" %}
         <ol class="stepstrip" aria-label="The planning steps">
-          {% for st in steps %}<li><a class="stepdot{% if page.step == st.step %} current{% endif %}" href="{{ st.url | relative_url }}" title="Step {{ st.step }}: {{ st.title }}" aria-label="Step {{ st.step }}: {{ st.title }}">{{ st.step }}</a></li>{% endfor %}
+          {% for st in steps %}<li><a class="stepdot{% if page.step == st.step %} current{% endif %}" href="{% if st.wayfinder %}{{ '/journey/' | relative_url }}#q-{{ st.wayfinder }}{% else %}{{ st.url | relative_url }}{% endif %}" title="Step {{ st.step }}: {{ st.title }}" aria-label="Step {{ st.step }}: {{ st.title }}">{{ st.step }}</a></li>{% endfor %}
         </ol>
         <button type="button" class="present-toggle" data-present-toggle aria-pressed="false" title="Show each page as screen-sized panels, with no scrolling: for an iPad on its side or a presentation board" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3.5" width="16" height="11" rx="1.6"/><path d="M10 14.5v3M7 17.5h6M8.4 7.2 11.4 9l-3 1.8z"/></svg><span class="more-label">Present</span></button>
         <details class="more">
           <summary><span class="more-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="more-label">More</span></summary>
           <div class="more-panel">
-            <a class="more-home{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">The circle (home)</a>
+            <a class="more-home{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">The Good Life Wayfinder (home)</a>
             {% for g in site.nav_groups %}
             <div class="more-group">
               <p class="more-head">{{ g }}</p>

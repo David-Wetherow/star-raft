@@ -1,4 +1,5 @@
 ---
+wayfinder: stronger
 layout: default
 mark: knot
 illo: stronger
