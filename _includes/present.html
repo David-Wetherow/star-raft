@@ -1,0 +1,17 @@
+{%- comment -%}
+  Presentation view: on a wide landscape screen (an iPad on its side, a presentation board), each page is shown as
+  screen-sized panels with no scrolling. Swipe, use the arrow keys or a clicker to move on. assets/present.js does the work.
+  The page order below is the order "next" follows from one page to the next: home, the person at the center,
+  the eight steps, then the pages in the More menu.
+{%- endcomment -%}
+{%- assign person = site.pages | where: "url", "/roles/person-at-center/" | first -%}
+{%- assign steps = site.pages | where_exp: "p", "p.step" | sort: "step" -%}
+{%- capture order -%}/|Home: the circle;{{ person.url }}|Start: gather your circle;{%- for st in steps -%}{{ st.url }}|{{ st.step }} {{ st.title }};{%- endfor -%}{%- for item in site.nav -%}{%- if item.url != "/" -%}{{ item.url }}|{{ item.title }};{%- endif -%}{%- endfor -%}{%- endcapture -%}
+<div class="present-bar" role="region" aria-label="Presentation view" hidden>
+  <button type="button" class="pb-btn pb-prev" aria-label="Back"><span aria-hidden="true">‹</span><span class="pb-label"></span></button>
+  <span class="pb-dots" role="group" aria-label="Panels on this page"></span>
+  <button type="button" class="pb-btn pb-next" aria-label="Next"><span class="pb-label"></span><span aria-hidden="true">›</span></button>
+  <button type="button" class="pb-off" title="Go back to scrolling">Scroll instead</button>
+  <p class="sr-only pb-status" aria-live="polite"></p>
+</div>
+<script type="application/json" id="present-data">{"base": {{ site.baseurl | jsonify }}, "here": {{ page.url | jsonify }}, "order": {{ order | split: ";" | jsonify }}}</script>

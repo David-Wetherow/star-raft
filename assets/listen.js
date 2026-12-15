@@ -98,6 +98,7 @@
     curEl = el;
     if (!el) return;
     el.classList.add('is-reading');
+    if (window.SRPresent && window.SRPresent.isOn()) { window.SRPresent.reveal(el); return; } // presentation view: turn to the panel instead of scrolling
     var r = el.getBoundingClientRect(), top = box.getBoundingClientRect().bottom + 10;
     if (r.top < top || r.bottom > window.innerHeight - 30) {
       window.scrollTo({ top: window.scrollY + r.top - top - 40, behavior: 'smooth' });
