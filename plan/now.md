@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: stone
+illo: now
 title: Capture the now
 crumb: Step 3
 permalink: /plan/now/

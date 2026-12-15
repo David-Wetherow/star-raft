@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: book
+illo: training-plan
 title: Your training plan
 permalink: /training/plan/
 stones:

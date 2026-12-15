@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: stone
+illo: orientation
 title: Orientation
 permalink: /manual/orientation/
 ---

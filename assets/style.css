@@ -898,3 +898,34 @@ a.ext::after { content: "↗"; font-size: .75em; margin-left: .15em; color: var(
   .coach-panel { right: .5rem; left: .5rem; bottom: 4rem; width: auto; max-height: calc(100vh - 5.5rem); }
 }
 @media print { .coach { display: none !important; } }
+
+/* ---------- Illustrations: David's marker drawings, in the cove palette ----------
+   Each inner page has one small drawing under its hull (tools/illo/draw.py makes them;
+   a page picks one with `illo:`, or gets the one named after its `mark:`).
+   Lines are marker colours; washes sit a touch off the lines, like watercolour.
+   Red stays with the person at the center. */
+.hero-side { position: sticky; top: 5.5rem; display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.hero-side .hero-hull { position: relative; top: auto; }
+.hero-illo { margin: 0 0 0 4%; width: 92%; }
+.page-hero.is-person-hero .hero-side { align-items: center; }
+.page-hero.no-lead { grid-template-columns: minmax(14rem, 21rem) minmax(0, 1fr); align-items: center; }
+.page-hero.no-lead .hero-side { display: contents; }
+.page-hero.no-lead .hero-hull { position: relative; top: auto; }
+.page-hero.no-lead .hero-illo { max-width: 21rem; margin: 0; }
+.illo { display: block; width: 100%; height: auto; overflow: visible; }
+.illo-ink path { fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: .93; }
+.illo .k { stroke: var(--ink); } .illo .r { stroke: var(--red); } .illo .w { stroke: var(--accent); }
+.illo .s { stroke: #6fb3db; } .illo .c { stroke: var(--conifer); } .illo .l { stroke: #b8942f; } .illo .g { stroke: var(--granite); }
+.illo .fs { fill: var(--sky); opacity: .35; } .illo .fl { fill: var(--lichen); opacity: .32; } .illo .fg { fill: var(--granite); opacity: .25; }
+.illo .fr { fill: var(--red); opacity: .16; } .illo .fc { fill: var(--conifer); opacity: .16; } .illo .fp { fill: #fbfcfa; }
+/* section headings carry their quick-link mark, in one of the cove colours */
+.h-mark { stroke: currentColor; display: inline-block; vertical-align: -.12em; width: 1.15em; height: 1.15em; margin-right: .45em; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.h-mark.tone-0 { color: var(--accent); } .h-mark.tone-1 { color: var(--conifer); } .h-mark.tone-2 { color: #b8942f; } .h-mark.tone-3 { color: #4f9cc9; }
+.h-mark.tone-person { color: var(--red); }
+@media (max-width: 760px) {
+  .hero-side { position: static; align-items: center; }
+  .hero-illo { width: min(100%, 13rem); margin: 0 auto; }
+  .page-hero.no-lead { grid-template-columns: 1fr; }
+  .page-hero.no-lead .hero-illo { justify-self: center; width: min(100%, 13rem); }
+}
+@media print { .hero-side { position: static; } .hero-illo { width: 12rem; } }

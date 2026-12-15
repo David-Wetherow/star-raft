@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: people
+illo: circle
 title: Who is in here with us?
 crumb: Step 4
 permalink: /plan/circle/

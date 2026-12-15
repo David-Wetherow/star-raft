@@ -1,5 +1,6 @@
 ---
 layout: default
+illo: david
 title: About David Wetherow
 crumb: About David
 permalink: /about-david/

@@ -1,5 +1,6 @@
 ---
 layout: default
+illo: map
 title: The whole journey
 crumb: The whole journey
 permalink: /map/

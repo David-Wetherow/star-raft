@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: wave
+illo: sharing
 title: Sharing the roles
 permalink: /roles/sharing/
 stones:

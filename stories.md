@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: feather
+illo: stories
 title: Stories
 permalink: /stories/
 no_story: true

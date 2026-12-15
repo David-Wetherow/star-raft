@@ -1,6 +1,7 @@
 ---
 layout: default
 mark: drift
+illo: metaphor
 title: The Star Raft story
 crumb: The Star Raft story
 permalink: /metaphor/
