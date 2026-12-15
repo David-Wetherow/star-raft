@@ -263,3 +263,11 @@ nav.dk-rail .dk-g.on[data-g="course"] a.dk-boat { background-image: url("data:im
 .dk-inline { display: flex; align-items: center; gap: .7rem; margin: .6rem 0 0; max-width: 480px; }
 .dk-inline span { flex: none; font-size: .95rem; color: var(--ink-soft); min-width: 5.5rem; }
 .dk-inline .dk-line { flex: 1; font-size: .98rem; padding: .45rem .8rem; }
+
+/* the person at the center: deep ink, with a lichen-gold ring */
+nav.dk-rail a.dk-boat.dk-hub { border-color: var(--ring); border-width: 2px; }
+nav.dk-rail .dk-g.on a.dk-boat.dk-hub { background: var(--red); box-shadow: 0 0 0 2px var(--ring); }
+.dk-mark.is-hub { border-color: var(--ring); border-width: 2px; }
+.dk-count { background: #8a6d1c; }
+.dk-subs li.here i { background: var(--ring); border-color: var(--red); }
+.dk-finish { --soft: #f7f0d9; }

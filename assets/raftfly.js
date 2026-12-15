@@ -23,10 +23,10 @@
         f.style.cssText = "position:fixed;z-index:60;display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;box-sizing:border-box;" +
           "padding:0 14px 0 6px;font:600 13px/1.1 'Shippori Mincho',Georgia,serif;color:#1c2321;pointer-events:none;" +
           "transition:left .6s cubic-bezier(.5,0,.2,1),top .6s cubic-bezier(.5,0,.2,1),width .6s,height .6s,opacity .6s;" +
-          (hub ? "border:1.6px solid #a8261b;border-radius:999px;background:#fffdfb;" : "background:" + HULL + ";") +
+          (hub ? "border:1.6px solid #c9a43a;border-radius:999px;background:#fffdfb;" : "background:" + HULL + ";") +
           (el === a ? "" : "opacity:.85;") +
           "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px";
-        f.innerHTML = '<span style="flex:none;width:22px;height:22px;border-radius:50%;border:1.3px solid ' + (hub ? "#a8261b" : "#1c2321") + ';display:grid;place-items:center;background:#f4f6f3;font:700 11px/1 Georgia,serif">' +
+        f.innerHTML = '<span style="flex:none;width:22px;height:22px;border-radius:50%;border:1.3px solid ' + (hub ? "#c9a43a" : "#1c2321") + ';display:grid;place-items:center;background:#f4f6f3;font:700 11px/1 Georgia,serif">' +
           (no ? no.textContent : "") + "</span><span>" + (t ? t.textContent : "") + "</span>";
         document.body.appendChild(f);
         el.style.visibility = "hidden";
