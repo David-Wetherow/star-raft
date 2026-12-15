@@ -52,6 +52,9 @@ nav.dk-rail .dk-g.on a.dk-boat.dk-hub { background: var(--red); color: #fff; }
 main.dk-deck { overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; padding: 0; max-width: none; outline: none; }
 .dk-pg { min-height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; padding: 1.5rem 1.4rem 1rem; }
 .dk-in { width: 100%; max-width: 720px; margin: 0 auto; }
+/* the writing box is the main thing on the page: it takes whatever room the page has spare */
+.dk-pg:not(.dk-wrap) > .dk-in { flex: 1 0 auto; display: flex; flex-direction: column; }
+.dk-in > .dk-answer { flex: 1 1 auto; max-height: 34rem; }
 .dk-kicker { margin: 0 0 .4rem; font: 600 .78rem/1.2 var(--serif-head); letter-spacing: .05em; text-transform: uppercase; color: var(--accent-deep); }
 h1.dk-ask { margin: 0 0 .7rem; font: 400 clamp(1.55rem, 3.6vw, 2.3rem)/1.18 var(--hand); letter-spacing: .02em; }
 h1.dk-ask::after { display: none; }
@@ -64,7 +67,7 @@ h1.dk-ask::after { display: none; }
 .dk-chip b { font-weight: 600; }
 .dk-sr { position: absolute; left: -9999px; }
 .dk-answer, .dk-line, .dk-x textarea { width: 100%; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font: 1.03rem/1.55 var(--serif-body); }
-.dk-answer { min-height: 7.5rem; padding: .8rem .95rem; border-radius: 14px 18px 16px 12px; resize: vertical; }
+.dk-answer { min-height: 11rem; padding: .8rem .95rem; border-radius: 14px 18px 16px 12px; resize: vertical; }
 .dk-line { padding: .55rem .8rem; border-radius: 10px; max-width: 30rem; }
 .dk-answer:focus, .dk-line:focus, .dk-x textarea:focus { outline: 3px solid var(--sky); outline-offset: 1px; }
 .dk-saved { height: 1.1rem; margin: .25rem 0 0; font-size: .82rem; color: var(--muted); }
@@ -83,7 +86,7 @@ h1.dk-ask::after { display: none; }
 .dk-help .body ul { margin: .2rem 0 .4rem; padding-left: 1.1rem; }
 .dk-x { display: block; margin: .3rem 0 .6rem; }
 .dk-x span { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .2rem; }
-.dk-x textarea { padding: .45rem .7rem; border-radius: 10px; resize: vertical; }
+.dk-x textarea { min-height: 4.6rem; padding: .45rem .7rem; border-radius: 10px; resize: vertical; }
 .dk-next { margin: auto auto 0; padding-top: 1rem; max-width: 720px; text-align: center; font-size: .85rem; color: var(--muted); text-decoration: none; }
 .dk-next { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
 .dk-next-b { display: inline-block; padding: .5rem 1.3rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 .95rem/1.2 var(--serif-head); }
