@@ -1,6 +1,6 @@
 /* Good Life Circles: a still cove on the BC coast. Sky, deep water, conifer,
    granite and lichen, with David's ink. The person at the center is deep ink
-   with a lichen-gold ring (Dante's choice, December 2026); the seal keeps its red dot. Colours only; the photo is not on the site. */
+   with a lichen-gold ring (Dante's choice, December 2026), the seal's dot too. Colours only; the photo is not on the site. */
 :root {
   --ink: #1c2321; --ink-soft: #3e4a48; --muted: #5f6b68;
   --accent: #2f5a86; --accent-deep: #22446a;      /* deep water */
@@ -8,7 +8,7 @@
   --conifer: #4f5847; --lichen: #c9a94f; --granite: #9aa39b;
   --red: #22303d; --red-deep: #141c25;            /* the person at the center: deep ink (the name keeps the old variable name) */
   --ring: #c9a43a;                                /* ...with a lichen-gold ring */
-  --seal: #a8261b;                                /* the seal's dot, unchanged */
+  --seal: #22303d;                                /* the seal's dot: the person, ink with a gold ring */
   --paper: #f4f6f3; --paper-2: #e7ece8; --line: #cdd6d3; --stone: #8a938d;
   --serif-head: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif;
   --serif-body: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -1163,3 +1163,4 @@ main.wrap { position: relative; }
 .home-begin .begin-main:hover, .home-begin .begin-main:focus-visible { background: #47524e; border-color: #47524e; color: #fff; }
 .home-begin .begin-alt { border-color: #56625e; color: #3e4a48; background: rgba(255,255,255,.5); }
 .home-begin .begin-alt:hover, .home-begin .begin-alt:focus-visible { background: #e3e7e3; color: #1c2321; }
+.seal svg .s { stroke: var(--ring); stroke-width: 1.6; }
