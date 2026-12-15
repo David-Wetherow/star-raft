@@ -72,11 +72,16 @@
         {%- else %}
         <textarea class="dk-answer" id="in-{{ q.id }}" rows="5" data-qid="{{ q.id }}" {{ at }} placeholder="{{ q.ph | default: 'Write here. A word, a list, a whole story: whatever helps.' | replace: KN, 'the person' | replace: KW, 'our waypoint' }}"{% if q.ph %} data-ph="{{ q.ph | escape }}"{% endif %}></textarea>
         {%- endif %}
+        {%- for x in q.extra %}{% if x.inline %}
+        {%- capture xat -%}{% if x.plan %}data-plan="{{ x.plan }}"{% else %}data-wb="{{ x.wb | default: page.url | relative_url }}" data-k="{{ x.k | default: x.id }}"{% endif %}{%- endcapture -%}
+        <label class="dk-inline"><span>{{ x.ask | escape | replace: KN, NM }}</span><input type="text" class="dk-line" data-qid="{{ x.id }}" data-extra="{{ q.id }}" {{ xat }} placeholder="{{ x.ph | escape }}"></label>
+        {%- endif %}{% endfor %}
         <p class="dk-saved" aria-live="polite"></p>
-        {%- if q.extra %}
+        {%- assign boxed = q.extra | where_exp: "x", "x.inline != true" -%}
+        {%- if boxed.size > 0 %}
         <div class="dk-helpers">
           <details class="dk-help extra" open><summary>More to write down</summary><div class="body">
-            {%- for x in q.extra %}
+            {%- for x in boxed %}
             {%- capture xat -%}{% if x.plan %}data-plan="{{ x.plan }}"{% else %}data-wb="{{ x.wb | default: page.url | relative_url }}" data-k="{{ x.k | default: x.id }}"{% endif %}{%- endcapture -%}
             <label class="dk-x"><span>{{ x.ask | escape | replace: KN, NM }}</span><textarea rows="3" data-qid="{{ x.id }}" data-extra="{{ q.id }}" {{ xat }}></textarea></label>
             {%- endfor %}

@@ -166,7 +166,7 @@
     }
     var next = J.by.next && J.by.next.v;
     return '<section class="path" aria-label="The PATH, on one page">' +
-      '<header class="p-top"><div class="p-name">' + PERSON + "<div><h1>" + esc(name ? name + "’s PATH" : "Our PATH") + '</h1><p class="p-date">' + esc(today()) + "</p></div></div>" +
+      '<header class="p-top"><div class="p-name">' + PERSON + "<div><h1>" + esc(name ? name + "’s PATH" : "Our PATH") + '</h1><p class="p-date">' + (J.by.pronouns && J.by.pronouns.v ? esc(J.by.pronouns.v) + " · " : "") + esc(today()) + "</p></div></div>" +
       '<div class="p-gifts"><h4>Gifts: what people love and admire about ' + esc(who) + "</h4>" +
       (gifts ? lines("gifts", 360) : '<div class="p-room"></div>') + "</div></header>" +
       '<div class="p-road">' +

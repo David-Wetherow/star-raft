@@ -17,7 +17,8 @@
 #           ways shows as "Not sure how to ask", stuck as "We're stuck"
 #   david   a story or saying from David (Markdown); left out until David gives one
 #   more    where this fits, with links (Markdown)
-#   extra   small boxes inside "More to write down", same storage fields as a question
+#   extra   small boxes inside "More to write down", same storage fields as a question.
+#           With inline: true the box is a short line right under the main answer instead (ph for its hint).
 #   rest    a resting place after this question: { title, say }. A page of its own, offering to stop
 #           for today (the finish line, with a copy to keep) or to keep going
 
@@ -29,10 +30,12 @@ groups:
   questions:
   - id: name
     ask: Who is at the center of this circle?
-    why: A circle gathers around one person. Everything we write from here on is about them, and for them.
+    why: A circle gathers around one person. Everything we write from here on is about them, and for them. Ask how they like to be named, and how they like to be spoken about.
     input: line
     ph: Their name, the way they like to be called
     plan: person.name
+    extra:
+    - { id: pronouns, ask: "Pronouns", inline: true, ph: "she/her, he/him, they/them, or just their name", plan: person.pronouns }
     ways:
     - What do they like to be called?
     - Whose good life are we planning for?
