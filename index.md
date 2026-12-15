@@ -32,7 +32,7 @@ title: The Good Life Wayfinder
 </nav>
 </div>
 <div class="home-begin">
-  <a class="btn primary begin-main" data-begin href="{{ '/journey/' | relative_url }}#q-name">Begin with the person at the center <span aria-hidden="true">→</span></a>
+  <a class="btn primary begin-main" data-begin href="{{ '/journey/' | relative_url }}#q-name">Begin at the center <span aria-hidden="true">→</span></a>
   <a class="btn begin-alt" href="{{ '/journey/' | relative_url }}#q-arrive">We already have a circle</a>
   <p class="home-sub begin-sub">Plan with <a href="{{ '/about/' | relative_url }}">Good Life Circles</a>, David Wetherow’s method, one question at a time. Every answer builds your plan, and at the end you’ll have it on one page, drawn as a PATH.</p>
   <p class="begin-open"><label class="file-btn linkish">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label></p>
