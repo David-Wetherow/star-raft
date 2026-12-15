@@ -5,32 +5,7 @@ title: The Good Life Wayfinder
 <div class="home-intro">
   <h1>The Good Life Wayfinder</h1>
   <p class="lead">A good life, for any of us. Built one small step at a time, by a circle you choose.</p>
-  <p class="home-sub">Plan with <a href="{{ '/about/' | relative_url }}">Good Life Circles</a>, David Wetherow’s method, one question at a time. Every answer builds your plan, and at the end you’ll have it on one page, drawn as a PATH.</p>
 </div>
-
-<div class="home-begin">
-  <a class="btn primary begin-main" data-begin href="{{ '/journey/' | relative_url }}#q-name">Begin with the person at the center <span aria-hidden="true">→</span></a>
-  <a class="btn begin-alt" href="{{ '/journey/' | relative_url }}#q-arrive">We already have a circle</a>
-  <p class="begin-open"><label class="file-btn linkish">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label></p>
-  <p class="begin-kept" hidden></p>
-  <p class="whole-note" aria-live="polite"></p>
-</div>
-<script>
-  // Coming back to a plan already started in this browser: carry on from the next empty question.
-  (function () { try {
-    var p = JSON.parse(SRStore().getItem("star-raft-plan-v1")), n = p && p.fields && (p.fields["person.name"] || "").trim();
-    if (!n) return;
-    var a = document.querySelector("[data-begin]");
-    a.href = a.href.replace(/#.*$/, "#next");
-    a.innerHTML = "Carry on with " + n.replace(/[&<>"]/g, "") + "’s plan <span aria-hidden=\"true\">→</span>";
-    // and say when a copy was last kept, so nobody is surprised
-    document.addEventListener("DOMContentLoaded", function () {
-      var W = window.StarRaftWhole, el = document.querySelector(".begin-kept"); if (!W || !el) return;
-      var m = W.meta();
-      if (W.unsaved(m)) { el.innerHTML = (m.kept ? "The last copy of this plan was kept " + W.ago(m.kept) + ", and it has changed since." : "No copy of this plan has been kept yet.") + ' <button type="button" class="linkish" data-whole="download">Download it now</button>'; el.hidden = false; }
-    });
-  } catch (e) {} })();
-</script>
 
 <div class="raft-wrap">
 <nav class="raft sterns-in" aria-label="The planning steps, around the person at the center">
@@ -56,6 +31,30 @@ title: The Good Life Wayfinder
   <a class="boat" style="--i:7" data-fly href="{{ '/journey/' | relative_url }}#q-mystep">{% include mark.html name="lantern" %}<span class="boat-no">8</span><span class="boat-title">Each person’s step</span><span class="boat-sub">and the next meeting</span></a>
 </nav>
 </div>
+<div class="home-begin">
+  <a class="btn primary begin-main" data-begin href="{{ '/journey/' | relative_url }}#q-name">Begin with the person at the center <span aria-hidden="true">→</span></a>
+  <a class="btn begin-alt" href="{{ '/journey/' | relative_url }}#q-arrive">We already have a circle</a>
+  <p class="home-sub begin-sub">Plan with <a href="{{ '/about/' | relative_url }}">Good Life Circles</a>, David Wetherow’s method, one question at a time. Every answer builds your plan, and at the end you’ll have it on one page, drawn as a PATH.</p>
+  <p class="begin-open"><label class="file-btn linkish">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label></p>
+  <p class="begin-kept" hidden></p>
+  <p class="whole-note" aria-live="polite"></p>
+</div>
+<script>
+  // Coming back to a plan already started in this browser: carry on from the next empty question.
+  (function () { try {
+    var p = JSON.parse(SRStore().getItem("star-raft-plan-v1")), n = p && p.fields && (p.fields["person.name"] || "").trim();
+    if (!n) return;
+    var a = document.querySelector("[data-begin]");
+    a.href = a.href.replace(/#.*$/, "#next");
+    a.innerHTML = "Carry on with " + n.replace(/[&<>"]/g, "") + "’s plan <span aria-hidden=\"true\">→</span>";
+    // and say when a copy was last kept, so nobody is surprised
+    document.addEventListener("DOMContentLoaded", function () {
+      var W = window.StarRaftWhole, el = document.querySelector(".begin-kept"); if (!W || !el) return;
+      var m = W.meta();
+      if (W.unsaved(m)) { el.innerHTML = (m.kept ? "The last copy of this plan was kept " + W.ago(m.kept) + ", and it has changed since." : "No copy of this plan has been kept yet.") + ' <button type="button" class="linkish" data-whole="download">Download it now</button>'; el.hidden = false; }
+    });
+  } catch (e) {} })();
+</script>
 <div class="raft-more">
   <a class="tab-boat" data-fly href="{{ '/journey/' | relative_url }}#q-arrive"><span class="boat-no">↻</span><span>Each time we meet</span></a>
   <a class="tab-boat" data-fly href="{{ '/journey/' | relative_url }}#q-grown"><span class="boat-no">∞</span><span>Over the years</span></a>
