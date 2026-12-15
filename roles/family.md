@@ -13,7 +13,7 @@ stones:
     href: "#family-pattern"
     mark: leaf
 ---
-Very often, a Star Raft begins at a family’s kitchen table. The Star Raft doesn’t replace the family - it opens up the family circle, so the family no longer has to carry everything alone.
+Very often, a circle begins at a family’s kitchen table. A Good Life Circle doesn’t replace the family - it opens up the family circle, so the family no longer has to carry everything alone.
 
 ## What you do {#what-you-do}
 
@@ -25,7 +25,7 @@ Very often, a Star Raft begins at a family’s kitchen table. The Star Raft does
 - **Invite people into collaboration.**
 - **Be clear about what we’re asking community partners to do.**
 - **Make and keep agreements on ‘major safeties’.**
-- **Take turns sharing the nautical roles.**
+- **Take turns sharing the roles.**
 
 ## A word about the Family Pattern {#family-pattern}
 

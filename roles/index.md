@@ -24,9 +24,9 @@ stones:
     sub: "Getting a circle started - and teaching others to do it."
     href: "/roles/coach/"
     mark: lantern
-  - title: "Nautical roles"
-    sub: "Skipper, navigator, map maker ... we take turns."
-    href: "/roles/nautical/"
+  - title: "Sharing the roles"
+    sub: "Organizer, planning lead, connector ... we take turns."
+    href: "/roles/sharing/"
     mark: drift
 workbook:
   title: "Who is doing what"
@@ -54,8 +54,8 @@ workbook:
       label: "We've agreed when we'll take turns"
   related:
     - "The PATH planner"
-    - "Nautical roles, in plain language"
+    - "Sharing the roles"
     - "Core agreements"
 ---
-Everyone in a Star Raft has a place on the water, and each place comes with its own way of helping. Pick your stone. Whatever your role, we all carry the same [core agreements]({{ '/agreements/' | relative_url }}) on board.
+Everyone in a Good Life Circle has a place around the person at the center, and each place comes with its own way of helping. Pick your stone. Whatever your role, we all share the same [core agreements]({{ '/agreements/' | relative_url }}).
 

@@ -10,7 +10,7 @@ stones:
     mark: knot
   - title: "Safety lead"
     sub: "who raises the safety questions"
-    href: "/roles/nautical/"
+    href: "/roles/sharing/"
     mark: lantern
   - title: "Built-in safety"
     sub: "a safe place in the center"
@@ -59,11 +59,11 @@ workbook:
     - "Core agreements"
     - "The safety lead role"
     - "Meeting supports checklist"
-    - "Built-in safety (the nautical metaphor)"
+    - "Built-in safety (the Star Raft story)"
 ---
 
 NB I want to distinguish between ‘keeping the person safe’ and ensuring safety *in what we do*. The person’s safety in general may be part of the *Important-For* discussion in PATH; it’s included in the Family Pattern; and it’s part of the broad pattern called *A Good Life*. But it’s not the circle’s role or responsibility to ensure or enforce safety outside the scope of the Star Raft circle’s work.
 
 Within that scope, we take safety very seriously. The person (or their representative) may set a boundary on what we agree to do - in the same way that a dive master or an airline pilot has the authority to cancel a dive or a flight. They may insist on police checks. It’s the *person’s* circle.
 
-Get the ‘man overboard’ drill down pat - then go sailing.
+Practise what you’d do in an emergency before you need it - then go ahead.

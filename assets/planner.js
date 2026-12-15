@@ -33,7 +33,7 @@
     membersEl.innerHTML = "";
     state.members.forEach(function (m, i) {
       var r = role(m.role);
-      var opts = ROLES.map(function (x) { return '<option value="' + x.id + '"' + (x.id === m.role ? " selected" : "") + ">" + esc(x.plain) + " (" + esc(x.nautical) + ")</option>"; }).join("");
+      var opts = ROLES.map(function (x) { return '<option value="' + x.id + '"' + (x.id === m.role ? " selected" : "") + ">" + esc(x.plain) + "</option>"; }).join("");
       var div = document.createElement("div");
       div.className = "member" + (m.role === "center" ? " is-center" : "");
       div.innerHTML =
@@ -41,8 +41,8 @@
         '<label>Role <select data-f="role">' + opts + "</select></label>" +
         '<button type="button" class="btn quiet remove" aria-label="Remove this person">Remove</button></div>' +
         '<p class="role-what">' + esc(r.what) + "</p>" +
-        '<div class="two-col"><label>What they carry on board <small>gifts, skills, interests, resources</small><textarea rows="2" data-f="brings">' + esc(m.brings) + "</textarea></label>" +
-        '<label>Where they’re anchored <small>places they have standing and trust</small><textarea rows="2" data-f="anchored">' + esc(m.anchored) + "</textarea></label></div>" +
+        '<div class="two-col"><label>What they bring <small>gifts, skills, interests, resources</small><textarea rows="2" data-f="brings">' + esc(m.brings) + "</textarea></label>" +
+        '<label>Where they have standing <small>places where people know and trust them</small><textarea rows="2" data-f="anchored">' + esc(m.anchored) + "</textarea></label></div>" +
         '<label>Their own first step <input type="text" data-f="firstStep" value="' + esc(m.firstStep) + '"></label>';
       div.querySelectorAll("[data-f]").forEach(function (el) {
         el.addEventListener(el.tagName === "SELECT" ? "change" : "input", function () {
@@ -71,7 +71,7 @@
   function f(k) { return (state.fields[k] || "").trim(); }
   function asText() {
     var L = [];
-    L.push("STAR RAFT PLAN" + (f("person.name") ? " - " + f("person.name") : ""));
+    L.push("GOOD LIFE PLAN" + (f("person.name") ? " - " + f("person.name") : ""));
     L.push("");
     var sec = [["Gifts", "person.gifts"], ["Dream", "person.dream"], ["Positive, possible future (by " + (f("future.date") || "?") + ")", "future.picture"],
       ["Now", "now.snapshot"], ["What's helping", "now.helping"], ["What's in the way", "now.inway"],
@@ -82,7 +82,7 @@
     state.members.forEach(function (m) {
       if (!m.name && !m.firstStep) return;
       var r = role(m.role);
-      L.push("- " + (m.name || "(name)") + " - " + r.plain + " (" + r.nautical + ")" + (m.firstStep ? ". First step: " + m.firstStep : ""));
+      L.push("- " + (m.name || "(name)") + " - " + r.plain + (m.firstStep ? ". First step: " + m.firstStep : ""));
     });
     L.push("");
     L.push("CHECKLIST");
@@ -92,18 +92,18 @@
 
   function buildPrint() {
     var pv = document.getElementById("print-view");
-    var h = "<h1>Star Raft plan" + (f("person.name") ? ": " + esc(f("person.name")) : "") + "</h1>";
+    var h = "<h1>Good Life plan" + (f("person.name") ? ": " + esc(f("person.name")) : "") + "</h1>";
     function block(title, k) { if (f(k)) h += "<h3>" + title + "</h3><p>" + esc(f(k)).replace(/\n/g, "<br>") + "</p>"; }
     block("Gifts", "person.gifts"); block("The dream", "person.dream");
     block("A positive, possible future" + (f("future.date") ? " (by " + esc(f("future.date")) + ")" : ""), "future.picture");
     block("Now", "now.snapshot"); block("What’s helping", "now.helping"); block("What’s in the way", "now.inway");
-    h += "<h3>The circle</h3><table><tr><th>Name</th><th>Role</th><th>Carries on board</th><th>Anchored</th><th>First step</th></tr>";
-    state.members.forEach(function (m) { var r = role(m.role); h += "<tr><td>" + esc(m.name) + "</td><td>" + esc(r.plain) + " <em>(" + esc(r.nautical) + ")</em></td><td>" + esc(m.brings) + "</td><td>" + esc(m.anchored) + "</td><td>" + esc(m.firstStep) + "</td></tr>"; });
+    h += "<h3>The circle</h3><table><tr><th>Name</th><th>Role</th><th>Brings</th><th>Has standing in</th><th>First step</th></tr>";
+    state.members.forEach(function (m) { var r = role(m.role); h += "<tr><td>" + esc(m.name) + "</td><td>" + esc(r.plain) + "</td><td>" + esc(m.brings) + "</td><td>" + esc(m.anchored) + "</td><td>" + esc(m.firstStep) + "</td></tr>"; });
     h += "</table>";
     block("Who we need to enroll", "grow.enroll"); block("Where the interest is ‘mirrored’", "grow.mirrored"); block("Getting stronger", "grow.stronger");
     block("Bold step", "steps.bold"); block("Next 30 days", "steps.days30"); block("Next meeting", "steps.nextMeeting");
     h += "<h3>Checklist</h3><ul class='print-checks'>" + CHECKS.map(function (c) { return "<li>" + (state.checks[c[0]] ? "☑ " : "☐ ") + esc(c[1]) + "</li>"; }).join("") + "</ul>";
-    h += "<p class='print-foot'>Printed " + new Date().toLocaleDateString() + " · The Star Raft</p>";
+    h += "<p class='print-foot'>Printed " + new Date().toLocaleDateString() + " · Good Life Circles</p>";
     pv.innerHTML = h;
   }
 
@@ -113,12 +113,12 @@
   document.getElementById("print").addEventListener("click", function () { buildPrint(); window.print(); });
   document.getElementById("email").addEventListener("click", function () {
     var body = asText(); if (body.length > 1800) body = body.slice(0, 1800) + "\n\n(Plan shortened for email. Use “Save a copy” or “Print” for the whole plan.)";
-    location.href = "mailto:?subject=" + encodeURIComponent("My Star Raft plan") + "&body=" + encodeURIComponent(body);
+    location.href = "mailto:?subject=" + encodeURIComponent("My Good Life plan") + "&body=" + encodeURIComponent(body);
   });
   var dlBtn = document.getElementById("download"); if (dlBtn) dlBtn.addEventListener("click", function () {
     var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-    a.download = "star-raft-plan" + (f("person.name") ? "-" + f("person.name").replace(/[^a-z0-9]+/gi, "-").toLowerCase() : "") + ".json";
+    a.download = "good-life-plan" + (f("person.name") ? "-" + f("person.name").replace(/[^a-z0-9]+/gi, "-").toLowerCase() : "") + ".json";
     document.body.appendChild(a); a.click(); a.remove();
   });
   var upIn = document.getElementById("upload"); if (upIn) upIn.addEventListener("change", function (e) {
@@ -126,7 +126,7 @@
     var rd = new FileReader();
     rd.onload = function () {
       try { var s = JSON.parse(rd.result); if (!s.fields || !s.members) throw 0; state = s; save(); bindFields(); renderMembers(); renderChecks(); note.textContent = "Plan opened."; }
-      catch (x) { note.textContent = "That file isn't a Star Raft plan."; }
+      catch (x) { note.textContent = "That file isn't a Good Life plan."; }
     };
     rd.readAsText(file); e.target.value = "";
   });

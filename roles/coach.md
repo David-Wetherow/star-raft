@@ -5,7 +5,7 @@ title: Coach, facilitator and convenor
 permalink: /roles/coach/
 stones:
   - title: "The coach / guide"
-    sub: "a temporary \u2018second boat in\u2019"
+    sub: "the first helper alongside, for a while"
     href: "#coach"
     mark: lantern
   - title: "The facilitator"
@@ -21,12 +21,12 @@ These are the roles that help a circle get started, and keep it going. If you ta
 
 ## The coach / the guide {#coach}
 
-- Introduce the person at the center, and the family, to the Star Raft method - what it offers, why the work is important, and what happens as soon as the first person joins.
+- Introduce the person at the center, and the family, to the Good Life Circles method - what it offers, why the work is important, and what happens as soon as the first person joins.
 - Introduce the idea of abundance, and of extending connections.
 - Help the person and the family invite the first person into collaboration.
 - Model early, exemplary conversations.
-- Serve as a temporary ‘second boat in’.
-- Teach and learn ‘the ropes’. Teach and learn to sail.
+- Serve, for a while, as the first helper alongside the person and family.
+- Teach and learn the ropes, one small step at a time.
 
 ## The facilitator {#facilitator}
 

@@ -1,4 +1,4 @@
-/* The Star Raft coach, phase 1.
+/* The Good Life coach, phase 1.
    A small panel on every page with prepared notes in David's voice (from _data/coach.yml):
    a welcome, starter questions for this page, and the four "where are you?" doors.
    Answers can be read aloud with the browser's own voice (the one chosen in "Listen to this page").

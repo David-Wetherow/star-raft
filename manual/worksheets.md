@@ -14,7 +14,7 @@ Point out each step on a graphic, and work through it together:
 3. Where did we think we would be by now?
 4. Where are we now?
 5. What new obstacles / challenges are showing up?
-6. Who is in here with us? To whom are they connected? What do they carry on board? Where are they anchored?
+6. Who is in here with us? To whom are they connected? What do they bring? Where do they have standing?
 7. What new opportunities and resources are emerging?
 8. What is challenging us?
 9. What is inspiring us?
@@ -34,8 +34,8 @@ You can’t control the wind or the tides, but you can control the sails.
 4. What are we concerned about?
 5. Based on what we know, what should we do next?
 
-## What does each person ‘carry on board’?
+## What does each person bring?
 
-Interests, passions, skills and gifts, profession, culture and traditions, values, dreams and hopes, projects, concrete resources, valued social roles - and where each person is anchored.
+Interests, passions, skills and gifts, profession, culture and traditions, values, dreams and hopes, projects, concrete resources, valued social roles - and where each person has standing and trust.
 
 <p class="note">Printable versions of these worksheets will be added here.</p>

@@ -1,7 +1,8 @@
 ---
 layout: default
 mark: drift
-title: A nautical metaphor
+title: The Star Raft story
+crumb: The Star Raft story
 permalink: /metaphor/
 stones:
   - title: "Where the name came from"
@@ -12,12 +13,8 @@ stones:
     sub: "a safe place in the center"
     href: "#safety-measures"
     mark: lantern
-  - title: "Traditions"
-    sub: "hospitality, anchoring, the ropes"
-    href: "#traditions"
-    mark: drift
-  - title: "Rafting up"
-    sub: "one boat at a time"
+  - title: "Joining the circle"
+    sub: "one person at a time"
     href: "#rafting-up"
     mark: ring
   - title: "Continuity"
@@ -25,15 +22,15 @@ stones:
     href: "#continuity"
     mark: wave
   - title: "Taking leave"
-    sub: "so the circle doesn\u2019t peel apart"
+    sub: "so the circle doesn’t come apart"
     href: "#taking-leave"
     mark: shell
-  - title: "Learning to sail"
-    sub: "first, row a little boat"
+  - title: "Learning the ropes"
+    sub: "start small, practise first"
     href: "#learning-to-sail"
     mark: stone
 ---
-On the water, when boats ‘raft up’, they tie alongside one another to make a shared, stable place to rest, visit, cook, and keep each other company. I’ve borrowed that image because it describes, better than anything else I’ve found, what a good circle feels like from the inside.
+For a long time I called this method the Star Raft. Some of you will know it by that name, and you’ll still find the raft all through it: in the ring of steps on the home page, in the roles, and in the way a circle grows one person at a time. Here’s where it came from, and what it still teaches us.
 
 ## Where the name came from {#origin}
 
@@ -43,45 +40,52 @@ We found it in the early 1990s, sailing with friends on Lake of the Woods in nor
 
 Recreational sailors have been gathering ‘in community’ this way for a very long time. And all the traditions came with it: hospitality, keeping each other safe on the water, passing on ‘the ropes’, sharing word about the hazards up ahead, and inviting each other to the ‘sweet places’ on the lake.
 
-It struck me that the circle of boats was a step-by-step recipe. How you invite someone in. How you make room. How you tie on so the raft holds when the wind shifts. How you take leave without the circle peeling apart. Everything we’d been trying to teach about personal support circles was already there, in a form that anyone who’s ever been on a dock can picture - with roles, traditions and safety measures built in.
+It struck me that the circle of boats was a step-by-step recipe. How you invite someone in. How you make room. How you tie on so the circle holds when the wind shifts. How you take leave without the circle peeling apart. Everything we’d been trying to teach about personal support circles was already there - with roles, traditions and safety measures built in.
 
-Since then the Star Raft has grown into a whole toolkit - the roles, the agreements, a navigation chart for [standing between two maps]({{ '/about/' | relative_url }}#two-maps), and practical strategies for reaching the sweet places along the shoreline of community. But it all started with one invitation on the lake.
+Since then it has grown into a whole toolkit: the roles, the agreements, a chart for [standing between two maps]({{ '/about/' | relative_url }}#two-maps), and practical strategies for reaching the sweet places in community life. Today I call it **Good Life Circles**, because that’s what it’s for: a good life, for any of us. The star is the dream we steer by. The raft is the circle. But it all started with one invitation on the lake.
 
-## Built-in safety measures {#safety-measures}
+## Built-in safety {#safety-measures}
 
 - There’s a safe place in the center.
-- There’s safety and stability when the wind shifts (when there’s turbulence).
-- It’s safe when someone isn’t firmly grounded.
-- It’s safe when someone loses their anchor.
+- There’s safety and stability when things get turbulent.
+- It’s safe when someone isn’t firmly grounded, or loses their footing for a while.
 - People can see, support and encourage one another.
 - People feel accountable to the person at the center, and to each other.
 
-## Nautical traditions {#traditions}
+## Joining the circle {#rafting-up}
 
-Anchoring ‘in community’. Inviting others to the ‘sweet places’ on the lake. Keeping each other safe on the water. Offering hospitality. Sharing what we carry on board, and the places where we’re anchored. Talking about how to manage hazards up ahead. Teaching and learning ‘the ropes’. Taking turns sharing the nautical roles. And paying the method forward.
-
-## The pattern for ‘rafting up’ {#rafting-up}
+On the lake, we called this ‘rafting up’.
 
 - It’s based on invitation and agreement.
 - One new member at a time.
 - Only one person needs to know how to do it.
-- Open up, and carefully manage the new entry.
-- Tighten up on the anchor lines. Tighten up on the stern lines.
+- Open up, and carefully welcome the new person in.
+- Then tighten up the connections, so everyone is tied in to the person at the center and to the people on either side.
 - New members practise invitation - that’s how they learn.
 
 ## The pattern for continuity {#continuity}
 
 - Keep adding new people to the circle - it’s a primary source of creativity and energy.
 - Have new members ready to join when someone leaves.
-- Keep up momentum (rather than sitting ‘in irons’).
-- Learn to survive a day in the ‘doldrums’.
+- Keep up momentum, rather than standing still.
+- Learn to get through a slow stretch. (Sailors call it a day in the ‘doldrums’.)
 
 ## The pattern for taking leave {#taking-leave}
 
-- Let your neighbours know that you’re getting ready to leave.
+- Let the people on either side of you know that you’re getting ready to leave.
 - The departing member invites and introduces their replacement.
-- Neighbours add new stern lines, so the circle doesn’t peel apart.
+- The people on either side make a new connection, so the circle doesn’t come apart.
 
-## Learning to sail {#learning-to-sail}
+## Learning the ropes {#learning-to-sail}
 
-First you have to row a little boat. You can’t learn to sail when there’s no wind at all (that’s the doldrums). And learning to sail in the middle of a hurricane is possible, but it’s not a very good idea. Get the ‘man overboard’ drill down pat - then go sailing.
+On the water, first you have to row a little boat. You can’t learn to sail when there’s no wind at all, and learning in the middle of a hurricane is possible, but it’s not a very good idea. It’s the same with a circle: start small, with people you already know and trust, and practise what you’d do in an emergency before you need it.
+
+## The roles, by their old names {#old-names}
+
+If you learned the method as the Star Raft, here’s how the old role names line up with the plain ones we use now.
+
+| Today | In the Star Raft story |
+|---|---|
+{%- for r in site.data.roles %}
+| {{ r.plain }} | *{{ r.nautical }}* |
+{%- endfor %}

@@ -35,7 +35,7 @@ workbook:
     - k: orient
       label: "Read the orientation"
     - k: about
-      label: "Read what the Star Raft is - and is not"
+      label: "Read what a Good Life Circle is - and is not"
     - k: agree
       label: "Read the core agreements"
     - k: role
@@ -47,9 +47,9 @@ workbook:
     - k: s3
       label: "Session 3: Set a good direction"
     - k: s4
-      label: "Session 4: Take the helm, and stay the course!"
+      label: "Session 4: Share the roles, and keep the circle going"
     - k: own
-      label: "Begin building my own Star Raft"
+      label: "Begin building my own circle"
     - k: card
       label: "Lead a card deck exercise at a circle meeting"
   related:
@@ -58,4 +58,4 @@ workbook:
     - "The manual's worksheets and checklists"
 ---
 
-Spend a bit of time learning about the Star Raft. Then start where every facilitator starts - by beginning to take action for yourself, and building your own circle. Practice is best learned by doing, alongside someone who has done it before.
+Spend a bit of time learning about Good Life Circles. Then start where every facilitator starts - by beginning to take action for yourself, and building your own circle. Practice is best learned by doing, alongside someone who has done it before.

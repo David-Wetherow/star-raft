@@ -1,7 +1,7 @@
 ---
 layout: default
 mark: cards
-title: The Star Raft card deck
+title: The card deck
 permalink: /card-deck/
 stones:
   - title: "Presentations"
@@ -21,7 +21,7 @@ stones:
     href: "#strategies"
     mark: path
 ---
-I’ve written the Star Raft as a **pattern language**, and I’m publishing it as a deck of cards. The idea comes from the architect Christopher Alexander’s *A Pattern Language*, and from friends like the GroupWorks folks, who have applied it to the way groups work together. Peter Kaminski put it beautifully:
+I’ve written Good Life Circles as a **pattern language**, and I’m publishing it as a deck of cards. The idea comes from the architect Christopher Alexander’s *A Pattern Language*, and from friends like the GroupWorks folks, who have applied it to the way groups work together. Peter Kaminski put it beautifully:
 
 > A pattern language collects and presents a body of wisdom from a community of practice in small, friendly pieces that are directly and easily applied to a given situation.
 
@@ -30,27 +30,27 @@ A pattern language isn’t a story, and it isn’t a complete course. Practice i
 ## The suits of the deck {#suits}
 
 - **A Good Life (for any of us)**
-- **A Nautical Metaphor**
+- **The Star Raft story** *(first printed as ‘A Nautical Metaphor’)*
 - **Gather Your Circle**
 - **Set a Good Direction**
-- **Take the Helm**
-- **Stay the Course!**
+- **Share the Roles** *(‘Take the Helm’)*
+- **Keep the Circle Going** *(‘Stay the Course!’)*
 - **Core Agreements and Understandings**
 - **Participant Roles**
 - **Opportunity <> Action Strategies**
 
 ## Named patterns {#named-patterns}
 
-The Family Pattern · The Invitation Pattern · The Planning Pattern · The Pattern for ‘Rafting Up’ · The Pattern for Continuity · The Pattern for Taking Leave · The 4-Meeting Series Pattern · The Navigation Pattern · Reflection Patterns (Judith Snow’s, Michael Smull’s, and your own)
+The Family Pattern · The Invitation Pattern · The Planning Pattern · The Pattern for Joining the Circle · The Pattern for Continuity · The Pattern for Taking Leave · The 4-Meeting Series Pattern · The Navigation Pattern · Reflection Patterns (Judith Snow’s, Michael Smull’s, and your own)
 
 ## Opportunity <> Action Strategies {#strategies}
 
 - Build a conscious, on-purpose circle, one invitation at a time.
 - Start with a good map.
-- Anchor in the ‘sweet places’ in community.
+- Root the circle in the ‘sweet places’ in community.
 - Follow the Family Pattern. Follow the pattern for a Good Life.
 - Identify and mobilize each person’s gifts and capacities.
-- Identify what each person ‘carries on board’, and where each person is ‘anchored’ (has standing, influence and trust).
+- Identify what each person brings, and where each person has standing, influence and trust.
 - Invite, engage, and mobilize personal relationships - starting with your own personal network.
 - Move from ‘activity’ to companionship, connection and contribution.
 - Notice. Notice what you’re noticing.

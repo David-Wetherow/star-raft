@@ -1,13 +1,13 @@
-{%- comment -%} The Star Raft coach, phase 1: prepared notes in David's voice, read aloud on request. No server. {%- endcomment -%}
+{%- comment -%} The Good Life coach, phase 1: prepared notes in David's voice, read aloud on request. No server. {%- endcomment -%}
 {%- assign cpage = site.data.coach.pages[page.url] | default: site.data.coach.default -%}
 <div class="coach no-read" data-base="{{ '/' | relative_url }}">
   <button type="button" class="coach-toggle" aria-expanded="false" aria-controls="coach-panel">
     <svg class="coach-boat" viewBox="0 0 40 24" aria-hidden="true"><path d="M3 9.5 Q1.6 12 3 14.5 C12 19 24 18 37 12 C24 6 12 5 3 9.5 Z"/><path d="M9 12h14" opacity=".55"/></svg>
     <span>Coach</span>
   </button>
-  <section class="coach-panel" id="coach-panel" role="dialog" aria-label="Star Raft coach" hidden>
+  <section class="coach-panel" id="coach-panel" role="dialog" aria-label="Good Life coach" hidden>
     <header class="coach-head">
-      <p class="coach-title">The Star Raft coach</p>
+      <p class="coach-title">The Good Life coach</p>
       <label class="coach-aloud"><input type="checkbox"> Read answers aloud</label>
       <button type="button" class="coach-close" aria-label="Close the coach">&times;</button>
     </header>

@@ -1,4 +1,4 @@
-{%- comment -%} One step back up, and home to the raft {%- endcomment -%}
+{%- comment -%} One step back up, and home to the circle {%- endcomment -%}
   {%- assign segs = page.url | split: "/" -%}
   {%- if segs.size > 2 -%}
     {%- assign up = "" -%}{%- for sg in segs -%}{%- if forloop.last -%}{%- break -%}{%- endif -%}{%- if sg != "" -%}{%- assign up = up | append: "/" | append: sg -%}{%- endif -%}{%- endfor -%}
@@ -12,6 +12,6 @@
     {%- endif -%}
   {%- endif %}
   <a class="pebble-item is-home" href="{{ '/' | relative_url }}">
-    <span class="pebble">{% include mark.html name="ring" %}<span class="pebble-title">The planning raft</span></span>
+    <span class="pebble">{% include mark.html name="ring" %}<span class="pebble-title">The planning circle</span></span>
     <span class="pebble-note">back to the start</span>
   </a>

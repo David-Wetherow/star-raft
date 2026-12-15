@@ -9,7 +9,7 @@ stones:
     href: "#in-company"
     mark: people
   - title: "Its own direction"
-    sub: "every raft is different"
+    sub: "every circle is different"
     href: "#directions"
     mark: path
   - title: "Start now"
@@ -25,7 +25,7 @@ stones:
     href: "#beyond"
     mark: wave
 ---
-The big transitions in a life are where a circle earns its keep. This page is about what a Star Raft can help someone *do*, and where it can take them.
+The big transitions in a life are where a circle earns its keep. This page is about what a Good Life Circle can help someone *do*, and where it can take them.
 
 ## Transitions happen in company {#in-company}
 
@@ -33,11 +33,11 @@ Moving from school to work. From isolation to a web of relationships. From depen
 
 That isn’t only true for people who live with disabilities. It’s true for all of us - and it’s especially true as we age, when the transitions come thick and fast.
 
-When I look back at the transitions that went well, there were almost always trustworthy, committed people involved - and very often they were introduced on purpose, by family members, friends and community partners who knew both people. The Star Raft is a pattern for doing that deliberately: inviting those relationships, cultivating them, and renewing them over time.
+When I look back at the transitions that went well, there were almost always trustworthy, committed people involved - and very often they were introduced on purpose, by family members, friends and community partners who knew both people. Good Life Circles is a pattern for doing that deliberately: inviting those relationships, cultivating them, and renewing them over time.
 
-## Every raft has its own direction {#directions}
+## Every circle has its own direction {#directions}
 
-Each Star Raft sets its own course, depending on the person at the center. But they’re all heading toward the same shoreline: a life that’s rich in relationships, valued social roles, and real contribution.
+Each Good Life Circle sets its own course, depending on the person at the center. But they’re all heading toward the same place: a life that’s rich in relationships, valued social roles, and real contribution.
 
 Here are some of the places circles have helped people get to:
 
@@ -49,11 +49,11 @@ Here are some of the places circles have helped people get to:
 - **Belonging** - in civic, cultural and faith communities, in clubs and activity groups, anywhere people gather around a shared interest.
 - **Caring for an aging parent or spouse**, without the caregiver disappearing into isolation.
 
-The Star Raft doesn’t replace any of the good tools you may already be using. Its strategies fit comfortably alongside [person-centered planning]({{ '/planning/' | relative_url }}) and good direct support work.
+A Good Life Circle doesn’t replace any of the good tools you may already be using. Its strategies fit comfortably alongside [person-centered planning]({{ '/planning/' | relative_url }}) and good direct support work.
 
 ## Start now {#now}
 
-The focus is on starting *now* - not on some future we’re waiting for. One parent told us that the Star Raft let their family start living the future they’d been hoping for, right away, instead of postponing it.
+The focus is on starting *now* - not on some future we’re waiting for. One parent told us that their circle let their family start living the future they’d been hoping for, right away, instead of postponing it.
 
 Start before you’re ready! The first invitation can be small. The [planning steps]({{ '/plan/' | relative_url }}) will help you take it.
 

@@ -55,7 +55,7 @@ The direction we set is guided by the pattern of a good life - the same one any 
 
 ## Start here ... {#start-here}
 
-- Spend a bit of time learning about the Star Raft.
+- Spend a bit of time learning about Good Life Circles.
 - Start by listening.
 - Start by building your own circle.
 - Start with people whom you already know and trust, and who know and trust you - extended family, friends, neighbours, people from work, people you’ve been learning with, members of the same faith community.
