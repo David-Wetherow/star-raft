@@ -12,6 +12,7 @@ title: The Good Life Wayfinder
   <a class="btn primary begin-main" data-begin href="{{ '/journey/' | relative_url }}#q-name">Begin with the person at the center <span aria-hidden="true">→</span></a>
   <a class="btn begin-alt" href="{{ '/journey/' | relative_url }}#q-arrive">We already have a circle</a>
   <p class="begin-open"><label class="file-btn linkish">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label></p>
+  <p class="begin-kept" hidden></p>
   <p class="whole-note" aria-live="polite"></p>
 </div>
 <script>
@@ -22,6 +23,12 @@ title: The Good Life Wayfinder
     var a = document.querySelector("[data-begin]");
     a.href = a.href.replace(/#.*$/, "#next");
     a.innerHTML = "Carry on with " + n.replace(/[&<>"]/g, "") + "’s plan <span aria-hidden=\"true\">→</span>";
+    // and say when a copy was last kept, so nobody is surprised
+    document.addEventListener("DOMContentLoaded", function () {
+      var W = window.StarRaftWhole, el = document.querySelector(".begin-kept"); if (!W || !el) return;
+      var m = W.meta();
+      if (W.unsaved(m)) { el.innerHTML = (m.kept ? "The last copy of this plan was kept " + W.ago(m.kept) + ", and it has changed since." : "No copy of this plan has been kept yet.") + ' <button type="button" class="linkish" data-whole="download">Download it now</button>'; el.hidden = false; }
+    });
   } catch (e) {} })();
 </script>
 

@@ -35,6 +35,7 @@
       w.fields = w.fields || {}; w.fields[el.dataset.k] = el.value; w.visited = true; put(key, w);
     }
   }
+  var asked = false;
   var inputs = [].slice.call(deck.querySelectorAll("[data-qid]"));
   var byQ = {};
   inputs.forEach(function (el) {
@@ -43,6 +44,7 @@
     var t;
     el.addEventListener("input", function () {
       write(el); refresh();
+      if (window.StarRaftWhole) { StarRaftWhole.markChanged(); if (!asked) { asked = true; StarRaftWhole.keepInBrowser(); } remindSoon(); }
       var n = el.closest(".dk-pg").querySelector(".dk-saved");
       if (n) { n.textContent = "Saved to our plan."; clearTimeout(t); t = setTimeout(function () { n.textContent = ""; }, 1500); }
     });
@@ -93,7 +95,7 @@
     var pg = document.getElementById("q-" + id); if (!pg) return;
     rail.querySelectorAll(".dk-g").forEach(function (g) { g.classList.toggle("on", g.dataset.g === pg.dataset.g); });
     rail.querySelectorAll(".dk-subs li").forEach(function (li) { li.classList.toggle("here", li.dataset.to === id); });
-    document.querySelector(".dk-where").innerHTML = pg.dataset.finish ? "<b>Finish for today</b>" : "<b>" + esc(pg.dataset.label) + "</b> · question " + pg.dataset.n + " of " + pg.dataset.of;
+    document.querySelector(".dk-where").innerHTML = pg.dataset.finish ? "<b>Finish for today</b>" : pg.dataset.rest ? "<b>" + esc(pg.dataset.label) + "</b>" : "<b>" + esc(pg.dataset.label) + "</b> · question " + pg.dataset.n + " of " + pg.dataset.of;
     if (pg.dataset.finish) drawFinish();
     try { history.replaceState(history.state, "", "#q-" + id); } catch (e) {}
   }
@@ -188,7 +190,7 @@
   /* ---------- what needs work ---------- */
   function nextEmpty() {
     var i = Math.max(0, ids.indexOf(cur)), n = ids.length;
-    for (var k = 1; k <= n; k++) { var id = ids[(i + k) % n]; if (id !== "finish" && !filled(id)) return id; }
+    for (var k = 1; k <= n; k++) { var id = ids[(i + k) % n]; if (id !== "finish" && id.indexOf("rest-") !== 0 && !filled(id)) return id; }
     return null;
   }
   function drawWork() {
@@ -219,19 +221,16 @@
       if (open.length) out += '<p class="open-q">Still open: <a href="#q-' + open[0].dataset.to + '" data-to="' + open[0].dataset.to + '">' + esc(short[open[0].dataset.to]) + "</a>" + (open.length > 1 ? " and " + (open.length - 1) + " more" : "") + "</p>";
     });
     document.querySelector(".dk-plan-body").innerHTML = out;
+    keptState();
   }
 
 
   /* ---------- the finish line ----------
      The end of a planning session: what got written, the plan drawn as a PATH, a copy to keep,
      and the few things David asks a circle to do before anyone leaves the room. */
-  var KEPT = "glc-kept-today";
-  document.addEventListener("click", function (e) {
-    if (e.target.closest('[data-whole="download"],[data-whole="print"]')) { try { sessionStorage.setItem(KEPT, "1"); } catch (x) {} setTimeout(drawChecks, 50); }
-  });
   function drawChecks() {
     var box = document.querySelector(".dk-fin-check"); if (!box) return;
-    var kept = false; try { kept = !!sessionStorage.getItem(KEPT); } catch (x) {}
+    var kept = !!(window.StarRaftWhole && StarRaftWhole.meta().kept && !StarRaftWhole.unsaved()); // a copy kept since the last change
     var items = [
       [filled("mystep"), "Each of us has said our own first step, out loud", "mystep"],
       [filled("next"), "We’ve set the date for our next meeting", "next"],
@@ -252,7 +251,7 @@
     document.querySelector(".dk-fin-tally").innerHTML = n
       ? "<p>We’ve written <b>" + n + "</b> answer" + (n === 1 ? "" : "s") + " for " + esc(name) + ", in " + steps + " of the " + all + " parts of the plan.</p>"
       : "<p>Nothing is written down yet, and that’s fine. Every plan starts with listening. <a href=\"#q-" + ids[0] + "\" data-to=\"" + ids[0] + "\">Start with the person at the center</a>.</p>";
-    drawChecks();
+    drawChecks(); keptState(); if (remind) remind.hidden = true;
     var fr = document.querySelector(".dk-fin-sheet iframe");
     if (!fr || !window.StarRaftWhole) return;
     window.StarRaftWhole.render().then(function (html) {
@@ -263,7 +262,41 @@
     });
   }
 
-  refresh();
+
+  /* ---------- keeping a copy ----------
+     A quiet reminder after real work has gone unsaved (five new answers, or half an hour), the "Our plan" button
+     marked while there are changes nobody has kept, and, when the plan is set to be forgotten with this tab,
+     the browser's own "leave this page?" check. */
+  var W = window.StarRaftWhole, remind = document.querySelector(".dk-remind"), rt;
+  function keptState() {
+    if (!W) return;
+    var m = W.meta(), un = W.unsaved(m);
+    document.querySelector(".dk-plan").classList.toggle("unsaved", un);
+    document.querySelector(".dk-plan").title = un ? "Changes since the last copy was kept" : "";
+    var txt = m.kept ? (un ? "Last copy kept " + W.ago(m.kept) + ". There are changes since then." : "Copy kept " + W.ago(m.kept) + ". Nothing new since.")
+      : (un ? "No copy has been kept yet." : "");
+    document.querySelectorAll(".dk-kept").forEach(function (p) { p.textContent = txt; p.classList.toggle("warn", un); });
+  }
+  function remindSoon() { keptState(); clearTimeout(rt); rt = setTimeout(checkRemind, 2500); }
+  function checkRemind() {
+    if (!W || !remind || cur === "finish") return;
+    if (W.due()) {
+      var m = W.meta();
+      remind.querySelector(".dk-remind-why").textContent = m.kept ? "There’s new work here since the last copy (" + W.ago(m.kept) + ")." : "There’s good work here, and no copy has been kept yet.";
+      remind.hidden = false;
+    }
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-later]")) { W && W.snooze(); remind.hidden = true; }
+  });
+  document.addEventListener("glc-kept-changed", function () { if (remind) remind.hidden = true; keptState(); drawChecks(); });
+  document.addEventListener("glc-opening", function () { closeSheets(); drawPlan(); document.getElementById("sheet-plan").hidden = false; });
+  window.addEventListener("beforeunload", function (e) {
+    if (W && window.SRStoreMode && SRStoreMode() === "session" && W.unsaved()) { e.preventDefault(); e.returnValue = ""; }
+  });
+  setInterval(function () { keptState(); checkRemind(); }, 60000);
+
+  refresh(); keptState(); setTimeout(checkRemind, 4000);
   var start = (location.hash.match(/^#q-(.+)$/) || [])[1];
   if (location.hash === "#next") { cur = ids[ids.length - 1]; start = nextEmpty() || "finish"; cur = null; } // "carry on": the first question nobody has answered yet
   jump(document.getElementById("q-" + start) ? start : ids[0], false);

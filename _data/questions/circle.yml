@@ -18,6 +18,8 @@
 #   david   a story or saying from David (Markdown); left out until David gives one
 #   more    where this fits, with links (Markdown)
 #   extra   small boxes inside "More to write down", same storage fields as a question
+#   rest    a resting place after this question: { title, say }. A page of its own, offering to stop
+#           for today (the finish line, with a copy to keep) or to keep going
 
 groups:
 - id: gather
@@ -117,6 +119,13 @@ groups:
     - Who has {name} known the longest?
     - Who makes {name} smile when they come through the door?
     stuck: If the list is short, that's exactly why we're here. Write the few names there are, and keep going.
+    rest:
+      title: That’s a good first conversation.
+      say: >-
+        We’ve listened to who {name} is: what people love about them, what matters to them, how they tell us yes
+        and no, and who is already there. For a lot of circles, that’s plenty for one sitting. It’s fine to stop
+        here, keep a copy, and pick it up next time. If there’s still energy in the room, keep going: next we
+        think about who to invite first, and what we’ll promise each other.
   - id: first
     ask: Who is one person we could invite first?
     why: Begin by inviting one person to help you build the circle. As soon as the first person joins, everything changes.
@@ -310,6 +319,13 @@ groups:
         plainly, and kindly, so we can plan around them.
     - label: We don't agree on what's in the way
       say: Write down both views. We're looking for what's true enough to plan from, not one right answer.
+    rest:
+      title: A good place to catch our breath.
+      say: >-
+        We have a dream, a waypoint, and an honest look at where we are now. That’s the heart of a PATH, and
+        it’s a lot of work for one meeting. If the room is tired, stop here and keep a copy. The rest (who’s with
+        us, who to enroll, getting stronger, and the first bold steps) goes better with fresh eyes, and a
+        date for the next meeting.
 
 - id: s4
   n: 4

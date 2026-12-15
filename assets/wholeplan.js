@@ -30,6 +30,39 @@
     }
     return { kind: "star-raft-whole-plan", version: 1, saved: new Date().toISOString(), plan: get(PLAN), workbooks: wb };
   }
+  /* ---- keeping a copy ----
+     The site keeps no copy of a plan, so it keeps track of when the circle last kept one of its own
+     (downloaded, printed, sent or opened from a file) and when the plan last changed. Nothing here leaves the browser. */
+  var META = "star-raft-meta";
+  function meta() { return get(META) || {}; }
+  function setMeta(m) { try { SRStore().setItem(META, JSON.stringify(m)); } catch (e) {} }
+  function answered() { // how many answers the plan holds, roughly: every non-empty field
+    var d = collect(), n = 0;
+    function count(o) { Object.keys(o || {}).forEach(function (k) { if (has(o[k])) n++; }); }
+    count(d.plan && d.plan.fields); Object.keys(d.workbooks).forEach(function (u) { count((d.workbooks[u] || {}).fields); });
+    return n;
+  }
+  function markKept() { var m = meta(); m.kept = new Date().toISOString(); m.keptCount = answered(); m.snooze = 0; setMeta(m); notify(); }
+  function markChanged() { var m = meta(); var now = new Date().toISOString(); if (!m.changed || !unsaved(m)) m.firstUnsaved = now; m.changed = now; setMeta(m); }
+  function unsaved(m) { m = m || meta(); return !!m.changed && (!m.kept || m.changed > m.kept); }
+  // when to remind: some real work since the last copy (five new answers, or half an hour of changes)
+  function due() {
+    var m = meta(); if (!unsaved(m)) return false;
+    var grown = answered() - (m.keptCount || 0), mins = m.firstUnsaved ? (Date.now() - new Date(m.firstUnsaved)) / 60000 : 0;
+    if (m.snooze && Date.now() < m.snooze) return false;
+    return grown >= 5 || (grown >= 1 && mins >= 30);
+  }
+  function ago(iso) {
+    if (!iso) return "";
+    var mins = Math.round((Date.now() - new Date(iso)) / 60000);
+    if (mins < 2) return "just now"; if (mins < 60) return mins + " minutes ago";
+    var h = Math.round(mins / 60); if (h < 24) return h === 1 ? "an hour ago" : h + " hours ago";
+    var dd = Math.round(h / 24); return dd === 1 ? "yesterday" : dd + " days ago";
+  }
+  function notify() { try { document.dispatchEvent(new CustomEvent("glc-kept-changed")); } catch (e) {} }
+  // ask the browser not to clear this site's data on its own (works in some browsers; never a promise)
+  function keepInBrowser() { try { if (SRStoreMode() === "device" && navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {} }
+
   function today() { return new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); }
 
   /* ---- the unified plan ----
@@ -332,20 +365,49 @@
       document.body.appendChild(f);
       f.contentDocument.open(); f.contentDocument.write(render(collect(), d)); f.contentDocument.close();
       setTimeout(function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove(); }, 2000); }, 300);
+      markKept();
     });
+  }
+  function planFile(d) {
+    var data = collect(), F = (data.plan && data.plan.fields) || {};
+    var name = (F["person.name"] || "").trim(), nm = name.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+    var fname = "good-life-plan" + (nm ? "-" + nm : "") + "-" + new Date().toISOString().slice(0, 10) + ".html";
+    return { name: name, fname: fname, html: render(data, d) };
+  }
+  function saveFile(f) {
+    var blob = new Blob([f.html], { type: "text/html" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = f.fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
   function downloadWhole() {
     loadDefs().then(function (d) {
-      var data = collect(), F = (data.plan && data.plan.fields) || {};
-      var nm = (F["person.name"] || "").trim().replace(/[^a-z0-9]+/gi, "-").toLowerCase();
-      var blob = new Blob([render(data, d)], { type: "text/html" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "good-life-plan" + (nm ? "-" + nm : "") + "-" + new Date().toISOString().slice(0, 10) + ".html";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      saveFile(planFile(d)); markKept();
       say("Downloaded. Keep this file somewhere safe, and bring it to your next meeting.");
     });
+  }
+  /* Send the plan to yourself. On a phone or tablet the share sheet sends the file itself (to email, messages,
+     a drive). Elsewhere the file downloads and an email opens, ready for it to be attached. */
+  function sendWhole() {
+    loadDefs().then(function (d) {
+      var f = planFile(d), title = "Good Life plan" + (f.name ? " for " + f.name : "");
+      var note = "Our Good Life plan, as of " + today() + ". Open the attached file in any web browser to read or print it. " +
+        "To keep planning, open the Good Life Wayfinder, press Our plan, choose Open a saved plan, and pick this file.";
+      var file = null;
+      try { file = new File([f.html], f.fname, { type: "text/html" }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: title, text: note }).then(function () { markKept(); say("Sent. Keep it somewhere you'll find it at the next meeting."); })
+          .catch(function (e) { if (e && e.name !== "AbortError") mailIt(f, title, note); });
+        return;
+      }
+      mailIt(f, title, note);
+    });
+  }
+  function mailIt(f, title, note) {
+    saveFile(f); markKept();
+    say("The plan has downloaded as “" + f.fname + "”. Attach it to the email that's opening, and send it to yourself.");
+    setTimeout(function () { location.href = "mailto:?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(note + "\n\n(Attach the file " + f.fname + " before sending.)"); }, 400);
   }
   function parse(text) {
     var m = text.match(/<script type="application\/json" id="star-raft-data">([\s\S]*?)<\/script>/);
@@ -372,6 +434,7 @@
     if (pending.plan) S.setItem(PLAN, JSON.stringify(pending.plan));
     Object.keys(pending.workbooks || {}).forEach(function (u) { S.setItem(PFX + u, JSON.stringify(pending.workbooks[u])); });
     pending = null;
+    setMeta({ kept: new Date().toISOString(), keptCount: answered() }); // a plan opened from a file already has a copy
     location.reload();
   }
   // messages appear next to whichever whole-plan controls are on the page
@@ -392,10 +455,25 @@
     var a = t.getAttribute("data-whole");
     if (a === "print") { e.preventDefault(); printWhole(); }
     if (a === "download") { e.preventDefault(); downloadWhole(); }
+    if (a === "send") { e.preventDefault(); sendWhole(); }
   });
   document.addEventListener("change", function (e) {
     var t = e.target; if (!t.matches || !t.matches('input[data-whole="open"]')) return;
     if (t.files[0]) openFile(t.files[0]); t.value = "";
   });
-  window.StarRaftWhole = { collect: collect, render: function () { return loadDefs().then(function (d) { return render(collect(), d); }); }, parse: parse };
+  // drop a saved plan file anywhere on the page to open it
+  function isFileDrag(e) { return e.dataTransfer && [].indexOf.call(e.dataTransfer.types || [], "Files") >= 0; }
+  document.addEventListener("dragover", function (e) { if (isFileDrag(e)) { e.preventDefault(); document.documentElement.classList.add("glc-drop"); } });
+  document.addEventListener("dragleave", function (e) { if (!e.relatedTarget) document.documentElement.classList.remove("glc-drop"); });
+  document.addEventListener("drop", function (e) {
+    document.documentElement.classList.remove("glc-drop");
+    if (!isFileDrag(e)) return;
+    var t = e.target; if (t && /^(TEXTAREA|INPUT)$/.test(t.tagName) && t.type !== "file") return;
+    e.preventDefault();
+    var f = e.dataTransfer.files[0]; if (!f) return;
+    notifyOpen(); openFile(f);
+  });
+  function notifyOpen() { try { document.dispatchEvent(new CustomEvent("glc-opening")); } catch (e) {} }
+  window.StarRaftWhole = { meta: meta, unsaved: unsaved, due: due, ago: ago, markChanged: markChanged, markKept: markKept, keepInBrowser: keepInBrowser,
+    snooze: function () { var m = meta(); m.snooze = Date.now() + 30 * 60000; m.keptCount = Math.max(m.keptCount || 0, answered() - 2); setMeta(m); }, collect: collect, render: function () { return loadDefs().then(function (d) { return render(collect(), d); }); }, parse: parse };
 })();
