@@ -16,8 +16,8 @@ stones:
   sub: what each meeting covers
   href: /manual/agendas/
   mark: book
-- title: Keeps everyone in touch
-  sub: the Radio Operator
+- title: The communicator
+  sub: keeps everyone in touch
   href: /roles/sharing/
   mark: wave
 workbook:

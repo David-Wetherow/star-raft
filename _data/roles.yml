@@ -1,50 +1,75 @@
-# Plain-language circle roles. `nautical` is the name from David's Star Raft story;
-# it is shown only on the story page, never in the planner or role guides.
+# The roles in a Good Life Circle - the single list the site reads from.
+#
+# group: who   = who you are in the circle (not rotated)
+# group: turns = the jobs we take turns at
+#
+# `plain` is the name shown everywhere. Most come from David's own
+# "Culturally Valued Analogs" list in the card deck, where he paired each
+# sailing role with the everyday practice it stands for.
+# `nautical` is the name from the Star Raft story; it is shown only on the
+# story page (/metaphor/#old-names).
+# `id` is stored in saved plans - never change an id, only the words.
+
+# ---- Who's in the circle ----
 - id: center
+  group: who
   plain: The person at the center
   nautical: Owner
-  what: Whose circle it is. Chooses who is invited, and their hopes and dreams set the direction.
-- id: organizer
-  plain: Organizer
-  nautical: Skipper
-  what: Keeps the overall work of the circle moving, helps others learn each role, and helps the group find agreement when things get hard.
-- id: convenor
-  plain: Gathers the circle
-  nautical: Convenor
-  what: Brings people together, invites new members, and keeps energy and excitement up.
-- id: planner
-  plain: Planning lead
-  nautical: Navigator
-  what: Leads planning conversations, keeps the big picture and the long haul in view, and tracks progress.
-- id: mapper
-  plain: Maps people and connections
-  nautical: Map Maker
-  what: Notes what each person brings, where each person has standing and trust, and spots new opportunities.
-- id: recorder
-  plain: Keeps the record
-  nautical: Log Keeper
-  what: Takes notes, keeps track of changes over time, and records how the circle pays it forward.
-- id: connector
-  plain: Community connector
-  nautical: Harbour Pilot
-  what: Opens doors to places where they have standing and influence, and brings the person into them.
-- id: host
-  plain: Host
-  nautical: Hospitality Officer
-  what: Makes meetings warm, welcoming and accessible - invitations, food, transport, accessible materials, online setup.
-- id: communications
-  plain: Keeps everyone in touch
-  nautical: Radio Operator
-  what: Sends dates and places, confirms who is coming, invites the people agreed on, and links to the wider Good Life Circles community.
-- id: safety
-  plain: Safety lead
-  nautical: Safety Officer
-  what: Raises safety questions, keeps the circle's safety agreements, and holds what matters TO the person and FOR the person equally.
-- id: coach
-  plain: Coach or guide
-  nautical: Second boat in
-  what: Helps a new circle get started, models good conversations, and teaches others to do the work.
+  what: It's their circle. They choose who is invited, and their hopes and dreams set our direction.
 - id: member
+  group: who
   plain: Circle member
   nautical: Crew
-  what: Shares the dream, offers their gifts and connections, and takes a turn at the other roles.
+  what: Family, friends and community partners. We share the dream, offer our gifts and connections, and take our turn at the jobs.
+- id: coach
+  group: who
+  plain: Coach or guide
+  nautical: Second boat in
+  what: The first helper alongside a new circle, for a while. Models good conversations, and teaches others to do the work.
+
+# ---- The jobs we take turns at ----
+- id: organizer
+  group: turns
+  plain: Facilitator
+  nautical: Skipper
+  what: Organizes the overall work of the circle. Helps each of us learn the jobs, and works toward consent when we disagree, get confused or feel let down.
+- id: convenor
+  group: turns
+  plain: Convenor
+  nautical: Convenor
+  what: Invites, connects and sustains. Brings people together, keeps adding new people, and keeps the excitement up. Possibly the first role, not the tenth.
+- id: planner
+  group: turns
+  plain: Planning lead
+  nautical: Navigator
+  what: Leads our planning conversations. Keeps the big picture and the long haul in view, watches how we're doing, and helps us correct course.
+- id: mapper
+  group: turns
+  plain: Mapper
+  nautical: Map Maker
+  what: Maps what each person brings, and where each person has standing, influence and trust. Spots the windows of opportunity.
+- id: recorder
+  group: turns
+  plain: Journalist
+  nautical: Log Keeper
+  what: Takes the notes, tracks the changes over time, and keeps a record of how the circle pays it forward.
+- id: connector
+  group: turns
+  plain: Introducer
+  nautical: Harbour Pilot
+  what: Opens doors to places where they have standing and influence, and introduces the person there - in terms of their gifts and shared interests.
+- id: host
+  group: turns
+  plain: Host
+  nautical: Hospitality Officer
+  what: Makes every meeting warm, welcoming and accessible - the invitation, food, a comfortable setting, transportation, adapted materials, the online setup.
+- id: communications
+  group: turns
+  plain: Communicator
+  nautical: Radio Operator
+  what: Lets everyone know the date, time and place, confirms who's coming, invites the people we agreed to invite, and keeps us connected to the wider Good Life Circles community.
+- id: safety
+  group: turns
+  plain: Safety lead
+  nautical: Safety Officer
+  what: Brings the risk questions to the table, keeps our agreements on major safeties, and holds what's important TO the person and important FOR the person with equal value.

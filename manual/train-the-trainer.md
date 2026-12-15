@@ -17,8 +17,8 @@ Go into the work with this mindset: *my role is to teach others to do this!* I t
 5. Assisting someone else to take action for themselves
 6. Assisting someone else to build their own circle
 7. Serving as the first helper alongside a new circle
-8. Serving as a community connector
-9. Handing on the role of organizer
+8. Serving as an introducer
+9. Handing on the role of facilitator
 10. Moving on
 
 <p class="note">A session guide, slides and practice exercises for each step of the arc will be added here.</p>
