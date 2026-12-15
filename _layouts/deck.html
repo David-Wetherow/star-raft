@@ -32,6 +32,7 @@
   <button class="dk-pill" type="button" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Back</span></button>
   <button class="dk-pill" type="button" data-sheet="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l5.5-2 7 2.5 5.5-2v13l-5.5 2-7-2.5-5.5 2z"/><path d="M8.5 4.5v13M15.5 7v13"/></svg><span>Go<span class="dk-long"> elsewhere</span></span></button>
   <p class="dk-where" aria-live="polite"></p>
+  <a class="dk-pill dk-finish-pill" href="#q-finish" data-to="finish">Finish for today</a>
   <button class="dk-pill dk-plan" type="button" data-sheet="plan">Our plan <span class="dk-count">0</span></button>
 </header>
 
@@ -107,12 +108,28 @@
         {%- endif %}
       </div>
       {%- assign ngroup = g -%}{%- unless g.questions[forloop.index] -%}{%- assign ngi = gi | plus: 1 -%}{%- assign ngroup = T.groups[ngi] | default: T.groups[0] -%}{%- endunless %}
-      {%- if g.finish and forloop.last %}
+      {%- if q.rest %}
+      <a class="dk-next" href="#q-rest-{{ q.id }}" data-to="rest-{{ q.id }}"><span class="dk-next-b">Next <span aria-hidden="true">↓</span></span><span class="dk-next-q">A good place to pause</span></a>
+      {%- elsif g.finish and forloop.last %}
       <a class="dk-next new-step" href="#q-finish" data-to="finish"><span class="dk-next-b">Finish for today <span aria-hidden="true">↓</span></span><span class="dk-next-q">See the plan so far, and keep a copy</span></a>
       {%- else %}
       <a class="dk-next{% if ngroup.id != g.id %} new-step{% endif %}" href="#q-{{ nx.id }}" data-to="{{ nx.id }}"><span class="dk-next-b">{% if ngroup.id != g.id %}Next step: {{ ngroup.label }}{% else %}Next question{% endif %} <span aria-hidden="true">↓</span></span><span class="dk-next-q">{{ nx.ask | escape | replace: KN, NM | replace: KW, WH }}</span></a>
       {%- endif %}
     </section>
+    {%- if q.rest %}
+    <section class="dk-pg dk-rest" id="q-rest-{{ q.id }}" data-q="rest-{{ q.id }}" data-rest="true" data-g="{{ g.id }}" data-label="A good place to pause">
+      <div class="dk-in">
+        <p class="dk-kicker"><span class="dk-mark{% if g.hub %} is-hub{% endif %}" aria-hidden="true">{% if g.hub %}{{ person }}{% else %}{{ g.n }}{% endif %}</span>A good place to pause</p>
+        <h1 class="dk-ask">{{ q.rest.title | escape | replace: KN, NM }}</h1>
+        <div class="dk-why">{{ q.rest.say | markdownify | replace: KN, NM | replace: KW, WH | replace: 'href="/', HB }}</div>
+        <div class="dk-rest-btns">
+          <a class="btn" href="#q-finish" data-to="finish">Stop here for today <span aria-hidden="true">→</span></a>
+          <a class="btn primary" href="#q-{{ nx.id }}" data-to="{{ nx.id }}">Keep going <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="dk-rest-next">Next: {{ nx.ask | escape | replace: KN, NM | replace: KW, WH }}</p>
+      </div>
+    </section>
+    {%- endif %}
     {%- endfor %}
     {%- if g.finish %}{%- assign ngi = gi | plus: 1 -%}{%- assign ng = T.groups[ngi] | default: T.groups[0] -%}
     {%- comment %} The finish line: the end of a planning session. The plan so far, drawn as a PATH, ready to keep. {% endcomment %}
@@ -123,9 +140,11 @@
         <div class="dk-why"><p>It isn’t finished, and it isn’t meant to be. A good plan is a living thing: we come back to it each time we meet, and it grows as we get to know {{ NM }} better. Here’s where we are today.</p></div>
         <div class="dk-fin-tally" aria-live="polite"></div>
         <div class="dk-fin-keep">
+          <p class="dk-kept" aria-live="polite"></p>
           <p class="dk-fin-warn"><strong>Keep a copy before anyone leaves the room.</strong> This site doesn’t keep your plan for you. Download it now, and open it again at the next meeting.</p>
           <div class="dk-plan-btns">
             <button type="button" class="btn primary" data-whole="download">Download the plan</button>
+            <button type="button" class="btn" data-whole="send">Send it to myself</button>
             <button type="button" class="btn" data-whole="print">Print it</button>
           </div>
           <p class="whole-note" aria-live="polite"></p>
@@ -141,10 +160,15 @@
   </main>
 </div>
 <div class="dk-bubble" aria-hidden="true"></div>
+<div class="dk-remind" role="status" hidden>
+  <p><strong>Time to keep a copy?</strong> <span class="dk-remind-why"></span> The site doesn’t keep your plan for you.</p>
+  <div class="dk-remind-btns"><button type="button" class="btn primary" data-whole="download">Download now</button><button type="button" class="btn" data-whole="send">Send it to myself</button><button type="button" class="btn quiet" data-later>Later</button></div>
+</div>
 
 <div class="dk-sheet" id="sheet-map" hidden><div class="dk-scrim" data-close></div><div class="dk-panel left" role="dialog" aria-label="Go elsewhere">
   <button class="dk-pill dk-close" type="button" data-close>Close</button>
   <h2>Go elsewhere</h2>
+  <p class="dk-to-finish"><a href="#q-finish" data-to="finish">Finish for today: see the plan, and keep a copy <span aria-hidden="true">→</span></a></p>
   <div class="dk-work">
     <h3>What needs work</h3>
     <p class="dk-note">Wherever you are is a good place to plan from. These are the places nobody has written in yet.</p>
@@ -172,9 +196,11 @@
   <div class="dk-plan-btns">
     <button type="button" class="btn primary" data-whole="print">Print</button>
     <button type="button" class="btn" data-whole="download">Download the plan</button>
+    <button type="button" class="btn" data-whole="send">Send it to myself</button>
     <label class="btn file-btn">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label>
   </div>
   <p class="whole-note" aria-live="polite"></p>
+  <p class="dk-kept" aria-live="polite"></p>
   <p class="dk-to-finish"><a href="#q-finish" data-to="finish">See it drawn as a PATH, on one page <span aria-hidden="true">→</span></a></p>
   <div class="dk-plan-body"></div>
   <details class="store-more"><summary>Where is my plan kept while I work?</summary>{% include store-choice.html %}</details>

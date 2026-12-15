@@ -75,5 +75,6 @@ Needs a hosted backend, a privacy policy, and security rules agreed with David b
 - [x] The plan document opens with a one-page PATH (North Star, positive & possible, now to next steps, gifts, what matters), landscape when printed, a list on phones; blank parts print with room to write
 - [x] The old /planner/ is retired: it opens the Wayfinder. Plans saved from it still open, and its circle table still prints
 - [x] Front door: one "Begin" (or "Carry on with <name>'s plan", which goes to /journey/#next), "We already have a circle", and "Open a saved plan"; reading links moved below the raft
-- [ ] A first-session stopping point partway through "Gather your circle" (10 questions before the dream)
+- [x] Resting places in a long session (`rest:` on a question): after getting to know the person, and after Now. Each offers "Stop here for today" (the finish line) or "Keep going". "Finish for today" in the top bar and in Go elsewhere
+- [x] Harder to lose (still browser-only): a reminder after five new answers or half an hour without a copy; "Our plan" marked while changes are unkept; "Send it to myself" (share sheet on phones, download + email elsewhere); drop a saved plan file on any page to open it; the home page says when a copy was last kept; the browser is asked to keep the plan (navigator.storage.persist); "forget when I close this tab" warns before leaving with unkept changes
 - [ ] Ask David whether the PATH sheet should read in his usual order, and whether to add his "Sweet places" column
