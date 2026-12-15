@@ -9,8 +9,8 @@ permalink: /manual/agendas/
 
 1. **Gather your circle.** Who’s here? Who’s new? Who should we invite next time?
 2. **Set a good direction.** Return to the dream. What’s our next waypoint?
-3. **Take the helm!** Who’s taking which nautical role this time?
-4. **Stay the course!** Next steps, and the date and time of the next meeting.
+3. **Share the roles.** Who’s taking which role this time?
+4. **Keep the circle going.** Next steps, and the date and time of the next meeting.
 
 Spend some time learning in each meeting (a card deck exercise, or a short video), and some time reflecting on how we’re doing ‘as a circle’. Send the agenda out in advance, and go over it beforehand with the person at the center.
 

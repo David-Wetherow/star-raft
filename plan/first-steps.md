@@ -16,7 +16,7 @@ stones:
   mark: book
 - title: Keeps everyone in touch
   sub: the Radio Operator
-  href: /roles/nautical/
+  href: /roles/sharing/
   mark: wave
 workbook:
   title: 'Step 8: Each person’s step, and the next meeting'

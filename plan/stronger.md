@@ -16,7 +16,7 @@ stones:
   mark: cards
 - title: Roles
   sub: take turns
-  href: /roles/nautical/
+  href: /roles/sharing/
   mark: people
 workbook:
   title: 'Step 6: What do we need to get stronger?'

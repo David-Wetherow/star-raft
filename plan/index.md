@@ -40,6 +40,6 @@ stones:
 ---
 This is the planning pattern I use with a circle, one step at a time. It grows out of PATH, and it moves from the dream, to a positive and possible future, back to today, and then forward again in small, bold steps.
 
-Each step has its own page, with a few questions and a short checklist. What you write on a step page also fills in the [planner]({{ '/planner/' | relative_url }}), so you can work through the steps one at a time, or sit down with the whole plan at once. The boats on the [home page]({{ '/' | relative_url }}) tick themselves off as you go.
+Each step has its own page, with a few questions and a short checklist. What you write on a step page also fills in the [planner]({{ '/planner/' | relative_url }}), so you can work through the steps one at a time, or sit down with the whole plan at once. The steps on the [home page]({{ '/' | relative_url }}) tick themselves off as you go.
 
-When the circle meets again, we come back around: gather the circle, revisit the PATH, take the helm, and stay the course.
+When the circle meets again, we come back around: gather the circle, revisit the PATH, share the roles, and keep the circle going.

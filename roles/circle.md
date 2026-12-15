@@ -13,7 +13,7 @@ stones:
     href: "#strong"
     mark: heart
 ---
-A Star Raft circle isn’t a committee of helpers. It’s a crew - creators, inventors, makers, solution-seekers. Together we act as introducers, interpreters, emissaries, inviters, educators and role models.
+A Good Life Circle isn’t a committee of helpers. It’s a team of creators, inventors, makers, solution-seekers. Together we act as introducers, interpreters, emissaries, inviters, educators and role models.
 
 ## What we do together {#together}
 

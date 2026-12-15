@@ -3,14 +3,14 @@ layout: default
 title: Home
 ---
 <div class="home-intro">
-  <h1>The Star Raft</h1>
-  <p class="lead">Building enduring circles of support, connection and opportunity, one small step at a time.</p>
+  <h1>Good Life Circles</h1>
+  <p class="lead">A good life, for any of us. Built one small step at a time, by a circle you choose.</p>
 </div>
 
 <div class="raft-wrap">
 <nav class="side side-left" aria-label="About the method">
   <a class="tab" href="{{ '/about/' | relative_url }}">{% include mark.html name="stone" %}<span>What it is</span></a>
-  <a class="tab" href="{{ '/metaphor/' | relative_url }}">{% include mark.html name="drift" %}<span>Metaphor</span></a>
+  <a class="tab" href="{{ '/directions/' | relative_url }}">{% include mark.html name="path" %}<span>Directions</span></a>
   <a class="tab" href="{{ '/agreements/' | relative_url }}">{% include mark.html name="knot" %}<span>Agreements</span></a>
   <a class="tab" href="{{ '/roles/' | relative_url }}">{% include mark.html name="people" %}<span>Roles</span></a>
 </nav>
@@ -45,7 +45,7 @@ title: Home
 </div>
 
 <script>
-  // The boats raft up in step order: on the first visit in a session, or whenever someone presses the person.
+  // The steps gather round in order: on the first visit in a session, or whenever someone presses the person.
   (function () { var w = document.querySelector('.raft-wrap'), r = document.querySelector('.raft');
     try { if (sessionStorage.getItem('sr-rafted')) return; sessionStorage.setItem('sr-rafted', '1'); } catch (e) {}
     w.classList.add('animate'); r.classList.add('animate'); })();
@@ -60,7 +60,7 @@ title: Home
   <p class="whole-note" aria-live="polite"></p>
   <details class="store-more"><summary>Where is my plan kept while I work?</summary>{% include store-choice.html %}</details>
 </div>
-<p class="raft-caption">When boats ‘raft up’ on the lake, they tie alongside one another - one boat at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when the wind shifts. Pick a boat, and come aboard. Or see <a href="{{ '/map/' | relative_url }}">the whole journey on one page</a>.</p>
+<p class="raft-caption">A circle gathers around one person - one new member at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when things get hard. Pick a step, and begin. Or see <a href="{{ '/map/' | relative_url }}">the whole journey on one page</a>.</p>
 
 <section class="doors" aria-labelledby="doors-head">
   <h2 id="doors-head">Where are you in the journey?</h2>
@@ -77,23 +77,23 @@ title: Home
 
 ## Who will be there?
 
-Families come to this work carrying two questions. *Who will be there for my son or daughter when we’re gone?* And *how do we build a good life - now - while we’re still here to help?* The Star Raft is my best answer to both. Read [what a circle does, and what it offers]({{ '/about/' | relative_url }}#question), or see [where a Star Raft can take you]({{ '/directions/' | relative_url }}).
+Families come to this work carrying two questions. *Who will be there for my son or daughter when we’re gone?* And *how do we build a good life - now - while we’re still here to help?* A Good Life Circle is my best answer to both. Read [what a circle does, and what it offers]({{ '/about/' | relative_url }}#question), or see [where a circle can take you]({{ '/directions/' | relative_url }}).
 
-## Why I call it a Star Raft
+## What a Good Life Circle is
 
-The Star Raft is a method for gathering an enduring circle of support, connection and creative action around one person - or one person and their family - one small step at a time.
+Good Life Circles is a method for gathering an enduring circle of support, connection and creative action around one person - or one person and their family - one small step at a time.
 
 It grows out of a lifetime of learning from people who built circles of support, from person-centered planning (PATH in particular), and from the families and friends who have shown us, over and over, what a good life looks like when it’s rich in relationships. I’ve tried to gather that learning into a **pattern language**: small, friendly pieces of practice wisdom that you can pick up and use right where you are.
 
-The name itself came from a sailing trip on Lake of the Woods - [here’s how]({{ '/metaphor/' | relative_url }}#origin).
+For many years I called it the Star Raft, after a ring of boats I was invited into on Lake of the Woods. The raft is still at the heart of it - [here’s that story]({{ '/metaphor/' | relative_url }}). The star is the dream we steer by. The circle is the raft. And the goal is the one any of us would want: a good life.
 
-I don’t see the Star Raft as ‘temporary’ - most of us will need allies to be ‘on purpose’ for a lifetime. But it is designed to operate - and in fact to find its greatest strength - at times when the ‘system’ is at its most turbulent, maladaptive, and maddening.
+I don’t see a circle like this as ‘temporary’ - most of us will need allies to be ‘on purpose’ for a lifetime. But it is designed to operate - and in fact to find its greatest strength - at times when the ‘system’ is at its most turbulent, maladaptive, and maddening.
 
 ## Four movements
 
-The card deck - and the work itself - moves in four directions:
+The card deck - and the work itself - moves in four directions, around and around:
 
 1. **Gather your circle.** Build a conscious, on-purpose circle, one invitation at a time. Start with people whom you already know and trust, and who know and trust you.
 2. **Set a good direction.** It starts (and continues) with a person-centered plan, or simply a good conversation - listening as closely as we possibly can to the hopes and dreams of the person at the center.
-3. **Take the helm.** Take turns sharing the nautical roles, so the work is carried by many hands and nobody has to be the hero.
-4. **Stay the course!** Keep up momentum, survive a day in the doldrums, and work to ensure continuity as people come and go.
+3. **Share the roles.** Take turns sharing the roles, so the work is carried by many hands and nobody has to be the hero.
+4. **Keep the circle going.** Keep up momentum, get through the slow stretches, and work to ensure continuity as people come and go.

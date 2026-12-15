@@ -1,4 +1,5 @@
-# Plain-language circle roles. The nautical name is secondary.
+# Plain-language circle roles. `nautical` is the name from David's Star Raft story;
+# it is shown only on the story page, never in the planner or role guides.
 - id: center
   plain: The person at the center
   nautical: Owner
@@ -34,7 +35,7 @@
 - id: communications
   plain: Keeps everyone in touch
   nautical: Radio Operator
-  what: Sends dates and places, confirms who is coming, invites the people agreed on, and links to the wider Star Raft community.
+  what: Sends dates and places, confirms who is coming, invites the people agreed on, and links to the wider Good Life Circles community.
 - id: safety
   plain: Safety lead
   nautical: Safety Officer

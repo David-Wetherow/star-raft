@@ -29,7 +29,7 @@ stones:
     href: "#reading"
     mark: book
 ---
-The Star Raft has been shaped by many people, books, websites and conversations. These are some of them. I want to acknowledge them, and point you towards them.
+Good Life Circles has been shaped by many people, books, websites and conversations. These are some of them. I want to acknowledge them, and point you towards them.
 
 ## PATH, MAPS and circles of support {#planning}
 

@@ -7,7 +7,7 @@ mark: path
 no_story: true
 short: how it all fits together
 ---
-Here is the whole thing on one page: where a circle starts, the eight steps we walk together, and where to find help along the way. Every boat opens its own page. Come back here any time you feel lost.
+Here is the whole thing on one page: where a circle starts, the eight steps we walk together, and where to find help along the way. Every step opens its own page. Come back here any time you feel lost.
 
 ## The planning journey {#journey}
 

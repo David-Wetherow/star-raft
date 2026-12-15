@@ -88,7 +88,7 @@ Make the first question modest: *"Come, have coffee, and help us think about thi
 - **Invite people into collaboration.**
 - **Be clear about what we’re asking community partners to do.**
 - **Make and keep agreements on ‘major safeties’** in the work we are doing together.
-- **Take turns sharing the nautical roles.** (You’re the Owner of this boat, but you can take a turn at the helm, too.)
+- **Take turns sharing the roles.** (It’s your circle, and you can take a turn at the other roles, too.)
 - **Celebrate success.**
 
 ## Your direction, your voice {#your-voice}

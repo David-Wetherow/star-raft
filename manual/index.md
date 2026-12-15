@@ -1,7 +1,7 @@
 ---
 layout: default
 mark: book
-title: The Star Raft manual
+title: The Good Life Circles manual
 permalink: /manual/
 stones:
   - title: "Orientation"
@@ -29,6 +29,6 @@ stones:
     href: "/manual/checklists/"
     mark: knot
 ---
-This is the working manual for the Star Raft method - everything someone would need to orient themselves, to start a circle, to train others, and to bring the method into a team. Each stone above opens one part of it.
+This is the working manual for the Good Life Circles method - everything someone would need to orient themselves, to start a circle, to train others, and to bring the method into a team. Each stone above opens one part of it.
 
 Some of it is ready to use now. Much of it is still being written, and printable versions of the worksheets, agendas and checklists will be added as they’re finished.

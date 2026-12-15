@@ -21,14 +21,14 @@ stones:
     href: "/manual/train-the-trainer/"
     mark: lantern
 ---
-We’ve offered the Star Raft as a live series several times - for example, *The Star Raft 2022-23: Building Enduring Circles of Support, Connection and Opportunity, One Small Step at a Time*, four weekly Tuesday sessions on Zoom. Here’s the shape of the series, following the four movements of the card deck, with material for each role from the [process guide]({{ '/roles/' | relative_url }}).
+We’ve offered this method as a live series several times - for example, *The Star Raft 2022-23: Building Enduring Circles of Support, Connection and Opportunity, One Small Step at a Time*, four weekly Tuesday sessions on Zoom. Here’s the shape of the series, following the four movements of the card deck, with material for each role from the [process guide]({{ '/roles/' | relative_url }}).
 
 ## The sessions {#sessions}
 
-1. **Why the work is important.** What the Star Raft is - and what it is not. Standing between two maps. Our core agreements. *(Suit: A Good Life, for any of us.)*
-2. **Gather your circle.** The Invitation Pattern. Starting with the people you already know and trust. What each person carries on board, and where each person is anchored. *(Suit: Gather Your Circle.)*
+1. **Why the work is important.** What a Good Life Circle is - and what it is not. Standing between two maps. Our core agreements. *(Suit: A Good Life, for any of us.)*
+2. **Gather your circle.** The Invitation Pattern. Starting with the people you already know and trust. What each person brings, and where each person has standing. *(Suit: Gather Your Circle.)*
 3. **Set a good direction.** The Planning Pattern and PATH - from the first conversation to everyone’s First Step. *(Suit: Set a Good Direction.)*
-4. **Take the helm, and stay the course!** The nautical roles. Safety agreements. Rafting up, continuity, and taking leave. *(Suits: Take the Helm; Stay the Course!)*
+4. **Share the roles, and keep the circle going.** The roles. Safety agreements. Joining the circle, continuity, and taking leave. *(Suits: Share the Roles; Keep the Circle Going.)*
 
 ## Who each session is for {#who}
 

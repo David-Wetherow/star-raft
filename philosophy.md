@@ -35,7 +35,7 @@ And all of us know the other side of that, too. People thrive where they are kno
 
 ## It’s all about relationships {#relationships}
 
-Committed relationships are the foundation of a good life. Engaged and creative companions invite expression and mastery. Sharing the spaces where we have ‘standing’ and influence opens the door to presence and participation. Everything else in the Star Raft - the patterns, the roles, the cards - is in service of that.
+Committed relationships are the foundation of a good life. Engaged and creative companions invite expression and mastery. Sharing the spaces where we have ‘standing’ and influence opens the door to presence and participation. Everything else in Good Life Circles - the patterns, the roles, the cards - is in service of that.
 
 ## Recognize abundance {#abundance}
 
@@ -51,4 +51,4 @@ That’s the culture of gentleness I hope every circle can create: we’re not i
 
 ## For a lifetime {#lifetime}
 
-I don’t see the Star Raft as ‘temporary’ - most of us will need allies to be ‘on purpose’ for a lifetime. It’s contingent, but not conditional, on access to the necessities of life. But it is designed to operate - and in fact to find its greatest strength - at times when the ‘system’ is at its most turbulent, maladaptive, and maddening.
+I don’t see a circle like this as ‘temporary’ - most of us will need allies to be ‘on purpose’ for a lifetime. It’s contingent, but not conditional, on access to the necessities of life. But it is designed to operate - and in fact to find its greatest strength - at times when the ‘system’ is at its most turbulent, maladaptive, and maddening.

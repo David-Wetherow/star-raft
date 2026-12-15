@@ -17,7 +17,7 @@ stones:
     href: "/agreements/safety/"
     mark: lantern
 ---
-Before we push off, we agree on a few things. You’ll find these agreements in every role in the Star Raft, because every one of us carries them on board.
+Before we begin, we agree on a few things. You’ll find these agreements in every role in Good Life Circles, because every one of us carries them.
 
 ## Core agreements {#core-agreements}
 

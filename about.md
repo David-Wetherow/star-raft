@@ -1,7 +1,7 @@
 ---
 layout: default
 mark: stone
-title: What the Star Raft is
+title: What a Good Life Circle is
 permalink: /about/
 stones:
   - title: "Who will be there?"
@@ -16,7 +16,7 @@ stones:
     sub: "the person, the family, the community"
     href: "#offers"
     mark: hearts
-  - title: "The Star Raft is ..."
+  - title: "A Good Life Circle is ..."
     sub: "nine things it is"
     href: "#is"
     mark: stone
@@ -29,7 +29,7 @@ stones:
     href: "#free"
     mark: sun
   - title: "Two maps"
-    sub: "the service system, and the shoreline"
+    sub: "the service system, and community"
     href: "#two-maps"
     mark: wave
 ---
@@ -37,17 +37,17 @@ stones:
 
 Families come to this work carrying two questions. The first is often the hardest one to say out loud: *Who will be there for my son or daughter when we’re gone?* The second one is just as urgent: *How do we build a good life - now - while we’re still here to help?*
 
-The Star Raft is my best answer to both. It’s a field-tested, person-centered method for gathering friends and community allies around one person, on purpose, so that support doesn’t depend on one or two exhausted people, and so the good life doesn’t have to wait. It’s not about dying. It’s about new possibilities.
+A Good Life Circle is my best answer to both. It’s a field-tested, person-centered method for gathering friends and community allies around one person, on purpose, so that support doesn’t depend on one or two exhausted people, and so the good life doesn’t have to wait. It’s not about dying. It’s about new possibilities.
 
 ## What a circle does {#does}
 
-A Star Raft circle does five things, over and over:
+A Good Life Circle does five things, over and over:
 
 1. **It helps the person and family form creative alliances**, get clear about what they hope for, and set a good direction.
-2. **It notices and mobilizes gifts** - the skills, capacities and interests of the person at the center, and of everyone who has come aboard.
+2. **It notices and mobilizes gifts** - the skills, capacities and interests of the person at the center, and of everyone who has joined.
 3. **It engages community partners** who have ‘standing’, influence and the ability to invite - in workplaces, learning spaces and associations where the person’s contributions can be noticed and valued.
 4. **It makes and keeps agreements on ‘major safeties’** for the person at the center, in the work we’re doing together.
-5. **It keeps itself going** - nurturing the group, working to ensure continuity, and always inviting new members aboard.
+5. **It keeps itself going** - nurturing the group, working to ensure continuity, and always inviting new members in.
 
 ## What it offers {#offers}
 
@@ -55,27 +55,27 @@ A Star Raft circle does five things, over and over:
 
 **For the family:** lifelong, trustworthy continuity. Creative company for solving problems. And the peace of knowing that their family member will be surrounded by experienced, caring people when the family can no longer do it all.
 
-**For community partners:** a model that’s easy to understand, with commitments that are clear and manageable. Nobody has to be the hero. The raft is balanced, and it renews itself as people come and go.
+**For community partners:** a model that’s easy to understand, with commitments that are clear and manageable. Nobody has to be the hero. The circle is balanced, and it renews itself as people come and go.
 
-Where the circle goes from here is different for every person. Have a look at [transitions and directions]({{ '/directions/' | relative_url }}) for some of the places a Star Raft can take you.
+Where the circle goes from here is different for every person. Have a look at [transitions and directions]({{ '/directions/' | relative_url }}) for some of the places a Good Life Circle can take you.
 
 ## So what is it, exactly?
 
 I’d like to avoid any confusion about what we’re building here, so let me say it both ways.
 
-## The Star Raft is ... {#is}
+## A Good Life Circle is ... {#is}
 
 - A focus on one person, or one person and their family.
 - An enduring circle of support, expanded connection and creative action.
 - A pattern for building and strengthening a personal support circle, one small step at a time.
 - A pattern for ensuring safety *in the work we are doing together*.
 - A pattern for making big progress, one small step at a time.
-- A systematic method for navigating the shoreline of community.
+- A systematic method for finding our way into the life of the community.
 - A vehicle for championing, connection and opportunity across time and circumstance.
 - On-purpose, visible, intentional.
 - Universally designed - readily adapted for people in very different circumstances.
 
-## The Star Raft is not ... {#is-not}
+## A Good Life Circle is not ... {#is-not}
 
 - A ‘placement’.
 - A cure, a panacea, or an easy fix. (There will be turbulent times.)
@@ -102,6 +102,6 @@ All of us are standing between two ‘maps’.
 
 One is the boundary with the service system. It’s drawn by an assumption of scarcity - budgets and legislation, waiting lists, competition for resources, a focus on deficiencies, congregation and segregation, and ‘microwave’, medical and correctional models that are slow to adapt.
 
-The other is the shoreline of community - a world of connection and possibility. Places where our interests intersect. Gifts waiting to be noticed. Relationships that begin with invitation, agreement and introductions, rather than ‘eligibility’.
+The other is the life of the community - a world of connection and possibility. Places where our interests intersect. Gifts waiting to be noticed. Relationships that begin with invitation, agreement and introductions, rather than ‘eligibility’.
 
-The Star Raft lives on the second map, without pretending the first one isn’t there.
+A Good Life Circle lives on the second map, without pretending the first one isn’t there.

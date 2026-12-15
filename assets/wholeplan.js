@@ -54,10 +54,10 @@
     // the circle
     var roles = {}; (d.roles || []).forEach(function (r) { roles[r.id] = r; });
     var mem = (plan.members || []).filter(function (m) { return (m.name || "").trim(); });
-    body += '<section><h2>Our circle</h2><table><tr><th>Name</th><th>Role</th><th>Carries on board</th><th>Anchored in</th><th>Their own first step</th></tr>';
+    body += '<section><h2>Our circle</h2><table><tr><th>Name</th><th>Role</th><th>Brings</th><th>Has standing in</th><th>Their own first step</th></tr>';
     if (mem.length) mem.forEach(function (m) {
       var r = roles[m.role] || {};
-      body += "<tr><td>" + esc(m.name) + "</td><td>" + esc(r.plain || m.role || "") + (r.nautical ? " <em>(" + esc(r.nautical) + ")</em>" : "") + "</td><td>" + esc(m.brings) + "</td><td>" + esc(m.anchored) + "</td><td>" + esc(m.firstStep) + "</td></tr>";
+      body += "<tr><td>" + esc(m.name) + "</td><td>" + esc(r.plain || m.role || "") + "</td><td>" + esc(m.brings) + "</td><td>" + esc(m.anchored) + "</td><td>" + esc(m.firstStep) + "</td></tr>";
     });
     for (var i = mem.length; i < Math.max(mem.length + 2, 5); i++) body += "<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>";
     body += "</table></section>";
@@ -68,20 +68,20 @@
 
     var json = JSON.stringify(data).replace(/</g, "\\u003c");
     return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-      "<title>Star Raft plan" + (name ? " - " + esc(name) : "") + "</title><style>" +
-      "body{font:16px/1.5 Georgia,'Source Serif 4',serif;color:#1b1918;background:#f5f0e6;max-width:46rem;margin:2rem auto;padding:0 1.2rem}" +
-      "h1{font-size:1.9rem;margin:0}h2{font-size:1.25rem;border-bottom:2px solid #a8261b;padding-bottom:.2rem;margin:2rem 0 .8rem}" +
+      "<title>Good Life plan" + (name ? " - " + esc(name) : "") + "</title><style>" +
+      "body{font:16px/1.5 Georgia,'Source Serif 4',serif;color:#1c2321;background:#f4f6f3;max-width:46rem;margin:2rem auto;padding:0 1.2rem}" +
+      "h1{font-size:1.9rem;margin:0}h2{font-size:1.25rem;border-bottom:2px solid #2f5a86;padding-bottom:.2rem;margin:2rem 0 .8rem}" +
       "h3{font-size:1rem;margin:.9rem 0 .2rem}.hint{margin:0 0 .3rem;font-style:italic;color:#6b635b;font-size:.9rem}" +
-      ".ans{white-space:normal;border-left:3px solid #a8261b;padding:.2rem .7rem;background:rgba(255,255,255,.5)}" +
+      ".ans{white-space:normal;border-left:3px solid #2f5a86;padding:.2rem .7rem;background:rgba(255,255,255,.5)}" +
       ".line{border-bottom:1px solid #b9b0a2;height:1.6rem}.checks{list-style:none;padding:0}.checks li{margin:.25rem 0}" +
       "table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border:1px solid #b9b0a2;padding:.35rem .45rem;text-align:left;vertical-align:top}" +
       ".meta{color:#6b635b;font-style:italic}.note{background:#fff;border:1px solid #d8cfc1;padding:.6rem .8rem;border-radius:6px;font-size:.9rem}" +
       "@media print{body{background:#fff;margin:0}.note{display:none}section{break-inside:auto}h2{break-after:avoid}}</style></head><body>" +
-      "<h1>Star Raft plan" + (name ? " for " + esc(name) : "") + "</h1>" +
+      "<h1>Good Life plan" + (name ? " for " + esc(name) : "") + "</h1>" +
       '<p class="meta">Saved ' + esc(today()) + " · " + done + " of " + total + " checklist items done</p>" +
-      '<p class="note">To bring this plan back into the website, go to any page on the Star Raft site, open the More menu, choose <strong>Open a saved plan</strong>, and pick this file. It carries everything that was filled in.</p>' +
+      '<p class="note">To bring this plan back into the website, go to any page on the Good Life Circles site, open the More menu, choose <strong>Open a saved plan</strong>, and pick this file. It carries everything that was filled in.</p>' +
       body +
-      '<p class="meta">The Star Raft is the work of David Wetherow. Shared under CC BY-NC-SA 4.0.</p>' +
+      '<p class="meta">Good Life Circles is a method by David Wetherow, from the Star Raft Project. Shared under CC BY-NC-SA 4.0.</p>' +
       '<script type="application/json" id="star-raft-data">' + json + "</script></body></html>";
   }
 
@@ -101,7 +101,7 @@
       var blob = new Blob([render(data, d)], { type: "text/html" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "star-raft-plan" + (nm ? "-" + nm : "") + "-" + new Date().toISOString().slice(0, 10) + ".html";
+      a.download = "good-life-plan" + (nm ? "-" + nm : "") + "-" + new Date().toISOString().slice(0, 10) + ".html";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
       say("Downloaded. Keep this file somewhere safe, and bring it to your next meeting.");
@@ -119,7 +119,7 @@
     var rd = new FileReader();
     rd.onload = function () {
       try { pending = parse(rd.result); }
-      catch (e) { say("That file isn't a Star Raft plan."); return; }
+      catch (e) { say("That file isn't a Good Life plan."); return; }
       var when = pending.saved ? new Date(pending.saved).toLocaleDateString() : "an earlier date";
       say("This will replace the plan saved in this browser with “" + file.name + "” (saved " + when + "). ", true);
     };

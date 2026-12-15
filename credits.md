@@ -13,7 +13,7 @@ The pages, drawings, card deck text, worksheets, agendas and checklists on this 
 
 The licence covers this site’s own work. The works of the teachers, authors and organizations named on this site, and the fonts, keep their own terms.
 
-Copyright protects the way something is expressed, not the idea or method behind it. The Star Raft method is freely shared, and meant to be paid forward.
+Copyright protects the way something is expressed, not the idea or method behind it. The Good Life Circles method is freely shared, and meant to be paid forward.
 
 ## Type
 

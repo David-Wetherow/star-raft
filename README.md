@@ -1,6 +1,6 @@
-# The Star Raft website
+# Good Life Circles website
 
-A simple static site for David Wetherow's Star Raft Project, published with GitHub Pages.
+A simple static site for Good Life Circles, David Wetherow's method, from the Star Raft Project, published with GitHub Pages.
 
 ## Editing
 

@@ -4,7 +4,7 @@ title: About David Wetherow
 crumb: About David
 permalink: /about-david/
 mark: person
-short: the person behind the Star Raft
+short: the person behind Good Life Circles
 stones:
   - title: The work
     href: "#work"
@@ -26,11 +26,11 @@ stones:
     href: "#contact"
     mark: lantern
 ---
-I've spent my working life on one question: how do we make sure that people who live with disabilities are surrounded by people who know them, love them, and will stand with them over the long haul? The Star Raft is what that question has taught me so far. My wife Faye and I did most of this work together.
+I've spent my working life on one question: how do we make sure that people who live with disabilities are surrounded by people who know them, love them, and will stand with them over the long haul? Good Life Circles is what that question has taught me so far. My wife Faye and I did most of this work together.
 
 <figure class="david-drawing">
   <img src="{{ '/assets/img/david-key-lies-in-the-circle.jpg' | relative_url }}" alt="David's hand-drawn graphic: a circle of little marker figures holding hands, beside the words 'When communication is a challenge, the key lies in the circle: a creative assembly of people who know you and love you, and have been listening to you for some time.'" width="1400" height="622" loading="lazy">
-  <figcaption>One of my graphics, from the Star Raft slideshow.</figcaption>
+  <figcaption>One of my graphics, from the 2026 slideshow.</figcaption>
 </figure>
 
 ## The work {#work}
