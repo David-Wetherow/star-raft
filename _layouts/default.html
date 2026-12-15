@@ -59,7 +59,7 @@
   </header>
   <main class="wrap">
   {%- if page.url == '/' %}
-    {% include listen.html %}
+    {% include listen.html corner=true %}
     {{ content }}
   {%- else -%}
     {%- capture body -%}{{ content }}{%- endcapture -%}

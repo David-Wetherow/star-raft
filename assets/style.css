@@ -1125,3 +1125,15 @@ html { overscroll-behavior-x: none; }
 html.glc-drop body::after { content: "Drop a saved plan here to open it"; position: fixed; inset: .6rem; z-index: 50; display: grid; place-items: center; border: 3px dashed var(--ink); border-radius: 1rem; background: rgba(244,241,234,.88); font: 400 1.6rem var(--hand); pointer-events: none; }
 .home-begin .begin-kept { flex-basis: 100%; margin: 0; font-size: .9rem; color: #7a4b00; }
 .home-begin button.linkish { border: 0; background: none; padding: 0; font: inherit; }
+
+/* on the landing page "Listen to this page" waits, small, in the top right corner, so the page can sit higher */
+main.wrap { position: relative; }
+.listen.listen-corner:not(.is-active) { position: absolute; top: .5rem; right: 0; margin: 0; padding: 0; z-index: 5; }
+.listen.listen-corner:not(.is-active) .listen-play { padding: .3rem .75rem; font-size: .85rem; }
+.listen.listen-corner:not(.is-active) .listen-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.listen.listen-corner:not(.is-active) .listen-play::after { content: "Listen"; }
+@media (max-width: 760px) {
+  .listen.listen-corner:not(.is-active) { top: .35rem; right: .1rem; }
+  .listen.listen-corner:not(.is-active) .listen-play { padding: .45rem; border-radius: 50%; }
+  .listen.listen-corner:not(.is-active) .listen-play::after { content: none; }
+}
