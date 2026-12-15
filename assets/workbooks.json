@@ -9,6 +9,7 @@ permalink: /assets/workbooks.json
   "site": {{ "/" | absolute_url | jsonify }},
   "roles": {{ site.data.roles | jsonify }},
   "plannerChecks": {{ site.data.planner_checks | jsonify }},
+  "journey": { "url": {{ '/journey/' | relative_url | jsonify }}, "groups": {{ site.data.questions.circle.groups | jsonify }} },
   "pages": [
     { "url": {{ person.url | relative_url | jsonify }}, "title": {{ person.workbook.title | jsonify }}, "workbook": {{ person.workbook | jsonify }} }
     {%- for p in steps %},

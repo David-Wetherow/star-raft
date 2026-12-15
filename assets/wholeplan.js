@@ -48,6 +48,26 @@
     if (/\?["”’]?$/.test(h) && !/^[“"]/.test(h)) return l + ": " + h;
     return l;
   }
+  // Each group of questions (the person at the center, the eight steps, each meeting, over the years) as one
+  // section of the plan. Answers are read from wherever they are kept: the planner, or a page's store.
+  function journeyPages(d, F, W, name) {
+    var base = d.base || "", url = d.journey.url, when = F["future.date"] ? nice(F["future.date"], "date") : "our waypoint";
+    function words(s) { return String(s || "").replace(/\{name\}/g, name || "the person").replace(/\{when\}/g, when); }
+    function value(q) { return q.plan ? F[q.plan] : (((W[q.wb ? base + q.wb : url] || {}).fields) || {})[q.k || q.id]; }
+    return d.journey.groups.map(function (g) {
+      var ans = [], open = [];
+      g.questions.forEach(function (q) {
+        var main = value(q), extras = (q.extra || []).filter(function (x) { return has(value(x)); });
+        var p = { label: words(q.ask), ask: words(q.ask) };
+        if (has(main)) ans.push({ p: p, sub: "", v: nice(String(main), q.input) });
+        extras.forEach(function (x) { ans.push({ p: { label: words(x.ask) }, sub: "", v: String(value(x)) }); });
+        if (!has(main) && !extras.length) open.push(p);
+      });
+      var tag = g.hub ? "Start" : g.side ? "" : "Step " + g.n;
+      return { pg: { url: url + "#q-" + g.questions[0].id, title: g.label, step: g.side ? null : g.n }, w: {}, ans: ans, open: open, done: [], todo: [],
+        tag: tag || "Then", state: !ans.length ? "open" : (!open.length ? "done" : "started") };
+    });
+  }
   function render(data, d) {
     var plan = data.plan || { fields: {}, members: [], checks: {} };
     var F = plan.fields || {}, W = data.workbooks || {};
@@ -70,6 +90,9 @@
       return { pg: pg, w: w, ans: ans, open: open, done: done, todo: todo, tag: tag,
         state: !ans.length && !done.length ? "open" : (!open.length && !todo.length ? "done" : "started") };
     });
+
+    // the one-question-at-a-time journey, in David's order, when this site has one
+    if (d.journey && d.journey.groups) pages = journeyPages(d, F, W, name);
 
     // where we are on the journey: the person at the center, then the eight steps
     var journey = pages.filter(function (x) { return x.tag; });
@@ -145,8 +168,7 @@
     // closing: when we meet next, and where we might pick up
     var nextOpen = journey.filter(function (x) { return x.state !== "done"; })[0];
     var close = '<section class="next"><h2>When we meet next</h2>';
-    var last = journey.filter(function (x) { return x.pg.step === 8; })[0];
-    var where = last && ((W[last.pg.url] || {}).fields || {}).where;
+    var where = ((W[(d.base || "") + "/plan/first-steps/"] || {}).fields || {}).where;
     close += has(F["steps.nextMeeting"]) ? "<p><strong>" + esc(nice(F["steps.nextMeeting"], "datetime-local")) + "</strong>" + (has(where) ? "<br>" + text(where) : "") + "</p>"
       : '<div class="open"><ul><li>When and where will we meet next, and who is hosting?<div class="room"></div></li></ul></div>';
     close += "<p>Start by celebrating what got done. Then check in on where we thought we’d be by now, and adjust our course." +
@@ -173,7 +195,7 @@
       ".room{display:block;height:3.2rem;background:repeating-linear-gradient(transparent 0 1.55rem,#c9c2b6 1.55rem 1.6rem)}}</style></head><body>" +
       "<h1>Good Life plan" + (name ? " for " + esc(name) : "") + "</h1>" +
       '<p class="meta">Where we are on ' + esc(today()) + "</p>" + head + intro +
-      '<p class="note">To bring this plan back into the website, go to any page on the Good Life Circles site, open the More menu, choose <strong>Open a saved plan</strong>, and pick this file. It carries everything that was filled in.</p>' +
+      '<p class="note">To bring this plan back into the website, open the Good Life Wayfinder, press <strong>Our plan</strong> (or open the More menu on any other page), choose <strong>Open a saved plan</strong>, and pick this file. It carries everything that was filled in.</p>' +
       body + close +
       '<p class="meta">Good Life Circles is a method by David Wetherow, from the Star Raft Project. Shared under CC BY-NC-SA 4.0.</p>' +
       '<script type="application/json" id="star-raft-data">' + json + "</script></body></html>";

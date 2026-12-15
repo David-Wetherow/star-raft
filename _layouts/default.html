@@ -70,6 +70,11 @@
     {%- assign nq = 0 -%}{%- for s in page.stones -%}{%- assign c0 = s.href | slice: 0 -%}{%- if c0 == "#" -%}{%- assign nq = nq | plus: 1 -%}{%- endif -%}{%- endfor -%}
     {%- assign pages_top = false -%}{%- if nq == 0 and page.workbook == nil -%}{%- assign pages_top = true -%}{%- endif -%}
     {%- assign is_person = false -%}{%- if page.url == "/roles/person-at-center/" -%}{%- assign is_person = true -%}{%- endif %}
+    {%- if page.step or is_person %}
+    {%- for g in site.data.questions.circle.groups %}{% if g.n == page.step and page.step or g.hub and is_person %}
+    <p class="to-wayfinder"><a href="{{ '/journey/' | relative_url }}#q-{{ g.questions[0].id }}">Answer this one question at a time, in the Wayfinder <span aria-hidden="true">&rarr;</span></a></p>
+    {%- endif %}{% endfor %}
+    {%- endif %}
     {% include stepnav.html where="top" %}
     <section class="page-hero{% if is_person %} is-person-hero{% endif %}{% if lead == '' %} no-lead{% endif %}">
       {%- assign illo = page.illo | default: page.mark -%}

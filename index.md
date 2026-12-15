@@ -1,10 +1,11 @@
 ---
 layout: default
-title: The circle
+title: The Good Life Wayfinder
 ---
 <div class="home-intro">
-  <h1>Good Life Circles</h1>
+  <h1>The Good Life Wayfinder</h1>
   <p class="lead">A good life, for any of us. Built one small step at a time, by a circle you choose.</p>
+  <p class="home-sub">Plan with <a href="{{ '/about/' | relative_url }}">Good Life Circles</a>, David Wetherow’s method, one question at a time. Start wherever you are: every answer builds your plan.</p>
 </div>
 
 <div class="raft-wrap">
@@ -21,20 +22,20 @@ title: The circle
     <circle class="thread" cx="50" cy="50" r="32"/>
     </g>
   </svg>
-  <a class="hub" href="{{ '/roles/person-at-center/' | relative_url }}">
+  <a class="hub" data-fly href="{{ '/journey/' | relative_url }}#q-name">
     <svg class="hub-art" viewBox="0 0 100 100" aria-hidden="true">
       <path class="tiny-star" d="M50 3.5l1.9 4.3 4.6.4-3.5 3 1.1 4.5-4.1-2.4-4 2.4 1-4.5-3.5-3 4.6-.5z"/>
       <g transform="translate(20 14) scale(2.5)" style="stroke-width:1.75"><path d="M14.9 5.4C16 3.5 14.6 1.4 12.3 1.4 10 1.4 8.7 3.2 9.2 5 9.7 6.6 11.6 7.2 13.1 6.4"/><path d="M3.8 8.2c1.5 3.3 4.6 4.7 8 4.5 3.2-.2 6-1.9 8-4.8"/><path d="M8.1 12.5c-.4 2.4-.5 4.9-.3 7.4.6.1 1 .1 1.3-.2l2.9-3 2.9 3c.3.3.8.3 1.3.2.2-2.6.1-5.2-.4-7.7"/></g>
     </svg>
     <span class="hub-title">The person at the center</span><span class="hub-sub">start here: gather your circle</span></a>
-  <a class="boat" style="--i:0" href="{{ '/plan/vision/' | relative_url }}">{% include mark.html name="sun" %}<span class="boat-no">1</span><span class="boat-title">The dream</span><span class="boat-sub">capture the vision</span></a>
-  <a class="boat" style="--i:1" href="{{ '/plan/waypoint/' | relative_url }}">{% include mark.html name="path" %}<span class="boat-no">2</span><span class="boat-title">A waypoint</span><span class="boat-sub">a positive, possible future</span></a>
-  <a class="boat" style="--i:2" href="{{ '/plan/now/' | relative_url }}">{% include mark.html name="stone" %}<span class="boat-no">3</span><span class="boat-title">Where we are now</span><span class="boat-sub">capture the now</span></a>
-  <a class="boat" style="--i:3" href="{{ '/plan/circle/' | relative_url }}">{% include mark.html name="people" %}<span class="boat-no">4</span><span class="boat-title">Who's with us</span><span class="boat-sub">the circle</span></a>
-  <a class="boat" style="--i:4" href="{{ '/plan/enroll/' | relative_url }}">{% include mark.html name="enroll" %}<span class="boat-no">5</span><span class="boat-title">Who to enroll</span><span class="boat-sub">where the gift is mirrored</span></a>
-  <a class="boat" style="--i:5" href="{{ '/plan/stronger/' | relative_url }}">{% include mark.html name="knot" %}<span class="boat-no">6</span><span class="boat-title">Getting stronger</span><span class="boat-sub">staying on track</span></a>
-  <a class="boat" style="--i:6" href="{{ '/plan/bold-step/' | relative_url }}">{% include mark.html name="foot" %}<span class="boat-no">7</span><span class="boat-title">A bold step</span><span class="boat-sub">and the next 30 days</span></a>
-  <a class="boat" style="--i:7" href="{{ '/plan/first-steps/' | relative_url }}">{% include mark.html name="lantern" %}<span class="boat-no">8</span><span class="boat-title">Each person’s step</span><span class="boat-sub">and the next meeting</span></a>
+  <a class="boat" style="--i:0" data-fly href="{{ '/journey/' | relative_url }}#q-dream">{% include mark.html name="sun" %}<span class="boat-no">1</span><span class="boat-title">The dream</span><span class="boat-sub">capture the vision</span></a>
+  <a class="boat" style="--i:1" data-fly href="{{ '/journey/' | relative_url }}#q-when">{% include mark.html name="path" %}<span class="boat-no">2</span><span class="boat-title">A waypoint</span><span class="boat-sub">a positive, possible future</span></a>
+  <a class="boat" style="--i:2" data-fly href="{{ '/journey/' | relative_url }}#q-now">{% include mark.html name="stone" %}<span class="boat-no">3</span><span class="boat-title">Where we are now</span><span class="boat-sub">capture the now</span></a>
+  <a class="boat" style="--i:3" data-fly href="{{ '/journey/' | relative_url }}#q-who">{% include mark.html name="people" %}<span class="boat-no">4</span><span class="boat-title">Who's with us</span><span class="boat-sub">the circle</span></a>
+  <a class="boat" style="--i:4" data-fly href="{{ '/journey/' | relative_url }}#q-mirror">{% include mark.html name="enroll" %}<span class="boat-no">5</span><span class="boat-title">Who to enroll</span><span class="boat-sub">where the gift is mirrored</span></a>
+  <a class="boat" style="--i:5" data-fly href="{{ '/journey/' | relative_url }}#q-stronger">{% include mark.html name="knot" %}<span class="boat-no">6</span><span class="boat-title">Getting stronger</span><span class="boat-sub">staying on track</span></a>
+  <a class="boat" style="--i:6" data-fly href="{{ '/journey/' | relative_url }}#q-bold">{% include mark.html name="foot" %}<span class="boat-no">7</span><span class="boat-title">A bold step</span><span class="boat-sub">and the next 30 days</span></a>
+  <a class="boat" style="--i:7" data-fly href="{{ '/journey/' | relative_url }}#q-mystep">{% include mark.html name="lantern" %}<span class="boat-no">8</span><span class="boat-title">Each person’s step</span><span class="boat-sub">and the next meeting</span></a>
 </nav>
 <nav class="side side-right" aria-label="Learning and roots">
   <a class="tab" href="{{ '/card-deck/' | relative_url }}">{% include mark.html name="cards" %}<span>Card deck</span></a>
@@ -43,6 +44,19 @@ title: The circle
   <a class="tab" href="{{ '/stories/' | relative_url }}">{% include mark.html name="feather" %}<span>Stories</span></a>
 </nav>
 </div>
+<div class="raft-more">
+  <a class="tab-boat" data-fly href="{{ '/journey/' | relative_url }}#q-arrive"><span class="boat-no">↻</span><span>Each time we meet</span></a>
+  <a class="tab-boat" data-fly href="{{ '/journey/' | relative_url }}#q-grown"><span class="boat-no">∞</span><span>Over the years</span></a>
+</div>
+<section class="tracks" aria-labelledby="tracks-head">
+  <h2 id="tracks-head">Other ways in</h2>
+  <p class="tracks-lead">The same method, for the other people who carry it. Each will work like the circle's plan: one question at a time, ending in a plan of its own. David is still building these.</p>
+  <div class="tracks-list">
+  {%- for t in site.data.tracks %}{% unless t.live %}
+    <a class="track" href="{{ t.url | relative_url }}">{% include mark.html name=t.mark %}<span class="track-t">{{ t.title }}</span><span class="track-s">{{ t.sub }}</span><span class="track-soon">coming later</span></a>
+  {%- endunless %}{% endfor %}
+  </div>
+</section>
 
 <script>
   // The steps gather round in order: on the first visit in a session, or whenever someone presses the person.
@@ -50,6 +64,7 @@ title: The circle
     try { if (sessionStorage.getItem('sr-rafted')) return; sessionStorage.setItem('sr-rafted', '1'); } catch (e) {}
     w.classList.add('animate'); r.classList.add('animate'); })();
 </script>
+<script src="{{ '/assets/raftfly.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <div class="home-whole">
   <p class="home-whole-warn"><strong>This site doesn’t keep your plan for you.</strong> Nothing you type is sent anywhere. <strong>Download the plan at the end of every planning session</strong>, and open it again at the next one.</p>
   <div class="home-whole-btns">

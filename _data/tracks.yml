@@ -1,0 +1,39 @@
+# The planning tracks. Each live track has its own question set in _data/questions/<id>.yml
+# and its own page (layout: deck, track: <id>). The circle track is the method itself, at the center.
+# Each track is for a different player (circle members, organizations, trainers, evaluators).
+# The others are places David can build out later, following the same pattern:
+# one question per page, the plan building as you go, and a report at the end.
+- id: circle
+  title: Planning a good life
+  sub: a circle around one person
+  url: /journey/
+  live: true
+- id: organization
+  title: Bringing the method into an organization
+  sub: for organizational leads
+  url: /journey/organization/
+  report: an organization's plan for bringing in Good Life Circles
+  mark: house
+- id: training
+  title: Planning a training
+  sub: for anyone teaching the method
+  url: /journey/training/
+  report: a training plan
+  mark: book
+- id: trainers
+  title: Training the trainers
+  sub: passing the method on
+  url: /journey/trainers/
+  report: a train-the-trainer plan
+  mark: people
+- id: evaluation
+  title: Evaluating how it's going
+  sub: for evaluators, and circles looking back
+  url: /journey/evaluation/
+  report: an evaluation, with the measures David chooses
+  mark: ring
+  parts:
+  - title: Evaluating one circle
+    sub: how is this circle doing, for the person at the center?
+  - title: Evaluating the method
+    sub: how do we know that what we're doing works?

@@ -1,0 +1,506 @@
+# The circle track: David's method as one question per page, in his order.
+# Each group is one boat on the rail. Each question is one screen.
+#
+# Question fields:
+#   id      unique, used in the address (/journey/#q-<id>)
+#   ask     the question. {name} becomes the person's name, {when} the waypoint date.
+#   why     one or two sentences, in David's voice
+#   input   text (default) | line | date | datetime-local
+#   ph      placeholder in the box
+#   plan    where the answer lives in the planner (shared with /planner/), e.g. person.dream
+#   wb, k   or: the page store and key it lives under (kept from the old step pages, so saved plans still open)
+#           neither given: saved under this track's own page, keyed by id
+#   carry   ids of earlier answers shown as small reminders above the box
+#   ways    other ways to ask (a list)
+#   stuck   coaching for "We're stuck" (Markdown)
+#   coach   more coaching buttons for this question: a list of { label, say } (Markdown in say)
+#           ways shows as "Not sure how to ask", stuck as "We're stuck"
+#   david   a story or saying from David (Markdown); left out until David gives one
+#   more    where this fits, with links (Markdown)
+#   extra   small boxes inside "More to write down", same storage fields as a question
+
+groups:
+- id: gather
+  hub: true
+  label: Gather your circle
+  kicker: Gather your circle
+  questions:
+  - id: name
+    ask: Who is at the center of this circle?
+    why: A circle gathers around one person. Everything we write from here on is about them, and for them.
+    input: line
+    ph: Their name, the way they like to be called
+    plan: person.name
+    ways:
+    - What do they like to be called?
+    - Whose good life are we planning for?
+    coach:
+    - label: They aren't here with us
+      say: >-
+        That's all right for now. But nothing about them without them: plan to sit with them,
+        in the way that suits them, before the circle meets, and check everything here with them.
+    - label: We're not sure whose circle it is
+      say: >-
+        Sometimes a whole family needs support. Still, a circle gathers around one person at a time.
+        Others can take a turn at the center later on.
+    more: >-
+      It's the *person's* circle. Circle members are chosen by the person at the center.
+      [The role of the person at the center](/roles/person-at-center/)
+  - id: gifts
+    ask: What do people love and admire about {name}?
+    why: Before we talk about anything else, we talk about what's good. Gifts are where the whole plan finds its footing.
+    ph: "“She notices when someone’s left out.” “He makes everyone laugh at breakfast.”"
+    plan: person.gifts
+    carry: [name]
+    ways:
+    - What does {name} bring into a room?
+    - When are people glad {name} is there?
+    - What would we miss if {name} weren't around?
+    - What do the people who love {name} brag about?
+    coach:
+    - label: People keep listing problems
+      say: >-
+        That's normal. Thank them, set it aside for *What's in the way?*, and come back:
+        *"And what do you admire?"*
+    - label: It's coming out thin
+      say: >-
+        Ask the person who has known {name} longest to go first. Differences are gifts too: the things
+        that are unusual about {name} may be exactly what someone else needs.
+    - label: "It’s awkward for {name} to hear it"
+      say: >-
+        Ask {name} first what they're proud of. Or let them step out for a few minutes and hear the list
+        read back when they return. Write it the way they'd be glad to hear it.
+    more: >-
+      From the card deck: **Identify and mobilize each person's gifts and capacities.**
+      [The card deck](/card-deck/)
+  - id: to
+    ask: What is important TO {name}?
+    why: The things that make a day a good day, in their eyes.
+    wb: /roles/person-at-center/
+    k: to
+    carry: [name]
+    ways:
+    - What makes a good day for {name}?
+    - What would {name} never want to give up?
+    - Who and what does {name} look forward to?
+    stuck: If people answer with what's good *for* {name}, write it down on the next page. This one is in {name}'s own terms.
+  - id: for
+    ask: What is important FOR {name}?
+    why: Health, safety and the supports that matter. We hold these with equal value to what's important to them, never more.
+    wb: /roles/person-at-center/
+    k: for
+    carry: [name]
+    ways:
+    - What do the people who care about {name} worry about?
+    - What has to be in place for {name} to be well?
+    stuck: >-
+      If this list starts to crowd out the last one, stop and read the last one aloud again.
+      Equal value means both lists shape the plan.
+  - id: voice
+    ask: How does {name} tell us yes, no, and “I’m not finished”?
+    why: All behaviour is communication. When words are hard, we slow down and lean on the people who know them best.
+    wb: /roles/person-at-center/
+    k: voice
+    carry: [name]
+    ways:
+    - Words, signs, looks, devices? Who understands {name} best?
+    - How do we know {name} is happy? Unhappy? Done?
+    stuck: Ask the people who know {name} best to show, not just tell. Write down the signs they notice.
+  - id: people
+    ask: Who is already in {name}’s life, and whom do they trust?
+    why: Open the door and see all the people. Start with the ones who already know and trust them.
+    wb: /roles/person-at-center/
+    k: people
+    carry: [name]
+    ways:
+    - Family, friends, neighbours, people from work, school or worship?
+    - Who has {name} known the longest?
+    - Who makes {name} smile when they come through the door?
+    stuck: If the list is short, that's exactly why we're here. Write the few names there are, and keep going.
+  - id: first
+    ask: Who is one person we could invite first?
+    why: Begin by inviting one person to help you build the circle. As soon as the first person joins, everything changes.
+    carry: [people]
+    ways:
+    - Who already knows and trusts {name}, and is known and trusted by them?
+    - Who would {name} most like to have here?
+    coach:
+    - label: We feel shy asking
+      say: >-
+        Most people are glad to be asked. Make the first question modest:
+        *"Come, have coffee, and help us think about this for a while."*
+    stuck: >-
+      Don't wait for the perfect person. Start with people whom you already know and trust:
+      an extended family member, a friend, a neighbour, someone from work.
+  - id: invite
+    ask: What will we say when we ask them?
+    why: "Make the first question modest: “Come, have coffee, and help us think about this for a while.”"
+    carry: [first]
+    ways:
+    - "“I'm inviting you because…”"
+    - What does this person love that {name} loves too?
+    coach:
+    - label: We're afraid they'll say no
+      say: >-
+        Then we thank them, and ask someone else. A no today can be a yes later. Asking for coffee
+        is a small enough ask that it rarely does harm.
+    stuck: >-
+      Introduce {name} through their gifts and shared interests, not their needs. And be clear about what
+      we're asking. Coffee and an hour is plenty for a first ask.
+    more: "[Sharing the roles](/roles/sharing/)"
+  - id: agree
+    ask: What agreements will we keep with each other?
+    why: These are the agreements every circle carries. Talk them through, and add your own.
+    ph: In our own words…
+    ways:
+    - Circle members are chosen by the person at the center.
+    - Conversations at the speed of trust.
+    - Respect confidentiality. What's learned here leaves here.
+    - Work to ensure continuity.
+    - Work towards shared understanding and consent.
+    stuck: >-
+      Consensus is what I agree with. Consent is what I can live with. Most circles run on consent.
+    more: "[Core agreements and understandings](/agreements/)"
+  - id: safe
+    ask: What ‘major safeties’ do we need to agree on?
+    why: We name the hazards in what we're doing together, and make agreements we can keep.
+    wb: /agreements/safety/
+    k: major
+    carry: [name]
+    extra:
+    - { id: boundaries, ask: "What boundaries has {name} set?", wb: /agreements/safety/, k: boundaries }
+    - { id: safetylead, ask: "Who is our safety lead, and who backs them up?", wb: /agreements/safety/, k: who }
+    - { id: safetyreview, ask: "When will we look at these agreements again?", wb: /agreements/safety/, k: review }
+    stuck: >-
+      This is about safety *in what we do together*, not keeping {name} safe in general. That belongs
+      with what's important FOR them. {name} may set a boundary on what we do, the way a pilot can
+      cancel a flight.
+    more: "[Safety planning](/agreements/safety/)"
+
+- id: s1
+  n: 1
+  label: The dream
+  kicker: Set a good direction · step 1 of 8
+  questions:
+  - id: dream
+    ask: What would {name} be doing if they won the lottery?
+    why: We listen first, as closely as we possibly can, to the hopes and dreams of the person at the center.
+    plan: person.dream
+    carry: [name, gifts]
+    ph: In their words, or in the way they tell us
+    ways:
+    - What does {name} hope for?
+    - If anything were possible, what would a great life look like?
+    stuck: >-
+      Let {name} go first, and give it time. Be sure they're finished speaking before anyone else adds a word.
+    coach:
+    - label: We feel shy dreaming out loud
+      say: >-
+        Start small and light: *"What would you be doing if you won the lottery?"* Laughter is fine.
+        Someone in the circle can share a dream of their own first.
+    - label: The dream sounds impossible
+      say: >-
+        Write it down anyway, just as it was said. The next question is where we look inside it.
+  - id: inside
+    ask: What’s inside that dream?
+    why: >-
+      Look inside the dream. A dream that sounds out of reach usually carries something real:
+      to be known, to belong, to contribute, to be good at something in front of other people.
+    carry: [dream]
+    ways:
+    - What would {name} get from that, that matters most?
+    - Who would {name} be with? What would they be doing for others?
+    stuck: >-
+      If someone says "that's not realistic", thank them, and ask what *part* of it could be real.
+      A PATH isn't a promise: keep the dream broad, and be clear about what we commit to.
+  - id: others
+    ask: Which dreams that others hold does {name} want on the PATH?
+    why: >-
+      It's legitimate for people to carry dreams for each other. But the person has the right to say,
+      “I don't want that on my PATH.” And “no” doesn't mean *try to convince me*.
+    wb: /plan/vision/
+    k: others
+    carry: [dream]
+    ph: Only the ones {name} has said yes to
+    ways:
+    - What do family and friends hope for {name}?
+    - Which of these does {name} want to keep?
+    coach:
+    - label: Someone keeps pushing their own dream
+      say: >-
+        Thank them, and turn back to {name}: *"Do you want that on your PATH?"* If the answer is no,
+        it stays off, and no doesn't mean *try to convince me*.
+  - id: heard
+    ask: How will we know we’ve really heard {name}?
+    why: Trusted communication partners, the time it takes, and being sure the person is finished speaking.
+    wb: /plan/vision/
+    k: listening
+    carry: [voice]
+
+- id: s2
+  n: 2
+  label: A waypoint
+  kicker: Set a good direction · step 2 of 8
+  questions:
+  - id: when
+    ask: When is our waypoint?
+    why: A year is often about right. Far enough ahead to make some real progress, near enough to see it from here.
+    input: date
+    plan: future.date
+  - id: waypoint
+    ask: It’s {when}. That’s great! How did that happen?
+    why: >-
+      Picture the waypoint as if it has already happened, and tell it in the past tense.
+      It's easier to say *how we got there* than *how we will get there*.
+    plan: future.picture
+    carry: [name, when, inside]
+    ph: "“By {when}, {name} was…”"
+    extra:
+    - { id: whohelped, ask: "Who helped?" }
+    - { id: madepossible, ask: "What made that possible?" }
+    coach:
+    - label: We keep talking in the future tense
+      say: >-
+        Turn it round gently: *"Say it as if it's already happened. ‘By {when}, {name} had…’"*
+        Write the first sentence yourself if it helps everyone start.
+    - label: It's too big to be possible
+      say: Look back inside the dream and pick one piece of it that could really happen by {when}.
+    - label: It's too small to be exciting
+      say: "Ask: *\"And what would make that a great year?\"*"
+    - label: Not sure how to ask
+      say: "*\"That's great! How did that happen?\" \"Who helped?\" \"What made that possible?\"*"
+  - id: possible
+    ask: Is it positive, and is it possible?
+    why: This isn't the whole dream. It's a waypoint on the way. Would {name} be glad to arrive here?
+    wb: /plan/waypoint/
+    k: possible
+    carry: [waypoint]
+    ways:
+    - Can everyone in the room say yes to both?
+    - What would make it more positive? More possible?
+
+- id: s3
+  n: 3
+  label: Where we are now
+  kicker: Set a good direction · step 3 of 8
+  questions:
+  - id: now
+    ask: What’s happening now, really?
+    why: An honest snapshot of today. Say it plainly, the way you'd say it to a friend.
+    plan: now.snapshot
+    carry: [waypoint]
+    ways:
+    - How do {name}'s days go? Where do they live? Who do they see?
+  - id: helping
+    ask: What’s helping us?
+    why: The forces that drive us towards the waypoint. Opportunities and resources that might already be here.
+    plan: now.helping
+    carry: [waypoint]
+  - id: inway
+    ask: What’s in the way?
+    why: The forces that hold us back. Be honest, and be kind.
+    plan: now.inway
+    carry: [waypoint]
+    extra:
+    - { id: hazards, ask: "Hazards we can see up ahead, that we'll want agreements about", wb: /agreements/safety/, k: hazards }
+    coach:
+    - label: It's getting heavy
+      say: >-
+        Pause, and read the gifts and the waypoint aloud again. Then come back. Name the hard things
+        plainly, and kindly, so we can plan around them.
+    - label: We don't agree on what's in the way
+      say: Write down both views. We're looking for what's true enough to plan from, not one right answer.
+
+- id: s4
+  n: 4
+  label: Who’s with us
+  kicker: Set a good direction · step 4 of 8
+  questions:
+  - id: who
+    ask: Who is in here with us?
+    why: Open the door and see all the people. As soon as the first person joins, it's a circle.
+    wb: /plan/circle/
+    k: who
+    more: "You can also write each person and their role into [the planner](/planner/)."
+  - id: bring
+    ask: What does each of us bring?
+    why: Gifts, skills, interests, connections, time. Everybody brings something, and nobody has to bring everything.
+    wb: /plan/circle/
+    k: carry
+    carry: [who]
+  - id: standing
+    ask: Where does each of us have standing?
+    why: Where are we known, trusted and listened to? That's where doors open.
+    wb: /plan/circle/
+    k: anchored
+    carry: [who]
+
+- id: s5
+  n: 5
+  label: Who to enroll
+  kicker: Set a good direction · step 5 of 8
+  questions:
+  - id: mirror
+    ask: Where in our community is {name}’s gift mirrored?
+    why: "The places where our interests intersect are particularly powerful connectors. Start in the neighbourhood, within walking distance."
+    plan: grow.mirrored
+    carry: [gifts, dream]
+    ways:
+    - Where do people gather who love what {name} loves?
+    - Where did you meet your best friend? Where did you meet someone who opened doors for you?
+  - id: enroll
+    ask: Whom do we need to enroll, and what will we ask them?
+    why: Look for someone who already has standing in that place. Be clear about what we're asking them to do.
+    plan: grow.enroll
+    carry: [mirror, standing]
+    stuck: Introduce {name} in terms of their gifts, contributions and shared interests, not their needs.
+    coach:
+    - label: We don't know anyone there
+      say: Ask around the circle who has standing nearby. Start with one place, within walking distance if you can.
+
+- id: s6
+  n: 6
+  label: Getting stronger
+  kicker: Set a good direction · step 6 of 8
+  questions:
+  - id: stronger
+    ask: What do we need to do to get stronger?
+    why: To stay on track, and keep everyone feeling safe, loved, loving and engaged.
+    plan: grow.stronger
+    ways:
+    - What would we need to learn together?
+    - What would help us keep going when it gets hard?
+  - id: hands
+    ask: Who else could share the load, and which roles will we take turns with?
+    why: More hands, so nobody has to be the hero.
+    wb: /plan/stronger/
+    k: hands
+    more: "[Roles](/roles/)"
+
+- id: s7
+  n: 7
+  label: A bold step
+  kicker: Set a good direction · step 7 of 8
+  questions:
+  - id: bold
+    ask: What’s one bold step?
+    why: At least one. Something that would make a real difference, even if it feels a bit daring.
+    plan: steps.bold
+    carry: [waypoint]
+    coach:
+    - label: We feel shy about being bold
+      say: Bold doesn't have to be big. It's the step that would make a real difference, even if it feels a bit daring.
+  - id: days30
+    ask: What can we really get done in the next 30 days?
+    why: Small steps, done, are worth more than big plans, waiting. Don't start anything we can't support.
+    plan: steps.days30
+    carry: [bold]
+
+- id: s8
+  n: 8
+  label: Each person’s step
+  kicker: Set a good direction · step 8 of 8
+  questions:
+  - id: mystep
+    ask: What is your own first step?
+    why: Each person declares their own first step, out loud, to the circle. Small is fine. Said out loud, it's a promise to each other.
+    wb: /plan/first-steps/
+    k: each
+    ph: Each name, and what they'll do
+    carry: [days30]
+  - id: next
+    ask: When do we meet next?
+    why: Set the date before anyone leaves the room. Meet at least once a month, and keep the work going in between.
+    input: datetime-local
+    plan: steps.nextMeeting
+    extra:
+    - { id: where, ask: "Where, and who's hosting?", wb: /plan/first-steps/, k: where }
+  - id: celebrate
+    ask: What will we celebrate first, next time?
+    why: Next time we start with what got done.
+    wb: /plan/first-steps/
+    k: celebrate
+
+- id: helm
+  n: "↻"
+  side: true
+  label: Each time we meet
+  kicker: Each time we meet
+  questions:
+  - id: arrive
+    ask: How is everyone arriving today?
+    why: Welcome, and check in. A minute each.
+  - id: whyhere
+    ask: Why are we here?
+    why: Remember, and celebrate, why this circle exists.
+    carry: [name, dream]
+  - id: done
+    ask: What’s on our Done list?
+    why: Celebrate what's been done before we look at what hasn't.
+    carry: [days30, mystep]
+  - id: nav
+    ask: Where did we think we’d be by now, and where are we?
+    why: Remember where we started, and where we thought we'd be. Then see where we really are, and adjust our course.
+    carry: [waypoint, days30]
+    more: "Then walk through the steps again, from *Where we are now* to *Each person's step*."
+  - id: safety
+    ask: How have we kept our safety agreements?
+    why: We ask this at every meeting.
+    carry: [safe]
+  - id: fourplus
+    ask: Based on what we know, what should we do next?
+    why: Four questions first, then this one.
+    extra:
+    - { id: tried, ask: "What have we tried?" }
+    - { id: learned, ask: "What have we learned?" }
+    - { id: pleased, ask: "What are we pleased about?" }
+    - { id: concerned, ask: "What are we concerned about?" }
+  - id: roles
+    ask: Who will take which role until next time?
+    why: Roles are shared, and we take turns.
+    wb: /roles/
+    k: roles
+    extra:
+    - { id: rotate, ask: "When will we swap roles next?", wb: /roles/, k: rotate }
+    more: "[Roles](/roles/)"
+  - id: learn
+    ask: What will we learn together this time?
+    why: Spend some time learning in each meeting. A card from the deck is a fine place to start.
+    wb: /plan/stronger/
+    k: learn
+    more: "[The card deck](/card-deck/)"
+
+- id: course
+  n: "∞"
+  side: true
+  label: Over the years
+  kicker: Over the years
+  questions:
+  - id: grown
+    ask: How has what we know about {name} grown?
+    why: What has become more certain about the future, and what less?
+  - id: wrong
+    ask: What have we been wrong in believing about {name}?
+    why: An honest circle revises its assumptions about the person's preferences, interests and abilities.
+  - id: shared
+    ask: How have we shared {name}’s life outside our meetings?
+    why: The circle isn't the meetings. It's the life in between.
+  - id: invite2
+    ask: Who has joined, and whom should we invite next?
+    why: Remember, diversity works. Include young people. It will change their lives.
+  - id: carry
+    ask: If one of us stepped back, who would carry on?
+    why: Work to ensure continuity. This is what “who will be there?” comes down to.
+    wb: /plan/stronger/
+    k: connected
+  - id: hard
+    ask: What’s hard right now, and what would help?
+    why: The circle finds its greatest strength when things are at their most turbulent.
+    stuck: Keep everyone feeling safe, loved, loving and engaged. Offer hospitality. Meet anyway.
+    coach:
+    - label: Someone is stepping back
+      say: Thank them for what they've given. Ask who will carry on what they carried, and keep the door open.
+  - id: consent
+    ask: Where do we disagree, and what would move us toward consent?
+    why: Work towards shared understanding and consent, especially in times of disagreement, confusion and disappointment.
+    stuck: Consensus is what I agree with. Consent is what I can live with.

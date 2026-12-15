@@ -84,7 +84,7 @@
       var saved = ns.notes[id] && ns.notes[id].text || "";
       if (saved.trim()) d.open = true;
       var q = heading ? "What from \u201c" + heading + "\u201d do we want to carry into our plan?" : "What from this page do we want to carry into our plan?";
-      d.innerHTML = '<summary class="no-read"><span aria-hidden="true">\u270E</span> Notes for our plan</summary><label><span class="pn-q"></span><textarea rows="3"></textarea></label>';
+      d.innerHTML = '<summary class="no-read"><span aria-hidden="true">\u270E</span> What do we want to remember from this?</summary><label><span class="pn-q"></span><textarea rows="3"></textarea></label>';
       d.querySelector(".pn-q").textContent = q;
       var t = d.querySelector("textarea");
       t.value = saved;

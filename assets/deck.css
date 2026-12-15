@@ -1,0 +1,163 @@
+/* A planning track: one question per screen, with a rail of boats down the left. */
+:root {
+  --dk-bar: 58px; --dk-rail: 244px;
+  --dk-hull: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M3 20C3 9 16 3.5 52 3.5 80 3.5 104 9 117 20 104 31 80 36.5 52 36.5 16 36.5 3 31 3 20Z' fill='%23fbfcfa' stroke='%231c2321' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --dk-hull-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M3 20C3 9 16 3.5 52 3.5 80 3.5 104 9 117 20 104 31 80 36.5 52 36.5 16 36.5 3 31 3 20Z' fill='%231c2321' stroke='%231c2321' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+body.deck-page { height: 100vh; height: 100dvh; overflow: hidden; margin: 0; }
+
+/* The bar: Home, Back, Go elsewhere, where you are, Our plan */
+.dk-bar { position: fixed; top: 0; left: 0; right: 0; height: var(--dk-bar); z-index: 10; display: flex; align-items: center; gap: .45rem;
+  padding: 0 .8rem; background: rgba(244,246,243,.96); border-bottom: 1px solid var(--line); }
+.dk-pill { display: inline-flex; align-items: center; gap: .35rem; min-height: 40px; padding: .3rem .85rem; border: 1.5px solid var(--ink);
+  border-radius: 999px; background: rgba(255,255,255,.55); color: var(--ink); font: 600 .9rem/1.2 var(--serif-head); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.dk-pill:hover { background: var(--paper-2); color: var(--ink); }
+.dk-pill svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.dk-pill .dot { fill: var(--red); stroke: none; }
+.dk-where { flex: 1; margin: 0; text-align: center; font-size: .88rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dk-where b { color: var(--ink); font-weight: 600; }
+.dk-plan { background: var(--ink); color: var(--paper); }
+.dk-plan:hover { background: var(--ink-soft); color: var(--paper); }
+.dk-count { background: var(--red); color: #fff; border-radius: 999px; padding: 0 .45rem; font-size: .8rem; }
+
+/* Rail and deck */
+.dk-app { position: fixed; top: var(--dk-bar); left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: var(--dk-rail) minmax(0, 1fr); }
+nav.dk-rail { display: flex; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 5px; padding: .7rem .5rem .7rem .7rem; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  border-right: 1px solid var(--line); background: linear-gradient(90deg, #eef2ef, transparent); font: inherit; }
+.dk-hint { font-size: .72rem; line-height: 1.25; color: var(--muted); margin: 0 0 .25rem .2rem; }
+nav.dk-rail a.dk-boat { display: flex; align-items: center; gap: .45rem; height: 34px; padding: 0 1rem 0 .35rem; border: 0; color: var(--ink); text-decoration: none;
+  background: var(--dk-hull) center / 100% 100% no-repeat; font: 600 .82rem/1.1 var(--serif-head); transition: background-color .25s, color .25s; }
+.dk-boat .no { flex: none; width: 23px; height: 23px; border-radius: 50%; border: 1.3px solid var(--ink); display: grid; place-items: center;
+  background: var(--paper); color: var(--ink); font: 700 .72rem/1 var(--serif-body); }
+.dk-boat .lb { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+nav.dk-rail a.dk-boat.dk-hub { background: none; border: 1.6px solid var(--red); border-radius: 999px; }
+.dk-boat.dk-hub .no { border-color: var(--red); }
+.pf { width: 17px; height: 17px; fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+nav.dk-rail .dk-g.on a.dk-boat { background-image: var(--dk-hull-on); color: var(--paper); }
+nav.dk-rail .dk-g.on a.dk-boat.dk-hub { background: var(--red); color: #fff; }
+.dk-g.done .dk-boat .no { background: var(--ink); color: var(--paper); }
+.dk-subs { list-style: none; margin: 1px 0 3px 1.15rem; padding: 0 0 0 .55rem; border-left: 1.5px dashed var(--granite); display: none; }
+.dk-g.on .dk-subs { display: block; }
+.dk-subs li { display: flex; gap: .4rem; align-items: baseline; margin: 0; padding: 2px 0; font-size: .76rem; line-height: 1.25; color: var(--muted); cursor: pointer; }
+.dk-subs li::marker { content: ""; }
+.dk-subs li i, .dk-list i { flex: none; width: 8px; height: 8px; border-radius: 50%; border: 1.3px solid var(--ink); transform: translateY(1px); }
+.dk-subs li.filled i, .dk-list i.filled { background: var(--ink); }
+.dk-subs li.here { color: var(--ink); font-weight: 600; }
+.dk-subs li.here i { width: 10px; height: 10px; background: var(--red); border-color: var(--red); }
+.dk-bubble { position: fixed; z-index: 20; left: calc(var(--dk-rail) + 8px); max-width: min(70vw, 420px); padding: .4rem .75rem; border-radius: 10px;
+  background: var(--ink); color: var(--paper); font-size: .9rem; line-height: 1.3; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.dk-bubble.show { opacity: 1; }
+.dk-bubble small { display: block; opacity: .75; font-size: .75rem; }
+
+main.dk-deck { overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; padding: 0; max-width: none; outline: none; }
+.dk-pg { min-height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; padding: 1.5rem 1.4rem 1rem; }
+.dk-in { width: 100%; max-width: 720px; margin: 0 auto; }
+.dk-kicker { margin: 0 0 .4rem; font: 600 .78rem/1.2 var(--serif-head); letter-spacing: .05em; text-transform: uppercase; color: var(--accent-deep); }
+h1.dk-ask { margin: 0 0 .7rem; font: 400 clamp(1.55rem, 3.6vw, 2.3rem)/1.18 var(--hand); letter-spacing: .02em; }
+h1.dk-ask::after { display: none; }
+.nm { color: var(--red); }
+.dk-why { color: var(--ink-soft); font-size: 1rem; margin: 0 0 .9rem; }
+.dk-why p { margin: 0; color: inherit; }
+.dk-carry { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .8rem; }
+.dk-carry:empty { display: none; }
+.dk-chip { font-size: .8rem; line-height: 1.35; background: var(--sky-soft); border: 1px solid var(--sky); border-radius: 8px; padding: .1rem .55rem; color: var(--accent-deep); max-width: 100%; }
+.dk-chip b { font-weight: 600; }
+.dk-sr { position: absolute; left: -9999px; }
+.dk-answer, .dk-line, .dk-x textarea { width: 100%; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font: 1.03rem/1.55 var(--serif-body); }
+.dk-answer { min-height: 7.5rem; padding: .8rem .95rem; border-radius: 14px 18px 16px 12px; resize: vertical; }
+.dk-line { padding: .55rem .8rem; border-radius: 10px; max-width: 30rem; }
+.dk-answer:focus, .dk-line:focus, .dk-x textarea:focus { outline: 3px solid var(--sky); outline-offset: 1px; }
+.dk-saved { height: 1.1rem; margin: .25rem 0 0; font-size: .82rem; color: var(--muted); }
+.dk-helpers { display: grid; gap: .45rem; margin-top: .6rem; }
+.dk-help { border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.55); }
+.dk-help > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .5rem; padding: .5rem .85rem; font: 600 .93rem/1.3 var(--serif-head); }
+.deck-page .dk-help > summary { background: none; border: 0; box-shadow: none; min-height: 0; width: auto; border-radius: 0; color: var(--ink); }
+.dk-help > summary::-webkit-details-marker { display: none; }
+.dk-help > summary::before { content: "+"; flex: none; display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border: 1.3px solid var(--ink); border-radius: 50%; font: 600 .85rem/1 var(--serif-body); }
+.dk-help[open] > summary::before { content: "\2013"; }
+.dk-help.stuck > summary::before { border-color: var(--lichen); background: rgba(201,169,79,.2); }
+.dk-help.david > summary::before { border-color: var(--red); color: var(--red); }
+.dk-help .tag { margin-left: auto; font: 400 .78rem/1 var(--serif-body); color: var(--muted); }
+.dk-help .body { padding: 0 1rem .8rem 2.6rem; font-size: .95rem; }
+.dk-help .body p { margin: .3rem 0 .6rem; }
+.dk-help .body ul { margin: .2rem 0 .4rem; padding-left: 1.1rem; }
+.dk-x { display: block; margin: .3rem 0 .6rem; }
+.dk-x span { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .2rem; }
+.dk-x textarea { padding: .45rem .7rem; border-radius: 10px; resize: vertical; }
+.dk-next { margin: auto auto 0; padding-top: 1rem; max-width: 720px; text-align: center; font-size: .85rem; color: var(--muted); text-decoration: none; }
+.dk-next { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
+.dk-next-b { display: inline-block; padding: .5rem 1.3rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 .95rem/1.2 var(--serif-head); }
+.dk-next.new-step .dk-next-b { background: var(--accent-deep); }
+.dk-next:hover .dk-next-b { background: var(--ink-soft); }
+.dk-next-q { font-size: .85rem; color: var(--muted); }
+.dk-kicker { display: flex; align-items: center; gap: .45rem; }
+.dk-mark { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.4px solid var(--ink); display: grid; place-items: center; font: 700 .78rem/1 var(--serif-body); color: var(--ink); background: var(--paper); letter-spacing: 0; }
+.dk-mark.is-hub { border-color: var(--red); }
+.dk-wrap { justify-content: center; align-items: center; text-align: center; color: var(--muted);
+  background: repeating-linear-gradient(0deg, transparent 0 22px, rgba(205,214,211,.35) 22px 23px); }
+.dk-wrap b { display: block; margin: .4rem 0; font: 400 1.5rem/1.2 var(--hand); color: var(--ink); }
+
+/* Sheets */
+.dk-sheet { position: fixed; inset: 0; z-index: 40; }
+.dk-sheet[hidden] { display: none; }
+.dk-scrim { position: absolute; inset: 0; background: rgba(28,35,33,.35); }
+.dk-panel { position: absolute; top: 0; bottom: 0; right: 0; width: min(560px, 96vw); overflow: auto; padding: 1.1rem 1.3rem 3rem; background: var(--paper); box-shadow: -8px 0 30px rgba(0,0,0,.12); }
+.dk-panel.left { right: auto; left: 0; }
+.dk-panel h2 { margin: .2rem 0; font: 400 1.5rem/1.2 var(--hand); }
+.dk-panel h3 { margin: 1.1rem 0 .2rem; font-size: 1rem; }
+.dk-close { float: right; }
+.dk-note { font-size: .9rem; color: var(--muted); }
+.dk-list { list-style: none; margin: 0; padding: 0; }
+.dk-list li { margin: 0; }
+.dk-list li::marker { content: ""; }
+.dk-list a { display: flex; gap: .55rem; align-items: baseline; padding: .22rem .35rem; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: .92rem; line-height: 1.35; }
+.dk-list a:hover, .dk-list a.here { background: var(--sky-soft); }
+.dk-tracks { padding-left: 1.1rem; font-size: .92rem; }
+.dk-tracks small { color: var(--muted); font-style: italic; }
+.dk-lib { display: flex; flex-wrap: wrap; gap: .35rem; }
+.dk-lib a { font-size: .85rem; border: 1px solid var(--line); border-radius: 999px; padding: .1rem .65rem; color: var(--ink-soft); text-decoration: none; background: rgba(255,255,255,.5); }
+.dk-plan-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+.dk-plan-body h3 { font: 400 1.1rem/1.2 var(--hand); border-bottom: 1px solid var(--line); padding-bottom: .15rem; margin-top: 1.3rem; }
+.dk-plan-body .q { margin: .6rem 0 0; font-size: .8rem; color: var(--muted); }
+.dk-plan-body .a { margin: .1rem 0 0; white-space: pre-wrap; }
+.dk-plan-body .open-q { margin: .4rem 0 0; font-size: .88rem; font-style: italic; color: var(--muted); }
+
+/* The boats flying from the landing raft to the rail */
+.dk-fly { position: fixed; z-index: 60; margin: 0; pointer-events: none; transition: left .6s cubic-bezier(.5,0,.2,1), top .6s cubic-bezier(.5,0,.2,1), width .6s, height .6s, transform .6s; }
+
+@media (max-width: 700px) {
+  :root { --dk-rail: 60px; --dk-bar: 54px; }
+  nav.dk-rail { padding: .5rem .3rem; }
+  .dk-hint, .dk-boat .lb, .dk-subs li span, .dk-long, .dk-where { display: none; }
+  nav.dk-rail a.dk-boat { height: 30px; padding: 0 .3rem; }
+  .dk-subs { margin-left: .6rem; padding-left: .35rem; }
+  .dk-pg { padding: 1rem .9rem .8rem; }
+  .dk-bar { gap: .3rem; padding: 0 .4rem; justify-content: space-between; }
+  .dk-pill { padding: .3rem .6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dk-fly { transition: none; } }
+@media print { .dk-bar, .dk-rail, .dk-next, .dk-helpers { display: none; } body.deck-page { overflow: visible; height: auto; } .dk-app { position: static; display: block; } main.dk-deck { overflow: visible; } }
+
+/* Coaching for this question: buttons that change with every question */
+.dk-coach { margin-top: .8rem; padding: .6rem .8rem .7rem; border-radius: 14px; background: rgba(201,169,79,.12); border: 1px solid rgba(201,169,79,.45); }
+.dk-coach-head { margin: 0 0 .4rem; font: 600 .78rem/1.2 var(--serif-head); letter-spacing: .04em; text-transform: uppercase; color: #7a6320; }
+.dk-coach-btns { display: flex; flex-wrap: wrap; gap: .35rem; }
+.dk-cb { border: 1.3px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: .3rem .8rem; min-height: 36px; font: 600 .86rem/1.2 var(--serif-head); cursor: pointer; }
+.dk-cb:hover { background: var(--paper-2); }
+.dk-cb[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+.dk-cb[aria-expanded="true"] .nm { color: #f3b5ad; }
+.dk-say { margin: .6rem 0 0; padding: .5rem .8rem; background: #fff; border-radius: 10px; font-size: .95rem; }
+.dk-say p { margin: .2rem 0 .4rem; }
+.dk-say ul { margin: .2rem 0 .3rem; padding-left: 1.1rem; }
+
+/* Progress on each boat, and the "what needs work" finder */
+.dk-boat .pr { margin-left: auto; flex: none; font: 400 .7rem/1 var(--serif-body); opacity: .75; }
+.dk-g.started .dk-boat .no { box-shadow: inset 0 0 0 2.5px var(--lichen); }
+.dk-work { margin: .6rem 0 1rem; padding: .7rem .9rem; border-radius: 14px; background: rgba(201,169,79,.12); border: 1px solid rgba(201,169,79,.45); }
+.dk-work h3 { margin-top: 0; }
+.dk-work-list { list-style: none; padding: 0; margin: .6rem 0 0; }
+.dk-work-list li::marker { content: ""; }
+.dk-work-list a { display: block; padding: .3rem .4rem; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: .9rem; }
+.dk-work-list a:hover { background: rgba(255,255,255,.7); }
+.dk-work-list small { display: block; color: var(--muted); }
+@media (max-width: 700px) { .dk-boat .pr { display: none; } }
