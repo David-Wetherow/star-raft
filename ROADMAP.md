@@ -59,3 +59,15 @@ Needs a hosted backend, a privacy policy, and security rules agreed with David b
 ## Site
 
 - [ ] Custom domain, if David chooses one
+
+## The Good Life Wayfinder (one question per page)
+
+- [x] /journey/: every question of the method in David's order, one per screen; rail of boats; flick to move, wrapping round at the ends; slide a thumb along the rail (_data/questions/circle.yml, _layouts/deck.html, assets/deck.js)
+- [x] Coaching buttons on every question, written per question (`ways`, `stuck`, `coach:` in the data file)
+- [x] "What needs work" finder, progress on each boat, Our plan sheet; whole plan prints in David's order
+- [x] Placeholder tracks on the landing page: organizations, training, training the trainers, evaluation (_data/tracks.yml)
+- [ ] David reads and corrects the wording of every question, why and coaching note
+- [ ] A story from David for each question (`david:` in the data file)
+- [ ] Questions for the other tracks, each with its own end-of-track report
+- [ ] Read-aloud and the coach panel on the question pages
+- [ ] Retire the old step pages into the Wayfinder once David is happy with it

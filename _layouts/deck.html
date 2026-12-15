@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+{%- comment -%}
+  A planning track, one question per screen. The questions come from _data/questions/<page.track>.yml.
+  Flick (or scroll, or use the arrow keys) to move through them; the rail of boats on the left shows where you are.
+{%- endcomment -%}
+{%- assign T = site.data.questions[page.track] -%}
+{%- assign track = site.data.tracks | where: "id", page.track | first -%}
+{%- assign here = page.url | relative_url -%}
+{%- assign KN = "{name" | append: "}" -%}
+{%- assign KW = "{when" | append: "}" -%}
+{%- assign NM = '<span class="nm" data-fill="name">the person</span>' -%}
+{%- assign WH = '<span class="nm" data-fill="when">our waypoint</span>' -%}
+{%- assign HB = 'href="' | append: site.baseurl | append: '/' -%}
+{%- capture person -%}<svg class="pf" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.9 5.4C16 3.5 14.6 1.4 12.3 1.4 10 1.4 8.7 3.2 9.2 5 9.7 6.6 11.6 7.2 13.1 6.4"/><path d="M3.8 8.2c1.5 3.3 4.6 4.7 8 4.5 3.2-.2 6-1.9 8-4.8"/><path d="M8.1 12.5c-.4 2.4-.5 4.9-.3 7.4.6.1 1 .1 1.3-.2l2.9-3 2.9 3c.3.3.8.3 1.3.2.2-2.6.1-5.2-.4-7.7"/></svg>{%- endcapture -%}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · The Good Life Wayfinder</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <script src="{{ '/assets/store.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/deck.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body class="deck-page">
+<header class="dk-bar">
+  <a class="dk-pill" href="{{ '/' | relative_url }}" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="1.6 2"/><circle class="dot" cx="12" cy="12" r="2.6"/></svg><span>Home</span></a>
+  <button class="dk-pill" type="button" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Back</span></button>
+  <button class="dk-pill" type="button" data-sheet="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l5.5-2 7 2.5 5.5-2v13l-5.5 2-7-2.5-5.5 2z"/><path d="M8.5 4.5v13M15.5 7v13"/></svg><span>Go<span class="dk-long"> elsewhere</span></span></button>
+  <p class="dk-where" aria-live="polite"></p>
+  <button class="dk-pill dk-plan" type="button" data-sheet="plan">Our plan <span class="dk-count">0</span></button>
+</header>
+
+<div class="dk-app">
+  <nav class="dk-rail" aria-label="Where you are in the method">
+    <p class="dk-hint">Flick the page up and down, or slide a thumb along the boats.</p>
+    {%- for g in T.groups %}
+    <div class="dk-g" data-g="{{ g.id }}">
+      <a class="dk-boat{% if g.hub %} dk-hub{% endif %}" href="#q-{{ g.questions[0].id }}" data-to="{{ g.questions[0].id }}">
+        <span class="no">{% if g.hub %}{{ person }}{% else %}{{ g.n }}{% endif %}</span><span class="lb">{{ g.label }}</span><span class="pr" aria-hidden="true"></span></a>
+      <ol class="dk-subs">
+        {%- for q in g.questions %}
+        <li data-to="{{ q.id }}"><i></i><span>{{ q.ask | escape | replace: KN, NM | replace: KW, WH }}</span></li>
+        {%- endfor %}
+      </ol>
+    </div>
+    {%- endfor %}
+  </nav>
+
+  <main class="dk-deck" tabindex="-1">
+    {%- assign lastg = T.groups | last -%}{%- assign lastq = lastg.questions | last -%}{%- assign firstq = T.groups[0].questions[0] -%}
+    <section class="dk-pg dk-wrap" data-wrap="{{ lastq.id }}" aria-hidden="true"><p>↑ Round to the end<b>{{ lastq.ask | replace: KN, "the person" }}</b></p></section>
+    {%- for g in T.groups %}{%- assign gi = forloop.index0 -%}
+    {%- for q in g.questions %}
+    {%- assign nx = g.questions[forloop.index] -%}
+    {%- unless nx -%}{%- assign ngi = gi | plus: 1 -%}{%- assign ng = T.groups[ngi] -%}{%- unless ng -%}{%- assign ng = T.groups[0] -%}{%- endunless -%}{%- assign nx = ng.questions[0] -%}{%- endunless -%}
+    <section class="dk-pg" id="q-{{ q.id }}" data-q="{{ q.id }}" data-g="{{ g.id }}" data-n="{{ forloop.index }}" data-of="{{ g.questions.size }}" data-label="{{ g.label | escape }}">
+      <div class="dk-in">
+        <p class="dk-kicker"><span class="dk-mark{% if g.hub %} is-hub{% endif %}" aria-hidden="true">{% if g.hub %}{{ person }}{% else %}{{ g.n }}{% endif %}</span>{{ g.kicker }}</p>
+        <h1 class="dk-ask">{{ q.ask | escape | replace: KN, NM | replace: KW, WH }}</h1>
+        <div class="dk-why">{{ q.why | markdownify | replace: KN, NM | replace: KW, WH | replace: 'href="/', HB }}</div>
+        {%- if q.carry %}<div class="dk-carry" data-carry="{{ q.carry | join: ' ' }}"></div>{% endif %}
+        {%- capture at -%}{% if q.plan %}data-plan="{{ q.plan }}"{% else %}data-wb="{{ q.wb | default: page.url | relative_url }}" data-k="{{ q.k | default: q.id }}"{% endif %}{%- endcapture -%}
+        <label class="dk-sr" for="in-{{ q.id }}">{{ q.ask | replace: KN, "the person" | replace: KW, "our waypoint" }}</label>
+        {%- if q.input == "line" or q.input == "date" or q.input == "datetime-local" %}
+        <input class="dk-line" id="in-{{ q.id }}" type="{% if q.input == 'line' %}text{% else %}{{ q.input }}{% endif %}" data-qid="{{ q.id }}" data-type="{{ q.input }}" {{ at }} placeholder="{{ q.ph | replace: KN, 'the person' }}" data-ph="{{ q.ph | escape }}">
+        {%- else %}
+        <textarea class="dk-answer" id="in-{{ q.id }}" rows="5" data-qid="{{ q.id }}" {{ at }} placeholder="{{ q.ph | default: 'Write here. A word, a list, a whole story: whatever helps.' | replace: KN, 'the person' | replace: KW, 'our waypoint' }}"{% if q.ph %} data-ph="{{ q.ph | escape }}"{% endif %}></textarea>
+        {%- endif %}
+        <p class="dk-saved" aria-live="polite"></p>
+        {%- if q.extra %}
+        <div class="dk-helpers">
+          <details class="dk-help extra" open><summary>More to write down</summary><div class="body">
+            {%- for x in q.extra %}
+            {%- capture xat -%}{% if x.plan %}data-plan="{{ x.plan }}"{% else %}data-wb="{{ x.wb | default: page.url | relative_url }}" data-k="{{ x.k | default: x.id }}"{% endif %}{%- endcapture -%}
+            <label class="dk-x"><span>{{ x.ask | escape | replace: KN, NM }}</span><textarea rows="2" data-qid="{{ x.id }}" data-extra="{{ q.id }}" {{ xat }}></textarea></label>
+            {%- endfor %}
+          </div></details>
+        </div>
+        {%- endif %}
+        {%- if q.ways or q.stuck or q.coach %}
+        <div class="dk-coach" role="group" aria-label="Coaching for this question">
+          <p class="dk-coach-head">Coaching for this question</p>
+          <div class="dk-coach-btns">
+            {%- if q.ways %}<button type="button" class="dk-cb" aria-expanded="false" data-c="{{ q.id }}-ways">Not sure how to ask</button>{% endif %}
+            {%- if q.stuck %}<button type="button" class="dk-cb" aria-expanded="false" data-c="{{ q.id }}-stuck">We’re stuck</button>{% endif %}
+            {%- for c in q.coach %}<button type="button" class="dk-cb" aria-expanded="false" data-c="{{ q.id }}-c{{ forloop.index }}">{{ c.label | escape | replace: KN, NM }}</button>{% endfor %}
+          </div>
+          {%- if q.ways %}<div class="dk-say" id="{{ q.id }}-ways" hidden><p>Some other ways into the same question:</p><ul>{% for w in q.ways %}<li>{{ w | escape | replace: KN, NM }}</li>{% endfor %}</ul></div>{% endif %}
+          {%- if q.stuck %}<div class="dk-say" id="{{ q.id }}-stuck" hidden>{{ q.stuck | markdownify | replace: KN, NM | replace: KW, WH | replace: 'href="/', HB }}</div>{% endif %}
+          {%- for c in q.coach %}<div class="dk-say" id="{{ q.id }}-c{{ forloop.index }}" hidden>{{ c.say | markdownify | replace: KN, NM | replace: KW, WH | replace: 'href="/', HB }}</div>{% endfor %}
+        </div>
+        {%- endif %}
+        {%- if q.david or q.more %}
+        <div class="dk-helpers">
+          {%- if q.david %}
+          <details class="dk-help david"><summary>The story behind it<span class="tag">from David</span></summary><div class="body">{{ q.david | markdownify | replace: KN, NM | replace: 'href="/', HB }}</div></details>
+          {%- endif %}
+          {%- if q.more %}
+          <details class="dk-help fits"><summary>Where this fits<span class="tag">the method</span></summary><div class="body">{{ q.more | markdownify | replace: KN, NM | replace: 'href="/', HB }}</div></details>
+          {%- endif %}
+        </div>
+        {%- endif %}
+      </div>
+      {%- assign ngroup = g -%}{%- unless g.questions[forloop.index] -%}{%- assign ngi = gi | plus: 1 -%}{%- assign ngroup = T.groups[ngi] | default: T.groups[0] -%}{%- endunless %}
+      <a class="dk-next{% if ngroup.id != g.id %} new-step{% endif %}" href="#q-{{ nx.id }}" data-to="{{ nx.id }}"><span class="dk-next-b">{% if ngroup.id != g.id %}Next step: {{ ngroup.label }}{% else %}Next question{% endif %} <span aria-hidden="true">↓</span></span><span class="dk-next-q">{{ nx.ask | escape | replace: KN, NM | replace: KW, WH }}</span></a>
+    </section>
+    {%- endfor %}
+    {%- endfor %}
+    <section class="dk-pg dk-wrap" data-wrap="{{ firstq.id }}" aria-hidden="true"><p>↓ Round to the start<b>{{ firstq.ask | replace: KN, "the person" }}</b></p></section>
+  </main>
+</div>
+<div class="dk-bubble" aria-hidden="true"></div>
+
+<div class="dk-sheet" id="sheet-map" hidden><div class="dk-scrim" data-close></div><div class="dk-panel left" role="dialog" aria-label="Go elsewhere">
+  <button class="dk-pill dk-close" type="button" data-close>Close</button>
+  <h2>Go elsewhere</h2>
+  <div class="dk-work">
+    <h3>What needs work</h3>
+    <p class="dk-note">Wherever you are is a good place to plan from. These are the places nobody has written in yet.</p>
+    <button type="button" class="btn primary" data-find>Take me to the next empty question</button>
+    <ul class="dk-work-list"></ul>
+  </div>
+  <h3>Every question</h3>
+  <p class="dk-note">In David's order. Start anywhere. A filled dot means something is written there.</p>
+  {%- for g in T.groups %}
+  <h3>{% if g.n and g.side == nil %}{{ g.n }}. {% endif %}{{ g.label }}</h3>
+  <ol class="dk-list">{% for q in g.questions %}<li><a href="#q-{{ q.id }}" data-to="{{ q.id }}"><i data-dot="{{ q.id }}"></i>{{ q.ask | escape | replace: KN, NM | replace: KW, WH }}</a></li>{% endfor %}</ol>
+  {%- endfor %}
+  <h3>Other ways in</h3>
+  <ul class="dk-tracks">
+    {%- for t in site.data.tracks %}{% unless t.id == page.track %}<li><a href="{{ t.url | relative_url }}">{{ t.title }}</a>{% unless t.live %} <small>coming later</small>{% endunless %}</li>{% endunless %}{% endfor %}
+  </ul>
+  <h3>Reading</h3>
+  <p class="dk-lib">{% for n in site.nav %}{% unless n.url == "/" or n.url contains "/plan" %}<a href="{{ n.url | relative_url }}">{{ n.title }}</a>{% endunless %}{% endfor %}</p>
+</div></div>
+
+<div class="dk-sheet" id="sheet-plan" hidden><div class="dk-scrim" data-close></div><div class="dk-panel" role="dialog" aria-label="Our plan">
+  <button class="dk-pill dk-close" type="button" data-close>Close</button>
+  <h2>Our plan, so far</h2>
+  <p class="dk-note"><strong>This site doesn’t keep your plan for you.</strong> Nothing you type is sent anywhere. Download the plan at the end of every planning session, and open it again at the next one.</p>
+  <div class="dk-plan-btns">
+    <button type="button" class="btn primary" data-whole="print">Print</button>
+    <button type="button" class="btn" data-whole="download">Download the plan</button>
+    <label class="btn file-btn">Open a saved plan<input type="file" data-whole="open" accept=".html,.htm,.json,text/html,application/json"></label>
+  </div>
+  <p class="whole-note" aria-live="polite"></p>
+  <div class="dk-plan-body"></div>
+  <details class="store-more"><summary>Where is my plan kept while I work?</summary>{% include store-choice.html %}</details>
+</div></div>
+
+<script>window.GLC_TRACK = { id: {{ page.track | jsonify }}, url: {{ here | jsonify }} };</script>
+<script src="{{ '/assets/wholeplan.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-defs="{{ '/assets/workbooks.json' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/deck.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>
