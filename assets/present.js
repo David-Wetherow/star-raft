@@ -261,6 +261,14 @@
     if (ax > ay) { if (dx < 0) next(); else prev(); } else { if (dy < 0) next(); else prev(); }
   }, { passive: true });
 
+  /* ---- the mark and name in the top left (and "The circle (home)") always open the landing page at its start ---- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.brand, a.more-home'); if (!a) return;
+    var home = new URL(a.href, location.href).pathname;
+    try { sessionStorage.removeItem('sr-present-at:' + home); } catch (x) {}
+    if (on && home === location.pathname) { e.preventDefault(); show(0); var d = a.closest('details'); if (d) d.open = false; }
+  });
+
   /* ---- links and focus inside the page land on the right panel ---- */
   document.addEventListener('click', function (e) {
     if (!on) return;
