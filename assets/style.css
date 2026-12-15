@@ -1148,3 +1148,6 @@ main.wrap { position: relative; }
 .home-begin .begin-sub { flex-basis: 100%; order: 3; margin: .2rem auto 0; max-width: 36rem; font-size: .92rem; }
 .home-begin .begin-open { order: 4; }
 .home-begin .begin-kept, .home-begin .whole-note { order: 5; }
+/* the two ways in, balanced: same size, same weight of outline */
+.home-begin .begin-main, .home-begin .begin-alt { font-size: 1.08rem; padding: .62rem 1.4rem; min-width: 15.5rem; justify-content: center; border-width: 1.6px; }
+@media (max-width: 600px) { .home-begin .begin-main, .home-begin .begin-alt { min-width: 0; flex: 1 1 100%; } }
