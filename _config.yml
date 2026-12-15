@@ -65,4 +65,7 @@ nav:
   - title: Connections
     url: /connections/
     group: Roots
+  - title: FAQ & contact
+    url: /faq/
+    group: Roots
 nav_groups: [The method, Doing it, Roots]
