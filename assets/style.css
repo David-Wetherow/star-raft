@@ -1099,3 +1099,9 @@ nav.side-right a.tab:nth-child(4) { background: #f3e6d9; }
 nav.side-right a.tab:nth-child(4) .mark { color: #8a4f2a; }
 nav.side a.tab:hover, nav.side a.tab:focus-visible { background: var(--ink); }
 nav.side a.tab:hover .mark, nav.side a.tab:focus-visible .mark { color: var(--sky); }
+
+/* ---------- Phones: the page moves up and down only, never sideways (pinch-zoom still works) ---------- */
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } } /* clip keeps the sticky header working */
+html { overscroll-behavior-x: none; }
+@media (max-width: 380px) { .stepdot { width: 1.2rem; height: 1.2rem; font-size: .62rem; } .stepstrip { gap: .1rem; } .site-header .wrap { gap: .5rem; } details.more .more-label { position: absolute; left: -9999px; } } /* the More menu stays on screen */
