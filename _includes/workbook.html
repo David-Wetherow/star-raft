@@ -5,10 +5,30 @@
   {%- if wb.intro %}<p class="hint">{{ wb.intro }}</p>{% endif %}
   <p class="wb-privacy">Nothing is sent anywhere, and the site keeps no copy. <strong>Download the whole plan at the end of each planning session.</strong> <a href="#store-choice-wb">Where is it kept while I work?</a></p>
   {%- for p in wb.prompts %}
-  <label class="wb-prompt{% if p.icon %} has-icon{% endif %}">{% if p.icon %}<span class="wb-icon">{% include mark.html name=p.icon %}</span>{% endif %}{{ p.label }}{% if p.hint %}<small>{{ p.hint }}</small>{% endif %}{% if p.type %}<input type="{{ p.type }}" data-wbk="{{ p.k }}"{% if p.plan %} data-plan="{{ p.plan }}"{% endif %}>{% else %}<textarea rows="{{ p.rows | default: 3 }}" data-wbk="{{ p.k }}"{% if p.plan %} data-plan="{{ p.plan }}"{% endif %}></textarea>{% endif %}</label>
+  {% include wb-prompt.html p=p %}
   {%- endfor %}
+  {%- if wb.substeps %}
+  {%- assign letters = "a,b,c,d,e,f,g,h,i,j" | split: "," -%}
+  {%- if page.step %}{% assign sn = page.step %}{% else %}{% assign sn = "" %}{% endif %}
+  <nav class="substrip no-read" aria-label="The parts of this step">
+    <span class="substrip-label">{% if page.step %}This step, a piece at a time:{% else %}A piece at a time:{% endif %}</span>
+    {%- for s in wb.substeps %}
+    <a class="subtab" href="#sub-{{ s.id }}" data-sub="{{ s.id }}"><span class="sub-no">{{ sn }}{{ letters[forloop.index0] }}</span> {{ s.title }}</a>
+    {%- endfor %}
+  </nav>
+  {%- for s in wb.substeps %}
+  <section class="substep" id="sub-{{ s.id }}" data-panel data-sub="{{ s.id }}">
+    <h3><span class="sub-no">{{ sn }}{{ letters[forloop.index0] }}</span> {{ s.title }}</h3>
+    {%- if s.say %}<div class="sub-say">{{ s.say | markdownify }}</div>{% endif %}
+    {%- for p in s.prompts %}
+    {% include wb-prompt.html p=p %}
+    {%- endfor %}
+    {%- unless forloop.last %}<p class="sub-next no-read"><a href="#sub-{{ wb.substeps[forloop.index].id }}">Next: {{ wb.substeps[forloop.index].title }} &rarr;</a></p>{% endunless %}
+  </section>
+  {%- endfor %}
+  {%- endif %}
   {%- if wb.checks %}
-  <h3>Checklist</h3>
+  <h3{% if wb.substeps %} data-panel{% endif %}>Checklist</h3>
   <div class="wb-checks">
   {%- for c in wb.checks %}
     <label class="check"><input type="checkbox" data-wbc="{{ c.k }}"{% if c.auto %} data-auto="{{ c.auto }}"{% endif %}> {{ c.label }}{% if c.auto %} <em class="auto-note">(ticks itself when done in the planner)</em>{% endif %}</label>

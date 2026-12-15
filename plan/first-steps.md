@@ -22,16 +22,44 @@ stones:
 workbook:
   title: 'Step 8: Each person’s step, and the next meeting'
   intro: Anything you write here also fills in the same part of the planner, so you can work step by step or all at once.
-  prompts:
-  - k: next
-    icon: cup
-    plan: steps.nextMeeting
-    type: datetime-local
-    label: Next meeting
-  - k: where
-    icon: house
-    label: Where, and who’s hosting?
-    rows: 2
+  substeps:
+  - id: each
+    title: Each person's first step
+    say: >-
+      Before we leave, **each person declares their own first step** - out loud, to the circle. Small is
+      fine. Said out loud, it's a promise to each other.
+    prompts:
+    - k: each
+      ask: "What is each person’s own first step?"
+      icon: foot
+      label: Our first steps, as we said them
+      hint: Name, and what they'll do. If they're already beside each name in the planner, there's no need to write them again.
+  - id: meeting
+    title: The next meeting
+    say: >-
+      **Set the date and time for the next meeting.** Meet at least once a month, and keep the work going
+      in between.
+    prompts:
+    - k: next
+      icon: cup
+      plan: steps.nextMeeting
+      type: datetime-local
+      label: Next meeting
+    - k: where
+      ask: "Where will we meet, and who’s hosting?"
+      icon: house
+      label: Where, and who’s hosting?
+      rows: 2
+  - id: around
+    title: Coming back around
+    say: >-
+      At the next meeting we'll check in on where we thought we'd be by now, celebrate what's done, and
+      adjust our course.
+    prompts:
+    - k: celebrate
+      icon: hearts
+      label: What will we celebrate first, next time?
+      rows: 2
   checks:
   - k: each
     label: Each person has declared their own first step
@@ -47,7 +75,4 @@ workbook:
 ---
 <p class="step-kicker">Step 8 of 8 · each of us, and when</p>
 
-Before we leave, **each person declares their own first step** - out loud, to the circle. Then **set the date and time for the next meeting.**
-
-Meet at least once a month, and keep the work going in between. At the next meeting we'll check in on where we thought we'd be by now, celebrate what's done, and adjust our course.
-
+Before we leave, each of us says what we'll do, and we set the next meeting. That's how the circle keeps going.

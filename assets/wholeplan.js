@@ -1,4 +1,4 @@
-/* The whole plan: every form and checklist on the site, filled in or not, as one document.
+/* The whole plan: everything the circle has written on the site, gathered into one plan.
    Print it, download it (a single .html file that opens in any browser and carries the data
    inside it), or open a saved one to bring a circle's plan back into this browser. */
 (function () {
@@ -24,63 +24,157 @@
   }
   function today() { return new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }); }
 
-  function answer(v, rows) {
-    if (v && String(v).trim()) return '<div class="ans">' + esc(v).replace(/\n/g, "<br>") + "</div>";
-    var h = ""; for (var i = 0; i < Math.max(2, rows || 3); i++) h += '<div class="line"></div>'; return h;
+  /* ---- the unified plan ----
+     One document, in the order of the journey, showing what the circle has actually written so far.
+     Where something hasn't been talked about yet, it says so quietly, as a question to carry into the
+     next meeting (with a little room to write, when printed). Nothing is scored, and nothing nags. */
+  function has(v) { return v != null && String(v).trim() !== ""; }
+  function text(v) { return esc(String(v).trim()).replace(/\n/g, "<br>"); }
+  function nice(v, type) {
+    if (type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(v)) return new Date(v + "T12:00").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+    if (type === "datetime-local" && /^\d{4}-\d{2}-\d{2}T/.test(v)) return new Date(v).toLocaleString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+    return v;
+  }
+  // every prompt on a page, in page order, with the part of the step it belongs to
+  function prompts(w) {
+    var out = (w.prompts || []).map(function (p) { return { p: p, sub: "" }; });
+    (w.substeps || []).forEach(function (s) { (s.prompts || []).forEach(function (p) { out.push({ p: p, sub: s.title }); }); });
+    return out;
+  }
+  function question(p) {
+    if (p.ask) return p.ask;
+    var l = String(p.label || "").trim(), h = String(p.hint || "").trim();
+    if (/\?$/.test(l)) return l;
+    if (/\?["”’]?$/.test(h) && !/^[“"]/.test(h)) return l + ": " + h;
+    return l;
   }
   function render(data, d) {
     var plan = data.plan || { fields: {}, members: [], checks: {} };
-    var F = plan.fields || {};
+    var F = plan.fields || {}, W = data.workbooks || {};
     var name = (F["person.name"] || "").trim();
-    var done = 0, total = 0;
-    var body = "";
-    d.pages.forEach(function (pg) {
-      var w = pg.workbook, st = (data.workbooks || {})[pg.url] || { fields: {}, checks: {} };
-      body += '<section><h2>' + esc(pg.title) + "</h2>";
-      (w.prompts || []).forEach(function (p) {
-        var v = p.plan ? F[p.plan] : (st.fields || {})[p.k];
-        body += '<div class="q"><h3>' + esc(p.label) + "</h3>" + (p.hint ? '<p class="hint">' + esc(p.hint) + "</p>" : "") + answer(v, p.rows) + "</div>";
+    var link = function (u) { try { return new URL(u, d.site || location.href).href; } catch (e) { return u; } };
+    var wrote = 0;
+
+    // read each page's answers once
+    var pages = d.pages.map(function (pg, i) {
+      var w = pg.workbook || {}, st = W[pg.url] || {};
+      var ans = [], open = [];
+      prompts(w).forEach(function (x) {
+        var v = x.p.plan ? F[x.p.plan] : (st.fields || {})[x.p.k];
+        if (has(v)) ans.push({ p: x.p, sub: x.sub, v: nice(String(v), x.p.type) }); else open.push(x.p);
       });
-      if (w.checks && w.checks.length) {
-        body += '<ul class="checks">';
-        w.checks.forEach(function (c) {
-          var on = !!(st.checks || {})[c.k]; total++; if (on) done++;
-          body += "<li>" + (on ? "☑" : "☐") + " " + esc(c.label) + "</li>";
-        });
-        body += "</ul>";
+      var done = [], todo = [];
+      (w.checks || []).forEach(function (c) { ((st.checks || {})[c.k] ? done : todo).push(c); });
+      wrote += ans.length;
+      var tag = pg.step ? "Step " + pg.step : i === 0 ? "Start" : "";
+      return { pg: pg, w: w, ans: ans, open: open, done: done, todo: todo, tag: tag,
+        state: !ans.length && !done.length ? "open" : (!open.length && !todo.length ? "done" : "started") };
+    });
+
+    // where we are on the journey: the person at the center, then the eight steps
+    var journey = pages.filter(function (x) { return x.tag; });
+    var head = '<ol class="journey">' + journey.map(function (x) {
+      var nm = String(x.pg.title || "").replace(/^Step \d+:\s*/, "");
+      return '<li class="' + x.state + '"><span class="dot" aria-hidden="true"></span><span class="sr">' + (x.state === "done" ? "(done) " : x.state === "started" ? "(started) " : "(not started) ") + "</span><b>" + esc(x.tag) + "</b> " + esc(nm) + "</li>";
+    }).join("") + "</ol>";
+
+    var body = "";
+    pages.forEach(function (x) {
+      var title = esc(x.pg.title);
+      if (x.state === "open") {
+        // not begun: one quiet line, and one question to start with
+        if (!x.tag) return; // other forms only appear once something is in them
+        var first = x.open[0];
+        body += '<section class="quiet"><h2>' + title + '</h2><p class="invite">Not talked about yet.' +
+          (first ? ' A question to begin with: <em>' + esc(question(first)) + "</em>" : "") +
+          ' <a href="' + esc(link(x.pg.url)) + '">Open this step</a></p><div class="room"></div></section>';
+        return;
+      }
+      body += "<section><h2>" + title + "</h2>";
+      var lastSub = null;
+      x.ans.forEach(function (a) {
+        if (a.sub && a.sub !== lastSub) { body += '<p class="part">' + esc(a.sub) + "</p>"; lastSub = a.sub; }
+        body += '<div class="q"><h3>' + esc(a.p.label) + '</h3><div class="ans">' + text(a.v) + "</div></div>";
+      });
+      if (x.done.length) body += '<ul class="did">' + x.done.map(function (c) { return "<li>✓ " + esc(c.label) + "</li>"; }).join("") + "</ul>";
+      if (x.open.length || x.todo.length) {
+        body += '<div class="open"><p class="open-head">Still open, whenever the circle is ready:</p><ul>' +
+          x.open.map(function (p) { return '<li>' + esc(question(p)) + '<div class="room"></div></li>'; }).join("") +
+          (x.todo.length ? '<li class="not-yet">' + (x.todo.length === 1 ? "One thing" : x.todo.length + " things") + " on this step’s checklist still to come back to.</li>" : "") +
+          '</ul><p class="go"><a href="' + esc(link(x.pg.url)) + '">Pick this up on the site</a></p></div>';
       }
       body += "</section>";
     });
-    // the circle
+
+    // the circle, as the planner holds it
     var roles = {}; (d.roles || []).forEach(function (r) { roles[r.id] = r; });
-    var mem = (plan.members || []).filter(function (m) { return (m.name || "").trim(); });
-    body += '<section><h2>Our circle</h2><table><tr><th>Name</th><th>Role</th><th>Brings</th><th>Has standing in</th><th>Their own first step</th></tr>';
-    if (mem.length) mem.forEach(function (m) {
-      var r = roles[m.role] || {};
-      body += "<tr><td>" + esc(m.name) + "</td><td>" + esc(r.plain || m.role || "") + "</td><td>" + esc(m.brings) + "</td><td>" + esc(m.anchored) + "</td><td>" + esc(m.firstStep) + "</td></tr>";
-    });
-    for (var i = mem.length; i < Math.max(mem.length + 2, 5); i++) body += "<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>";
-    body += "</table></section>";
-    // meeting checklist from the planner
-    body += '<section><h2>Circle meeting checklist</h2><ul class="checks">';
-    (d.plannerChecks || []).forEach(function (c) { var on = !!(plan.checks || {})[c.k]; total++; if (on) done++; body += "<li>" + (on ? "☑" : "☐") + " " + esc(c.label) + "</li>"; });
-    body += "</ul></section>";
+    var mem = (plan.members || []).filter(function (m) { return has(m.name); });
+    body += '<section><h2>Our circle</h2>';
+    if (mem.length) {
+      body += "<table><tr><th>Name</th><th>Role</th><th>Brings</th><th>Has standing in</th><th>Their own first step</th></tr>";
+      mem.forEach(function (m) {
+        var r = roles[m.role] || {};
+        body += "<tr><td>" + esc(m.name) + "</td><td>" + esc(r.plain || m.role || "") + "</td><td>" + esc(m.brings) + "</td><td>" + esc(m.anchored) + "</td><td>" + esc(m.firstStep) + "</td></tr>";
+      });
+      body += "</table>";
+      wrote += mem.length;
+    }
+    var circleQ = mem.length === 0 ? "Who is already in here with us? Write each person into the planner, with the role they’re taking."
+      : mem.length === 1 ? "Who else might the person at the center invite? Someone they already know and trust is a good start."
+      : mem.some(function (m) { return !has(m.firstStep); }) ? "Has everyone declared their own first step?" : "";
+    if (circleQ) body += '<div class="open"><ul><li>' + esc(circleQ) + '<div class="room"></div></li></ul><p class="go"><a href="' + esc(link((d.base || "") + "/planner/")) + '">Open the planner</a></p></div>';
+    var pc = d.plannerChecks || [], pcDone = pc.filter(function (c) { return (plan.checks || {})[c.k]; });
+    if (pcDone.length) body += '<p class="part">At our meetings</p><ul class="did">' + pcDone.map(function (c) { return "<li>✓ " + esc(c.label) + "</li>"; }).join("") + "</ul>";
+    body += "</section>";
+
+    // notes written beside the other pages of the site
+    var notes = Object.keys(W).filter(function (u) { var n = W[u] && W[u].notes; return n && Object.keys(n).some(function (k) { return has(n[k].text); }); });
+    if (notes.length) {
+      body += "<section><h2>Notes from around the site</h2>";
+      notes.forEach(function (u) {
+        var st = W[u];
+        body += '<p class="part"><a href="' + esc(link(u)) + '">' + esc(st.title || u) + "</a></p>";
+        Object.keys(st.notes).forEach(function (k) {
+          var n = st.notes[k]; if (!has(n.text)) return; wrote++;
+          body += '<div class="q">' + (n.label && n.label !== st.title ? "<h3>" + esc(n.label) + "</h3>" : "") + '<div class="ans">' + text(n.text) + "</div></div>";
+        });
+      });
+      body += "</section>";
+    }
+
+    // closing: when we meet next, and where we might pick up
+    var nextOpen = journey.filter(function (x) { return x.state !== "done"; })[0];
+    var close = '<section class="next"><h2>When we meet next</h2>';
+    var last = journey.filter(function (x) { return x.pg.step === 8; })[0];
+    var where = last && ((W[last.pg.url] || {}).fields || {}).where;
+    close += has(F["steps.nextMeeting"]) ? "<p><strong>" + esc(nice(F["steps.nextMeeting"], "datetime-local")) + "</strong>" + (has(where) ? "<br>" + text(where) : "") + "</p>"
+      : '<div class="open"><ul><li>When and where will we meet next, and who is hosting?<div class="room"></div></li></ul></div>';
+    close += "<p>Start by celebrating what got done. Then check in on where we thought we’d be by now, and adjust our course." +
+      (nextOpen ? ' When you’re ready to go further, <a href="' + esc(link(nextOpen.pg.url)) + '">' + esc(nextOpen.tag + ": " + String(nextOpen.pg.title).replace(/^Step \d+:\s*/, "")) + "</a> is a good place to pick up." : "") + "</p></section>";
+
+    var intro = wrote ? "" : '<p class="invite">Nothing has been written down yet, and that’s fine. Every plan starts with listening. <a href="' + esc(link(journey[0] ? journey[0].pg.url : "/")) + '">Start with the person at the center</a>.</p>';
 
     var json = JSON.stringify(data).replace(/</g, "\\u003c");
     return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
       "<title>Good Life plan" + (name ? " - " + esc(name) : "") + "</title><style>" +
-      "body{font:16px/1.5 Georgia,'Source Serif 4',serif;color:#1c2321;background:#f4f6f3;max-width:46rem;margin:2rem auto;padding:0 1.2rem}" +
-      "h1{font-size:1.9rem;margin:0}h2{font-size:1.25rem;border-bottom:2px solid #2f5a86;padding-bottom:.2rem;margin:2rem 0 .8rem}" +
-      "h3{font-size:1rem;margin:.9rem 0 .2rem}.hint{margin:0 0 .3rem;font-style:italic;color:#6b635b;font-size:.9rem}" +
-      ".ans{white-space:normal;border-left:3px solid #2f5a86;padding:.2rem .7rem;background:rgba(255,255,255,.5)}" +
-      ".line{border-bottom:1px solid #b9b0a2;height:1.6rem}.checks{list-style:none;padding:0}.checks li{margin:.25rem 0}" +
+      "body{font:16px/1.55 Georgia,'Source Serif 4',serif;color:#1c2321;background:#f4f6f3;max-width:46rem;margin:2rem auto;padding:0 1.2rem}" +
+      "a{color:#2f5a86}h1{font-size:1.9rem;margin:0}h2{font-size:1.25rem;border-bottom:2px solid #2f5a86;padding-bottom:.2rem;margin:2rem 0 .8rem}" +
+      "h3{font-size:1rem;margin:.9rem 0 .2rem}.part{margin:1.2rem 0 0;font:italic 600 .95rem Georgia,serif;color:#2f5a86}" +
+      ".ans{border-left:3px solid #2f5a86;padding:.2rem .7rem;background:rgba(255,255,255,.55)}" +
+      ".did{list-style:none;padding:0;margin:.8rem 0;font-size:.95rem}.did li{margin:.2rem 0}" +
+      ".open{margin:1rem 0 .4rem;padding:.5rem .9rem;border-left:2px dotted #9aa39b;color:#4a5452;font-size:.93rem}.open-head{margin:0 0 .2rem;font-style:italic}" +
+      ".open ul{margin:.2rem 0;padding-left:1.1rem}.open li{margin:.3rem 0}.not-yet{list-style:none;margin-left:-1.1rem!important;font-size:.88rem;color:#6b635b}.go{margin:.3rem 0 0;font-size:.88rem}" +
+      ".quiet h2{border-bottom-style:dotted;border-color:#9aa39b;color:#4a5452}.invite{color:#4a5452;font-size:.95rem}" +
+      ".journey{list-style:none;padding:0;margin:1.2rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.2rem 1rem;font-size:.9rem}.journey li{display:flex;gap:.45rem;align-items:baseline}.journey .dot{flex:none;width:.7rem;height:.7rem;border-radius:50%;border:1.5px solid #2f5a86;position:relative;top:.05rem}.journey .done .dot{background:#2f5a86}.journey .started .dot{background:linear-gradient(90deg,#2f5a86 50%,transparent 50%)}.journey .open{color:#6b635b;border:0;padding:0;margin:0}.journey .open .dot{border-color:#9aa39b}.sr{position:absolute;left:-9999px}" +
+      ".room{display:none}" +
       "table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border:1px solid #b9b0a2;padding:.35rem .45rem;text-align:left;vertical-align:top}" +
       ".meta{color:#6b635b;font-style:italic}.note{background:#fff;border:1px solid #d8cfc1;padding:.6rem .8rem;border-radius:6px;font-size:.9rem}" +
-      "@media print{body{background:#fff;margin:0}.note{display:none}section{break-inside:auto}h2{break-after:avoid}}</style></head><body>" +
+      "*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@media print{body{background:#fff;margin:0}.note,.go,.invite a{display:none}a{color:inherit;text-decoration:none}section{break-inside:auto}h2{break-after:avoid}" +
+      ".room{display:block;height:3.2rem;background:repeating-linear-gradient(transparent 0 1.55rem,#c9c2b6 1.55rem 1.6rem)}}</style></head><body>" +
       "<h1>Good Life plan" + (name ? " for " + esc(name) : "") + "</h1>" +
-      '<p class="meta">Saved ' + esc(today()) + " · " + done + " of " + total + " checklist items done</p>" +
+      '<p class="meta">Where we are on ' + esc(today()) + "</p>" + head + intro +
       '<p class="note">To bring this plan back into the website, go to any page on the Good Life Circles site, open the More menu, choose <strong>Open a saved plan</strong>, and pick this file. It carries everything that was filled in.</p>' +
-      body +
+      body + close +
       '<p class="meta">Good Life Circles is a method by David Wetherow, from the Star Raft Project. Shared under CC BY-NC-SA 4.0.</p>' +
       '<script type="application/json" id="star-raft-data">' + json + "</script></body></html>";
   }

@@ -93,6 +93,7 @@
     {% include stones.html mode="quick" pages_below=pages_below %}
     {%- if pages_top %}{% include stones.html mode="pages" %}{% endif %}
     {% include workbook.html %}
+    {%- unless page.workbook or page.notes == false %}<div class="notes-home" data-notes-page="{{ page.url | relative_url }}" data-notes-title="{{ page.title | escape }}" hidden></div>{% endunless %}
     {%- if rest != "" %}
     <div class="page-rest">{{ rest }}</div>
     {%- endif %}
@@ -116,13 +117,10 @@
   <script src="{{ '/assets/wholeplan.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-defs="{{ '/assets/workbooks.json' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script src="{{ '/assets/listen.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script src="{{ '/assets/coach.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<<<<<<< HEAD
-  <script src="{{ '/assets/present.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-=======
   <script>/* each section heading takes the mark of its quick link, drawn in one of the cove colours */
   (function(){var i=0;document.querySelectorAll('.quick-link[href^="#"]').forEach(function(a){var h=document.getElementById(a.getAttribute('href').slice(1)),m=a.querySelector('svg.mark');
     if(!h||!m||!/^H[23]$/.test(h.tagName)||h.querySelector('.h-mark'))return;var c=m.cloneNode(true);c.setAttribute('class','h-mark '+(/person|heart/.test(a.innerHTML)&&m.innerHTML.indexOf('M14.9 5.4')>-1?'tone-person':'tone-'+(i++%4)));h.insertBefore(c,h.firstChild);});})();</script>
->>>>>>> origin/main
+  <script src="{{ '/assets/present.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script>/* links to other sites open in a new tab, so the plan stays open here */
   document.querySelectorAll('a[href]').forEach(function(a){if(a.host&&a.host!==location.host&&/^https?:$/.test(a.protocol)){a.target='_blank';a.rel='noopener';a.classList.add('ext');var s=document.createElement('span');s.className='sr-only';s.textContent=' (opens in a new tab)';a.appendChild(s);}});</script>
 </body>

@@ -6,6 +6,7 @@ permalink: /assets/workbooks.json
 {%- assign person = site.pages | where: "url", "/roles/person-at-center/" | first -%}
 {
   "base": {{ site.baseurl | jsonify }},
+  "site": {{ "/" | absolute_url | jsonify }},
   "roles": {{ site.data.roles | jsonify }},
   "plannerChecks": {{ site.data.planner_checks | jsonify }},
   "pages": [
