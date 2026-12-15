@@ -10,7 +10,7 @@ stones:
   sub: the dream
   href: /plan/vision/
   mark: sun
-- title: 2. Envision a possible future
+- title: 2. Envision a waypoint
   sub: a positive, possible future
   href: /plan/waypoint/
   mark: path

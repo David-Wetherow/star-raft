@@ -45,6 +45,8 @@ It struck me that the circle of boats was a step-by-step recipe. How you invite 
 
 Since then it has grown into a whole toolkit: the roles, the agreements, a chart for [standing between two maps]({{ '/about/' | relative_url }}#two-maps), and practical strategies for reaching the sweet places in community life. Today I call it **Good Life Circles**, because that’s what it’s for: a good life, for any of us. The star is the dream we steer by. The raft is the circle. But it all started with one invitation on the lake.
 
+These days I talk about the whole thing as a journey - a North Star, waypoints, getting our bearings, travelling together - because more people have walked a road than have tied up a boat. The raft is still my favourite picture of what it feels like inside a good circle. Underneath every picture is a practice you can learn, and you’ll find those practices on [the home page]({{ '/' | relative_url }}#journey) and in [the planning steps]({{ '/plan/' | relative_url }}).
+
 ## Built-in safety {#safety-measures}
 
 - There’s a safe place in the center.

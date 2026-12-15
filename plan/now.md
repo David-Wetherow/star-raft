@@ -43,7 +43,7 @@ workbook:
 
 Now come back to today, and take an honest snapshot of the current situation.
 
-What's challenging us? What's helping? What opportunities and resources are already here that we might not have been seeing? Recognize the forces that drive us towards that future, and the ones that hold us back.
+What's challenging us? What's helping? What opportunities and resources are already here that we might not have been seeing? Recognize the forces that drive us towards the waypoint, and the ones that hold us back.
 
 Be honest, and be kind. This is where we name the hazards in what we're doing, too - so we can make agreements about them.
 
