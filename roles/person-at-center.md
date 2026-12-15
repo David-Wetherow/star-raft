@@ -24,29 +24,66 @@ stones:
 workbook:
   title: "Getting to know the person, and gathering the circle"
   intro: "Before we plan anything, we listen. Use this to gather what the circle needs to know - ideally with the person, in their words, at the speed of trust. Write only what they are happy for the circle to hold."
-  prompts:
+  substeps:
+  - id: who
+    title: Who you are
+    say: >-
+      Start with the person, not the plan. What do they like to be called? What do people love and admire
+      about them? Write it the way they'd be glad to hear it read back.
+    prompts:
     - k: name
       icon: person
       label: "Who are you, and what do you like to be called?"
       rows: 2
     - k: gifts
+      ask: "What are their gifts? What do people love and admire about them?"
       icon: hearts
       label: "Your gifts"
       hint: "What do people love and admire about you? What do you bring to a room?"
+  - id: matters
+    title: What matters to you
+    say: >-
+      Listen for two kinds of things, and hold them with equal value: what's important **to** the person -
+      the things that make a day good - and what's important **for** them: health, safety and the supports
+      that matter.
+    prompts:
     - k: to
+      ask: "What is important TO them?"
       label: "What is important TO you"
       hint: "The things that make a day good, in your own words."
     - k: for
+      ask: "What is important FOR them?"
       label: "What is important FOR you"
       hint: "Health, safety and the supports that matter - held with equal value."
+  - id: voice
+    title: Your voice
+    say: >-
+      When communication is difficult, the circle works hard to support the person's voice. All behaviour
+      is communication. Slow down, lean on the people who know them well, and be sure they're finished
+      speaking.
+    prompts:
     - k: voice
+      ask: "How do they communicate, and how can we listen best?"
       icon: cloud
       label: "How you communicate, and how we can listen best"
       hint: "Words, signs, looks, devices, the people who know you well."
+  - id: people
+    title: Your people
+    say: >-
+      Who is already in the person's life? Who do they trust, and who trusts them? These are the first
+      people to invite.
+    prompts:
     - k: people
       icon: people
       label: "Who is already in your life, and who do you trust?"
+  - id: dream
+    title: Your hopes and dreams
+    say: >-
+      Then, at the speed of trust, the hopes and dreams. In their words, or in the way they communicate.
+      This is where the circle takes its direction from.
+    prompts:
     - k: dream
+      ask: "What are their hopes and dreams, as they tell them?"
       icon: sun
       label: "Your hopes and dreams, as you tell them"
       rows: 4

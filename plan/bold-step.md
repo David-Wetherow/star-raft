@@ -18,16 +18,30 @@ stones:
 workbook:
   title: 'Step 7: A bold step, and the next 30 days'
   intro: Anything you write here also fills in the same part of the planner, so you can work step by step or all at once.
-  prompts:
-  - k: bold
-    icon: foot
-    plan: steps.bold
-    label: At least one bold step
-    rows: 2
-  - k: days30
-    icon: arrow
-    plan: steps.days30
-    label: What we can do in the next 30 days
+  substeps:
+  - id: bold
+    title: At least one bold step
+    say: >-
+      Identify **at least one bold step** - something that would make a real difference, even if it feels
+      a bit daring.
+    prompts:
+    - k: bold
+      ask: "What’s one bold step that would make a real difference?"
+      icon: foot
+      plan: steps.bold
+      label: At least one bold step
+      rows: 2
+  - id: days30
+    title: The next 30 days
+    say: >-
+      Then identify **what we can accomplish in the next 30 days.** Small steps, done, are worth more than
+      big plans, waiting. Don't start anything we can't support.
+    prompts:
+    - k: days30
+      ask: "What can we really get done in the next 30 days?"
+      icon: arrow
+      plan: steps.days30
+      label: What we can do in the next 30 days
   checks:
   - k: bold
     label: We named at least one bold step
@@ -40,7 +54,4 @@ workbook:
 ---
 <p class="step-kicker">Step 7 of 8 · big progress, small steps</p>
 
-Identify **at least one bold step** - something that would make a real difference, even if it feels a bit daring.
-
-Then identify **what we can accomplish in the next 30 days.** Small steps, done, are worth more than big plans, waiting. Don't start anything we can't support.
-
+Big progress, small steps. Name at least one bold step, then what we can really get done in the next 30 days.

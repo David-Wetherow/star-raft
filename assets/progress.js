@@ -57,9 +57,60 @@
     });
   }
 
+  // sub-steps: a small mark on each sub-step tab once something is written in it
+  function markSubs() {
+    document.querySelectorAll(".subtab[data-sub]").forEach(function (a) {
+      var box = document.getElementById("sub-" + a.dataset.sub); if (!box) return;
+      var any = Array.prototype.some.call(box.querySelectorAll("[data-wbk]"), function (t) { return (t.value || "").trim(); });
+      a.classList.toggle("has-words", any);
+    });
+  }
+  markSubs();
+  document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest(".substep")) markSubs(); });
+
+  // ----- notes for our plan, on pages that have no form of their own -----
+  // Each section of the page gets a small place to write. Notes are kept with the page's other
+  // planning (same key as a workbook), with their labels, so the whole plan can show them anywhere.
+  var home = document.querySelector(".notes-home[data-notes-page]");
+  if (home) {
+    var nkey = PFX + norm(home.dataset.notesPage);
+    var ns = get(nkey) || { fields: {}, checks: {} };
+    ns.title = home.dataset.notesTitle || document.title;
+    ns.notes = ns.notes || {};
+    var made = 0;
+    function note(id, heading, after) {
+      var d = document.createElement("details");
+      d.className = "plan-note";
+      var saved = ns.notes[id] && ns.notes[id].text || "";
+      if (saved.trim()) d.open = true;
+      var q = heading ? "What from \u201c" + heading + "\u201d do we want to carry into our plan?" : "What from this page do we want to carry into our plan?";
+      d.innerHTML = '<summary class="no-read"><span aria-hidden="true">\u270E</span> Notes for our plan</summary><label><span class="pn-q"></span><textarea rows="3"></textarea></label>';
+      d.querySelector(".pn-q").textContent = q;
+      var t = d.querySelector("textarea");
+      t.value = saved;
+      t.addEventListener("input", function () {
+        ns.notes[id] = { label: heading || ns.title, text: t.value };
+        if (!t.value.trim()) delete ns.notes[id];
+        put(nkey, ns);
+      });
+      after.parentNode.insertBefore(d, after.nextSibling);
+      made++;
+    }
+    var rest = document.querySelector(".page-rest");
+    var heads = rest ? Array.prototype.filter.call(rest.querySelectorAll("h2"), function (h) { return h.parentNode === rest && !h.classList.contains("no-note"); }) : [];
+    heads.forEach(function (h, i) {
+      var id = h.id || ("section-" + (i + 1));
+      var last = h, n = h.nextElementSibling;
+      while (n && n.tagName !== "H2") { last = n; n = n.nextElementSibling; }
+      note(id, h.textContent.replace(/\s+/g, " ").trim(), last);
+    });
+    if (!made) note("page", "", rest ? rest : home);
+    home.hidden = true;
+  }
+
   // print: show typed text in full, and tick the printed checklist
   window.addEventListener("beforeprint", function () {
-    document.querySelectorAll(".workbook textarea, #planner textarea").forEach(function (t) {
+    document.querySelectorAll(".workbook textarea, #planner textarea, .plan-note textarea").forEach(function (t) {
       var d = t.nextElementSibling;
       if (!d || !d.classList.contains("print-val")) { d = document.createElement("div"); d.className = "print-val"; t.parentNode.insertBefore(d, t.nextSibling); }
       d.textContent = t.value || "—";

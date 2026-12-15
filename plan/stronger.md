@@ -22,11 +22,44 @@ stones:
 workbook:
   title: 'Step 6: What do we need to get stronger?'
   intro: Anything you write here also fills in the same part of the planner, so you can work step by step or all at once.
-  prompts:
-  - k: stronger
-    icon: arrow
-    plan: grow.stronger
-    label: What do we need to do to get stronger?
+  substeps:
+  - id: ask
+    title: What would make us stronger?
+    say: >-
+      Ask: **"What do we need to do to get stronger, and stay on track?"** Keep everyone feeling safe,
+      loved, loving and engaged.
+    prompts:
+    - k: stronger
+      icon: arrow
+      plan: grow.stronger
+      label: What do we need to do to get stronger?
+  - id: learn
+    title: Learning together
+    say: >-
+      Maybe we need to learn something together. A card deck exercise at each meeting goes a long way.
+    prompts:
+    - k: learn
+      label: What do we want to learn together?
+      rows: 2
+  - id: hands
+    title: More hands, shared roles
+    say: >-
+      Maybe we need more hands, so nobody has to be the hero. Take turns with the roles, and offer more
+      hospitality.
+    prompts:
+    - k: hands
+      icon: people
+      label: Who else could share the load, and which roles will we swap?
+      rows: 2
+  - id: connected
+    title: Staying connected
+    say: >-
+      Keep everyone connected between meetings, and work to ensure continuity: who carries on if someone
+      has to step back for a while?
+    prompts:
+    - k: connected
+      label: How will we keep in touch, and who carries on if someone steps back?
+      rows: 2
   checks:
   - k: learn
     label: We know what we want to learn together
@@ -39,9 +72,4 @@ workbook:
 ---
 <p class="step-kicker">Step 6 of 8 · to stay on track</p>
 
-Ask: **"What do we need to do to get stronger, and stay on track?"**
-
-Maybe we need to learn something together - a card deck exercise at each meeting goes a long way. Maybe we need more hands, so nobody has to be the hero. Maybe we need to take turns with the roles, offer more hospitality, or keep everyone better connected between meetings.
-
-Keep everyone feeling safe, loved, loving and engaged. Work to ensure continuity.
-
+A circle is something we keep strong together. Ask what would help us stay on track: something to learn, more hands, and ways to stay connected.
