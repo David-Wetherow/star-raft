@@ -1,4 +1,5 @@
 ---
+wayfinder: now
 layout: default
 mark: stone
 illo: now

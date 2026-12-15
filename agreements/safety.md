@@ -1,4 +1,5 @@
 ---
+wayfinder: safe
 layout: default
 mark: lantern
 illo: safety

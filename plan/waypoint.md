@@ -1,4 +1,5 @@
 ---
+wayfinder: when
 layout: default
 mark: path
 illo: waypoint
