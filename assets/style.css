@@ -1158,3 +1158,8 @@ main.wrap { position: relative; }
 .raft .hub { box-shadow: 0 0 0 3px var(--ring), 0 0 0 4.5px var(--ink) !important; }
 .nm { font-weight: 600; text-decoration: underline; text-decoration-color: var(--ring); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .page-hero.is-person-hero .hero-hull, .pebble-item.is-person .pebble { box-shadow: 0 0 0 3px var(--ring); }
+/* the two ways in, softened to granite so they don't compete with the person's ink */
+.home-begin .begin-main { background: #56625e; border-color: #56625e; color: #fff; }
+.home-begin .begin-main:hover, .home-begin .begin-main:focus-visible { background: #47524e; border-color: #47524e; color: #fff; }
+.home-begin .begin-alt { border-color: #56625e; color: #3e4a48; background: rgba(255,255,255,.5); }
+.home-begin .begin-alt:hover, .home-begin .begin-alt:focus-visible { background: #e3e7e3; color: #1c2321; }
