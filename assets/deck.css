@@ -258,3 +258,8 @@ nav.dk-rail .dk-g.on[data-g="course"] a.dk-boat { background-image: url("data:im
 .dk-remind-btns { display: flex; flex-wrap: wrap; gap: .45rem; }
 .dk-remind .btn { font-size: .88rem; padding: .3rem .85rem; }
 @media print { .dk-remind { display: none !important; } }
+
+/* a short line right under the main answer (the person's pronouns, under their name) */
+.dk-inline { display: flex; align-items: center; gap: .7rem; margin: .6rem 0 0; max-width: 480px; }
+.dk-inline span { flex: none; font-size: .95rem; color: var(--ink-soft); min-width: 5.5rem; }
+.dk-inline .dk-line { flex: 1; font-size: .98rem; padding: .45rem .8rem; }
