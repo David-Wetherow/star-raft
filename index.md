@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Home
+title: The circle
 ---
 <div class="home-intro">
   <h1>Good Life Circles</h1>
@@ -28,7 +28,7 @@ title: Home
     </svg>
     <span class="hub-title">The person at the center</span><span class="hub-sub">start here: gather your circle</span></a>
   <a class="boat" style="--i:0" href="{{ '/plan/vision/' | relative_url }}">{% include mark.html name="sun" %}<span class="boat-no">1</span><span class="boat-title">The dream</span><span class="boat-sub">capture the vision</span></a>
-  <a class="boat" style="--i:1" href="{{ '/plan/waypoint/' | relative_url }}">{% include mark.html name="path" %}<span class="boat-no">2</span><span class="boat-title">A waypoint</span><span class="boat-sub">a positive, possible future</span></a>
+  <a class="boat" style="--i:1" href="{{ '/plan/waypoint/' | relative_url }}">{% include mark.html name="path" %}<span class="boat-no">2</span><span class="boat-title">A possible future</span><span class="boat-sub">positive, and within reach</span></a>
   <a class="boat" style="--i:2" href="{{ '/plan/now/' | relative_url }}">{% include mark.html name="stone" %}<span class="boat-no">3</span><span class="boat-title">Where we are now</span><span class="boat-sub">capture the now</span></a>
   <a class="boat" style="--i:3" href="{{ '/plan/circle/' | relative_url }}">{% include mark.html name="people" %}<span class="boat-no">4</span><span class="boat-title">Who's with us</span><span class="boat-sub">the circle</span></a>
   <a class="boat" style="--i:4" href="{{ '/plan/enroll/' | relative_url }}">{% include mark.html name="enroll" %}<span class="boat-no">5</span><span class="boat-title">Who to enroll</span><span class="boat-sub">where the gift is mirrored</span></a>

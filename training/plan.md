@@ -13,7 +13,7 @@ stones:
     href: "/training/#sessions"
     mark: book
   - title: "Your role"
-    sub: "find your place on the water"
+    sub: "find your place in the circle"
     href: "/roles/"
     mark: people
   - title: "Train the trainer"
