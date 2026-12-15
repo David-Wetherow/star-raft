@@ -1,0 +1,215 @@
+# The Star Raft coach, phase 1: prepared notes, no server.
+# Each page (by its URL) gets a short welcome and a few starter questions.
+# Each answer is written in David's voice, from material already on the site,
+# and links to the page or section it came from.
+# Pages without an entry get `default`. `doors` are the four starting places.
+
+doors:
+  - key: exploring
+    label: "I’m exploring"
+    sub: "what is this, and is it for us?"
+    mark: stone
+    href: /about/
+  - key: ready
+    label: "I’m ready to start a circle"
+    sub: "the first invitation"
+    mark: person
+    href: /roles/person-at-center/
+  - key: circle
+    label: "We already have a circle"
+    sub: "plan together, get stronger"
+    mark: people
+    href: /plan/
+  - key: challenge
+    label: "We’re facing a challenge"
+    sub: "rough water, the doldrums, someone leaving"
+    mark: lantern
+    href: /agreements/
+
+door_notes:
+  exploring:
+    intro: "Welcome aboard. Take your time - there’s no test at the end. Here are the questions most people start with."
+    prompts:
+      - q: "What is a Star Raft, in a sentence or two?"
+        a: "It’s a method for gathering an enduring circle of support, connection and creative action around one person - or one person and their family - one small step at a time. It lives on the shoreline of community, not inside the service system, and it’s built on invitation and agreement."
+        href: /about/#is
+        label: "What the Star Raft is"
+      - q: "Who will be there when we’re gone?"
+        a: "That’s the question most families carry, and the Star Raft is my best answer to it. The circle is a container that can outlive school, services - and even the family. But it doesn’t wait for the future. It starts building a good life now, while you’re still here to help."
+        href: /about/#question
+        label: "Who will be there?"
+      - q: "Does it replace our services?"
+        a: "No - please don’t throw away necessary formal supports. The Star Raft isn’t a direct care service, a placement, or a replacement for the family. It works alongside all of that, in the space that services can’t reach: friendship, belonging, and real places in community life."
+        href: /about/#is-not
+        label: "What it is not"
+  ready:
+    intro: "Good. Starting is the hardest part, and it’s smaller than you think. As soon as the first person joins, it’s a circle."
+    prompts:
+      - q: "Who should we invite first?"
+        a: "Start with people whom you already know and trust, and who know and trust you: a friend, a neighbour, an extended family member, someone from work, school or your faith community. The person at the center does the inviting - not the agency, and not the facilitator."
+        href: /roles/person-at-center/#gather
+        label: "Gather your circle"
+      - q: "What do we actually say?"
+        a: "Make the first question modest: “Come, have coffee, and help us think about this for a while.” Tell them, “I’m inviting you because...” People are waiting to be asked - more often than you’d believe."
+        href: /plan/circle/
+        label: "Step 4: Who’s with us"
+      - q: "What happens at the first meeting?"
+        a: "We listen - as closely as we possibly can - to the hopes and dreams of the person at the center. That’s step one of the planning pattern. The eight boats on the home page take you through the rest, one step at a time."
+        href: /plan/vision/
+        label: "Step 1: The dream"
+  circle:
+    intro: "Wonderful. Then the work is to keep a good direction, share the load, and keep the circle alive as people come and go."
+    prompts:
+      - q: "How do we plan together?"
+        a: "Work through the eight planning steps, from the dream, to a positive and possible future, back to today, and forward again in small, bold steps. What you write on each step fills in the planner, so the whole plan is in one place."
+        href: /plan/
+        label: "The planning steps"
+      - q: "How do we stop one person carrying everything?"
+        a: "Take turns sharing the nautical roles, so the work is carried by many hands and nobody has to be the hero. Keep adding new people - it’s a primary source of creativity and energy."
+        href: /roles/nautical/
+        label: "The nautical roles"
+      - q: "How often should we meet?"
+        a: "At least once a month, and keep the work going in between. Each person declares their own first step out loud, and we set the date of the next meeting before anyone leaves."
+        href: /plan/first-steps/
+        label: "Step 8: Each person’s step"
+  challenge:
+    intro: "There will be turbulent times - that’s not a sign that something has gone wrong. The raft is built for exactly this."
+    prompts:
+      - q: "Someone in our circle is leaving."
+        a: "Let your neighbours know you’re getting ready to leave. Ideally, the departing member invites and introduces their replacement, and the neighbours add new stern lines, so the circle doesn’t peel apart. Have new members ready to join when someone leaves."
+        href: /metaphor/#taking-leave
+        label: "The pattern for taking leave"
+      - q: "We’ve lost momentum."
+        a: "That’s the doldrums, and every circle has a day in them. Keep up momentum rather than sitting ‘in irons’ - one small step, done, matters more than a big plan, waiting. And invite someone new: new people bring creativity and energy."
+        href: /metaphor/#continuity
+        label: "The pattern for continuity"
+      - q: "We’re worried about safety."
+        a: "We make and keep agreements on ‘major safeties’ in the work we are doing together. The person (or their representative) can set a boundary on what we agree to do, the way a pilot can cancel a flight. It’s the person’s circle. Get the ‘man overboard’ drill down pat - then go sailing."
+        href: /agreements/safety/
+        label: "Safety planning"
+
+pages:
+  "/":
+    intro: "Hello. I’m the Star Raft coach - a guide through David’s method. Tell me where you are, or pick a boat and come aboard."
+  /plan/vision/:
+    intro: "Step 1 is about listening. Here’s what people often ask at this step."
+    prompts:
+      - q: "What if the dream sounds unrealistic?"
+        a: "Look inside the dream. A dream that sounds out of reach usually carries something real inside it: a wish to be known, to belong, to contribute, to be good at something in front of other people. That’s what we’re listening for."
+      - q: "What if communication is difficult?"
+        a: "Slow down and pay attention. All behaviour is communication. Lean on trusted communication partners, and be sure the person is finished speaking before anyone else speaks for them."
+      - q: "Can family members add their own dreams?"
+        a: "Yes - it’s legitimate for people to carry dreams for each other. But the person at the center has the right to say, “I don’t want that on my PATH.” And “no” doesn’t mean try to convince me."
+  /plan/waypoint/:
+    intro: "Step 2 picks a waypoint - not the whole dream, but a positive, possible future the circle can steer for."
+    prompts:
+      - q: "How far ahead should we look?"
+        a: "Far enough to make some real progress. A year is often about right."
+      - q: "How do we make it feel real?"
+        a: "Describe it as if it has already happened. Then ask, “That’s great! How did that happen? What made that possible? Who helped?” The answers become the plan."
+      - q: "What if we pick the wrong waypoint?"
+        a: "It’s a waypoint, not a destination. At every meeting we check where we thought we’d be, celebrate what’s done, and adjust our course."
+        href: /plan/first-steps/
+        label: "Step 8"
+  /plan/now/:
+    intro: "Step 3 comes back to today, honestly and kindly."
+    prompts:
+      - q: "What should we write down?"
+        a: "What’s challenging us, what’s helping, and what opportunities and resources are already here that we might not have been seeing. Name the forces that drive us towards the waypoint, and the ones that hold us back."
+      - q: "Why name the hazards?"
+        a: "So we can make agreements about them. This is where safety in what we do together begins."
+        href: /agreements/safety/
+        label: "Safety planning"
+      - q: "This feels discouraging."
+        a: "Be honest, and be kind. And recognize abundance: open the door and see all the people. Every person, every family and every community partner brings gifts. Our job is to notice them."
+        href: /philosophy/#abundance
+        label: "Recognize abundance"
+  /plan/circle/:
+    intro: "Step 4 looks at who is already in here with us."
+    prompts:
+      - q: "What do we ask about each person?"
+        a: "To whom are they connected? What do they carry on board? Where are they anchored - where do they have standing, influence and trust?"
+      - q: "We don’t think we know anyone."
+        a: "Open the door and see all the people. Start with a friend, a neighbour, an extended family member, someone from work, school or your faith community. Make the first question modest. As soon as the first person joins, it’s a circle."
+        href: /roles/person-at-center/#gather
+        label: "Gather your circle"
+      - q: "Should professionals be in the circle?"
+        a: "Circle members are chosen by the person at the center. The Star Raft isn’t a direct care service, so it rests on people who are there by invitation and agreement - not by job description."
+        href: /roles/
+        label: "The roles"
+  /plan/enroll/:
+    intro: "Step 5 looks outward, to the places where the person’s gifts are mirrored."
+    prompts:
+      - q: "Where do we start looking?"
+        a: "Ask, with Judith Snow, “Where are the places in our community where the person’s gift or interest is mirrored?” Start in the neighbourhood - within walking distance."
+      - q: "Who do we ask?"
+        a: "Look for someone who already has standing in that place. Introduce the person in terms of their gifts, contributions and shared interests - not their needs."
+        href: /roles/community-partners/#asking
+        label: "Asking community partners"
+      - q: "What do we ask them to do?"
+        a: "Be clear, and keep it manageable. Community partners do best with a model that’s easy to understand and commitments they can actually keep."
+  /plan/stronger/:
+    intro: "Step 6 asks what we need to get stronger and stay on track."
+    prompts:
+      - q: "Where do we begin?"
+        a: "Maybe we need to learn something together - a card deck exercise at each meeting goes a long way. Maybe we need more hands, so nobody has to be the hero."
+        href: /card-deck/
+        label: "The card deck"
+      - q: "How do we keep people engaged?"
+        a: "Take turns with the roles, offer more hospitality, and keep everyone connected between meetings. Keep everyone feeling safe, loved, loving and engaged."
+        href: /roles/nautical/
+        label: "The nautical roles"
+      - q: "How do we make it last?"
+        a: "Work to ensure continuity. Keep adding new people, and have new members ready to join when someone leaves."
+        href: /metaphor/#continuity
+        label: "The pattern for continuity"
+  /plan/bold-step/:
+    intro: "Step 7 is about one bold step, and what we can do in the next 30 days."
+    prompts:
+      - q: "How bold is bold?"
+        a: "Something that would make a real difference, even if it feels a bit daring."
+      - q: "What fits in 30 days?"
+        a: "Small steps, done, are worth more than big plans, waiting. And don’t start anything we can’t support."
+  /plan/first-steps/:
+    intro: "Step 8: before anyone leaves, each person says their own step out loud."
+    prompts:
+      - q: "Why out loud?"
+        a: "Because a step declared to the circle is a promise to friends. People feel accountable to the person at the center, and to each other."
+      - q: "What happens at the next meeting?"
+        a: "We check in on where we thought we’d be by now, celebrate what’s done, and adjust our course. Then we come back around: gather the circle, revisit the PATH, take the helm, and stay the course."
+        href: /plan/
+        label: "The planning steps"
+  /roles/person-at-center/:
+    intro: "This is your circle. You choose who’s in it, and your hopes and dreams set the direction."
+    prompts:
+      - q: "Who decides who is in the circle?"
+        a: "You do. The person at the center invites the circle - not the agency, not the facilitator, and not (with respect) the family."
+      - q: "How do I make the first invitation?"
+        a: "Make it modest: “Come, have coffee, and help us think about this for a while.” Tell them, “I’m inviting you because...” As soon as the first person joins, it’s a circle."
+        href: /plan/circle/
+        label: "Step 4: Who’s with us"
+  /directions/:
+    intro: "Every raft sets its own course. Here are some ways to think about yours."
+    prompts:
+      - q: "We’re facing a big transition. Where do we start?"
+        a: "Build the circle before the transition, not after it. School, services and even the family are containers that end; the circle transcends them, and outlives them."
+        href: /directions/#containers
+        label: "Outliving the container"
+      - q: "Isn’t this a long-term project?"
+        a: "It’s for a lifetime - but the focus is on starting now. Start before you’re ready. The first invitation can be small."
+        href: /plan/
+        label: "The planning steps"
+  /agreements/:
+    intro: "The agreements are how a circle stays safe and trustworthy."
+    prompts:
+      - q: "Which agreements matter most?"
+        a: "Circle members are chosen by the person at the center. Conversations go at the speed of trust. We make and keep agreements on ‘major safeties’ in the work we’re doing together. We respect confidentiality, and we work to ensure continuity."
+        href: /agreements/#core-agreements
+        label: "Core agreements"
+      - q: "What does ‘safety’ cover?"
+        a: "Safety in what we do together - not a promise to keep the person safe in every part of life. Within that scope, we take it very seriously."
+        href: /agreements/safety/
+        label: "Safety planning"
+
+default:
+  intro: "I’m the Star Raft coach. Ask me where to begin, or tell me where you are."

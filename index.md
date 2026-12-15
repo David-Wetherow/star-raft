@@ -62,11 +62,30 @@ title: Home
 </div>
 <p class="raft-caption">When boats ‘raft up’ on the lake, they tie alongside one another - one boat at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when the wind shifts. Pick a boat, and come aboard. Or see <a href="{{ '/map/' | relative_url }}">the whole journey on one page</a>.</p>
 
+<section class="doors" aria-labelledby="doors-head">
+  <h2 id="doors-head">Where are you in the journey?</h2>
+  <p class="doors-lead">Pick the one that fits today. The coach will meet you there, with a few good questions to start from.</p>
+  <div class="stones">
+  {%- for d in site.data.coach.doors %}
+    <a class="pebble-item" href="{{ d.href | relative_url }}#coach-{{ d.key }}">
+      <span class="pebble">{% include mark.html name=d.mark %}<span class="pebble-title">{{ d.label }}</span></span>
+      <span class="pebble-note">{{ d.sub }}</span>
+    </a>
+  {%- endfor %}
+  </div>
+</section>
+
+## Who will be there?
+
+Families come to this work carrying two questions. *Who will be there for my son or daughter when we’re gone?* And *how do we build a good life - now - while we’re still here to help?* The Star Raft is my best answer to both. Read [what a circle does, and what it offers]({{ '/about/' | relative_url }}#question), or see [where a Star Raft can take you]({{ '/directions/' | relative_url }}).
+
 ## Why I call it a Star Raft
 
 The Star Raft is a method for gathering an enduring circle of support, connection and creative action around one person - or one person and their family - one small step at a time.
 
 It grows out of a lifetime of learning from people who built circles of support, from person-centered planning (PATH in particular), and from the families and friends who have shown us, over and over, what a good life looks like when it’s rich in relationships. I’ve tried to gather that learning into a **pattern language**: small, friendly pieces of practice wisdom that you can pick up and use right where you are.
+
+The name itself came from a sailing trip on Lake of the Woods - [here’s how]({{ '/metaphor/' | relative_url }}#origin).
 
 I don’t see the Star Raft as ‘temporary’ - most of us will need allies to be ‘on purpose’ for a lifetime. But it is designed to operate - and in fact to find its greatest strength - at times when the ‘system’ is at its most turbulent, maladaptive, and maddening.
 
