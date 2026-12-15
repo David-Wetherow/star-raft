@@ -61,10 +61,13 @@ title: The Good Life Wayfinder
 </div>
 
 <script>
-  // The steps gather round in order: on the first visit in a session, or whenever someone presses the person.
-  (function () { var w = document.querySelector('.raft-wrap'), r = document.querySelector('.raft');
+  // The boats back in around the person, in step order: on the first visit in a session.
+  (function () { var r = document.querySelector('.raft'), b = document.body;
     try { if (sessionStorage.getItem('sr-rafted')) return; sessionStorage.setItem('sr-rafted', '1'); } catch (e) {}
-    w.classList.add('animate'); r.classList.add('animate'); })();
+    r.classList.add('animate'); b.classList.add('raft-arriving');
+    var last = r.querySelector('.boat:last-of-type');
+    last.addEventListener('animationend', function done() { last.removeEventListener('animationend', done); r.classList.remove('animate'); b.classList.remove('raft-arriving'); });
+  })();
 </script>
 <script src="{{ '/assets/raftfly.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <p class="raft-caption">A circle gathers around one person - one new member at a time, by invitation and agreement. Everyone can see each other. There’s a safe place in the center when things get hard. Press any step to go straight there, or see <a href="{{ '/map/' | relative_url }}">the whole journey on one page</a>.</p>
