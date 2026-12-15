@@ -189,8 +189,8 @@
     ".path h1,.path h3,.path h4{font-family:'David Print',Georgia,serif;font-weight:400;letter-spacing:.03em;margin:0}" +
     ".p-top{display:grid;grid-template-columns:auto 1fr;gap:1.4em;align-items:start;margin-bottom:.6em}" +
     ".p-name{display:flex;gap:.6em;align-items:center}.p-name h1{font-size:2.5em;line-height:1;border:0;color:#1c2321}.p-date{margin:.2em 0 0;color:#6b635b;font-style:italic;font-size:.95em}" +
-    ".p-fig{width:3.4em;height:3.4em;fill:none;stroke:#a8261b;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}" +
-    ".p-gifts{border:1.6px solid #1c2321;border-radius:1.2em .8em 1em .9em;padding:.45em .9em .55em;background:#fff6f4;min-height:4.2em}.p-gifts h4{color:#a8261b;font-size:1.05em}" +
+    ".p-fig{width:3.4em;height:3.4em;fill:none;stroke:#22303d;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}" +
+    ".p-gifts{border:1.6px solid #1c2321;border-radius:1.2em .8em 1em .9em;padding:.45em .9em .55em;background:#fbf6e6;min-height:4.2em}.p-gifts h4{color:#22303d;font-size:1.05em}" +
     ".p-road{position:relative;aspect-ratio:1000/420;margin:.4em 0}" +
     ".p-draw{position:absolute;inset:0;width:100%;height:100%}" +
     ".p-body{fill:#fbf8f1;stroke:#1c2321;stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}" +
