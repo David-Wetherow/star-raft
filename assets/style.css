@@ -16,8 +16,8 @@ html { background: var(--paper); }
 body {
   margin: 0; color: var(--ink); font: 18.5px/1.72 var(--serif-body);
   background:
-    radial-gradient(ellipse at 50% -12%, rgba(169,216,242,.38), transparent 58%),
-    radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(64rem 30rem at 12% -6rem, rgba(169,216,242,.32), transparent 70%),   /* morning sky over the water */
+    radial-gradient(56rem 28rem at 92% -5rem, rgba(201,169,79,.15), transparent 70%),    /* and the sun on the lichen */
     var(--paper);
 }
 .wrap { max-width: 820px; margin: 0 auto; padding: 0 1.4rem; }
@@ -1048,3 +1048,54 @@ a.ext::after { content: "↗"; font-size: .75em; margin-left: .15em; color: var(
 .home-sub { max-width: 34rem; margin: .4rem auto 0; font-size: .98rem; color: var(--muted); }
 .to-wayfinder { margin: .4rem 0 0; text-align: right; font: 600 .92rem/1.3 var(--serif-head); }
 .to-wayfinder a { text-decoration: none; border-bottom: 1.5px solid var(--lichen); }
+
+/* ---------- Cove colours: each step of the journey has its own colour from the cove (red stays for the person) ---------- */
+/* 1: lichen gold (the dream) */
+.raft.sterns-in .boat[style*="--i:0"] { --tone: #8a6d1c; --soft: #f3eacb; }
+.raft.sterns-in .boat[style*="--i:0"]:not(:hover):not(:focus-visible)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M4 11 Q1.5 30 4 49 C30 61 64 55 97 30 C64 5 30 -1 4 11 Z%22 fill=%22%23f3eacb%22 stroke=%22%231c2321%22 stroke-width=%221.6%22 vector-effect=%22non-scaling-stroke%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8.5 15 Q6.5 30 8.5 45 C32 54.5 62 50 89 30 C62 10 32 5.5 8.5 15 Z%22 fill=%22none%22 stroke=%22%231c2321%22 stroke-opacity=%22.2%22 stroke-width=%221%22 vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E"); }
+/* 2: sky (a waypoint) */
+.raft.sterns-in .boat[style*="--i:1"] { --tone: #2c6a93; --soft: #d9ecf7; }
+.raft.sterns-in .boat[style*="--i:1"]:not(:hover):not(:focus-visible)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M4 11 Q1.5 30 4 49 C30 61 64 55 97 30 C64 5 30 -1 4 11 Z%22 fill=%22%23d9ecf7%22 stroke=%22%231c2321%22 stroke-width=%221.6%22 vector-effect=%22non-scaling-stroke%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8.5 15 Q6.5 30 8.5 45 C32 54.5 62 50 89 30 C62 10 32 5.5 8.5 15 Z%22 fill=%22none%22 stroke=%22%231c2321%22 stroke-opacity=%22.2%22 stroke-width=%221%22 vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E"); }
+/* 3: granite (where we are now) */
+.raft.sterns-in .boat[style*="--i:2"] { --tone: #56625e; --soft: #e3e7e3; }
+.raft.sterns-in .boat[style*="--i:2"]:not(:hover):not(:focus-visible)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M4 11 Q1.5 30 4 49 C30 61 64 55 97 30 C64 5 30 -1 4 11 Z%22 fill=%22%23e3e7e3%22 stroke=%22%231c2321%22 stroke-width=%221.6%22 vector-effect=%22non-scaling-stroke%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8.5 15 Q6.5 30 8.5 45 C32 54.5 62 50 89 30 C62 10 32 5.5 8.5 15 Z%22 fill=%22none%22 stroke=%22%231c2321%22 stroke-opacity=%22.2%22 stroke-width=%221%22 vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E"); }
+/* 4: conifer (who is with us) */
+.raft.sterns-in .boat[style*="--i:3"] { --tone: #4a5a3e; --soft: #dde5d3; }
+.raft.sterns-in .boat[style*="--i:3"]:not(:hover):not(:focus-visible)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M4 11 Q1.5 30 4 49 C30 61 64 55 97 30 C64 5 30 -1 4 11 Z%22 fill=%22%23dde5d3%22 stroke=%22%231c2321%22 stroke-width=%221.6%22 vector-effect=%22non-scaling-stroke%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8.5 15 Q6.5 30 8.5 45 C32 54.5 62 50 89 30 C62 10 32 5.5 8.5 15 Z%22 fill=%22none%22 stroke=%22%231c2321%22 stroke-opacity=%22.2%22 stroke-width=%221%22 vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E"); }
+/* 5: moss (who to enroll) */
+.raft.sterns-in .boat[style*="--i:4"] { --tone: #5b7a44; --soft: #e2ebd3; }
+.raft.sterns-in .boat[style*="--i:4"]:not(:hover):not(:focus-visible)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M4 11 Q1.5 30 4 49 C30 61 64 55 97 30 C64 5 30 -1 4 11 Z%22 fill=%22%23e2ebd3%22 stroke=%22%231c2321%22 stroke-width=%221.6%22 vector-effect=%22non-scaling-stroke%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8.5 15 Q6.5 30 8.5 45 C32 54.5 62 50 89 30 C62 10 32 5.5 8.5 15 Z%22 fill=%22none%22 stroke=%22%231c2321%22 stroke-opacity=%22.2%22 stroke-width=%221%22 vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E"); }
+/* 6: deep water (getting stronger) */
+.raft.sterns-in .boat[style*="--i:5"] { --tone: #22446a; --soft: #d6e0ec; }
+.raft.sterns-in .boat[style*="--i:5"]:not(:hover):not(:focus-visible)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M4 11 Q1.5 30 4 49 C30 61 64 55 97 30 C64 5 30 -1 4 11 Z%22 fill=%22%23d6e0ec%22 stroke=%22%231c2321%22 stroke-width=%221.6%22 vector-effect=%22non-scaling-stroke%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8.5 15 Q6.5 30 8.5 45 C32 54.5 62 50 89 30 C62 10 32 5.5 8.5 15 Z%22 fill=%22none%22 stroke=%22%231c2321%22 stroke-opacity=%22.2%22 stroke-width=%221%22 vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E"); }
+/* 7: arbutus bark (a bold step) */
+.raft.sterns-in .boat[style*="--i:6"] { --tone: #8a4f2a; --soft: #f1dfcf; }
+.raft.sterns-in .boat[style*="--i:6"]:not(:hover):not(:focus-visible)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M4 11 Q1.5 30 4 49 C30 61 64 55 97 30 C64 5 30 -1 4 11 Z%22 fill=%22%23f1dfcf%22 stroke=%22%231c2321%22 stroke-width=%221.6%22 vector-effect=%22non-scaling-stroke%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8.5 15 Q6.5 30 8.5 45 C32 54.5 62 50 89 30 C62 10 32 5.5 8.5 15 Z%22 fill=%22none%22 stroke=%22%231c2321%22 stroke-opacity=%22.2%22 stroke-width=%221%22 vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E"); }
+/* 8: tide pool (each person's step) */
+.raft.sterns-in .boat[style*="--i:7"] { --tone: #2b6b66; --soft: #d4eae6; }
+.raft.sterns-in .boat[style*="--i:7"]:not(:hover):not(:focus-visible)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 60%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M4 11 Q1.5 30 4 49 C30 61 64 55 97 30 C64 5 30 -1 4 11 Z%22 fill=%22%23d4eae6%22 stroke=%22%231c2321%22 stroke-width=%221.6%22 vector-effect=%22non-scaling-stroke%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8.5 15 Q6.5 30 8.5 45 C32 54.5 62 50 89 30 C62 10 32 5.5 8.5 15 Z%22 fill=%22none%22 stroke=%22%231c2321%22 stroke-opacity=%22.2%22 stroke-width=%221%22 vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E"); }
+.raft.sterns-in .boat:not(:hover):not(:focus-visible) .mark { color: var(--tone, var(--accent)); }
+.raft.sterns-in .boat .progress-dot.numbered { color: var(--tone, var(--accent)); border-color: var(--tone, var(--accent)); }
+.raft.sterns-in .boat .progress-dot.numbered.done { background: var(--tone, var(--accent)); color: var(--paper); }
+.raft-more .tab-boat:nth-child(1) { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 40%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M3 20C3 9 16 3.5 52 3.5 80 3.5 104 9 117 20 104 31 80 36.5 52 36.5 16 36.5 3 31 3 20Z%22 fill=%22%23ece4d5%22 stroke=%22%231c2321%22 stroke-width=%221.6%22 vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E"); }
+.raft-more .tab-boat:nth-child(1) .boat-no { color: #6e5e43; border-color: #6e5e43; }
+.raft-more .tab-boat:nth-child(2) { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 40%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M3 20C3 9 16 3.5 52 3.5 80 3.5 104 9 117 20 104 31 80 36.5 52 36.5 16 36.5 3 31 3 20Z%22 fill=%22%23e0e5ea%22 stroke=%22%231c2321%22 stroke-width=%221.6%22 vector-effect=%22non-scaling-stroke%22/%3E%3C/svg%3E"); }
+.raft-more .tab-boat:nth-child(2) .boat-no { color: #4c5c6c; border-color: #4c5c6c; }
+nav.side-left a.tab:nth-child(1) { background: #e7ecdf; }
+nav.side-left a.tab:nth-child(1) .mark { color: #4a5a3e; }
+nav.side-left a.tab:nth-child(2) { background: #e8efdc; }
+nav.side-left a.tab:nth-child(2) .mark { color: #5b7a44; }
+nav.side-left a.tab:nth-child(3) { background: #e8ebe8; }
+nav.side-left a.tab:nth-child(3) .mark { color: #56625e; }
+nav.side-left a.tab:nth-child(4) { background: #f5eed6; }
+nav.side-left a.tab:nth-child(4) .mark { color: #8a6d1c; }
+nav.side-right a.tab:nth-child(1) { background: #dee6ef; }
+nav.side-right a.tab:nth-child(1) .mark { color: #22446a; }
+nav.side-right a.tab:nth-child(2) { background: #dcede9; }
+nav.side-right a.tab:nth-child(2) .mark { color: #2b6b66; }
+nav.side-right a.tab:nth-child(3) { background: #e7ecdf; }
+nav.side-right a.tab:nth-child(3) .mark { color: #4a5a3e; }
+nav.side-right a.tab:nth-child(4) { background: #f3e6d9; }
+nav.side-right a.tab:nth-child(4) .mark { color: #8a4f2a; }
+nav.side a.tab:hover, nav.side a.tab:focus-visible { background: var(--ink); }
+nav.side a.tab:hover .mark, nav.side a.tab:focus-visible .mark { color: var(--sky); }
