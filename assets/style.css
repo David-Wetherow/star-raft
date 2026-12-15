@@ -975,3 +975,15 @@ a.ext::after { content: "↗"; font-size: .75em; margin-left: .15em; color: var(
   .pb-off:hover { color: var(--ink); text-decoration: underline; }
 }
 @media (prefers-reduced-motion: reduce) { html.present main, html.present .site-footer { transition: none; } }
+
+/* FAQ & contact: one button, bottom left, on every page (the coach is bottom right) */
+.faq-toggle { position: fixed; left: 1.2rem; bottom: 1.2rem; z-index: 60; display: inline-flex; align-items: center; gap: .45rem;
+  padding: .5rem 1.1rem .5rem .75rem; font: 600 1rem var(--serif-head); color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--ink); border-radius: 999px; text-decoration: none; box-shadow: 0 2px 0 rgba(27,25,24,.12); }
+.faq-toggle svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.faq-toggle:hover, .faq-toggle.current { background: var(--ink); color: var(--paper); }
+.faq-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 600px) { .faq-toggle { left: .8rem; bottom: .8rem; } .faq-amp { display: none; } }
+@media print { .faq-toggle { display: none !important; } }
+.todo-box { border: 1.5px dashed var(--lichen); background: rgba(201,169,79,.1); border-radius: 12px; padding: .2rem 1rem; margin: 1.2rem 0; }
+@media (max-width: 1100px) { html.present .faq-amp { display: none; } }
