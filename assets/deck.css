@@ -271,3 +271,17 @@ nav.dk-rail .dk-g.on a.dk-boat.dk-hub { background: var(--red); box-shadow: 0 0 
 .dk-count { background: #8a6d1c; }
 .dk-subs li.here i { background: var(--ring); border-color: var(--red); }
 .dk-finish { --soft: #f7f0d9; }
+
+/* ---------- Phones: keep the deck on its tracks ----------
+   iPhone Safari zooms in on any box whose text is smaller than 16px, and stays zoomed, so the page
+   slides sideways as you scroll. Keep writing boxes at 16px or more, and let the deck move only up and down. */
+main.dk-deck { overflow-x: hidden; touch-action: pan-y pinch-zoom; }
+html:has(body.deck-page) { overflow: hidden; overscroll-behavior: none; }
+@media (max-width: 700px) {
+  .dk-answer, .dk-line, .dk-x textarea, .dk-inline .dk-line, .dk-deck input, .dk-deck textarea, .dk-deck select { font-size: max(16px, 1rem); }
+}
+@media (max-width: 380px) {
+  .dk-bar { gap: .2rem; padding: 0 .3rem; }
+  .dk-pill { padding: .25rem .45rem; gap: .2rem; font-size: .82rem; }
+  .dk-count { padding: 0 .3rem; }
+}
