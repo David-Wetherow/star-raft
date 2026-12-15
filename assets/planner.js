@@ -19,7 +19,7 @@
     catch (e) { note.textContent = "This browser can't save the plan; use “Save a copy” instead."; }
     clearTimeout(t); t = setTimeout(function () { note.textContent = ""; }, 2500);
   }
-  function role(id) { for (var i = 0; i < ROLES.length; i++) if (ROLES[i].id === id) return ROLES[i]; return ROLES[ROLES.length - 1] || { plain: "", nautical: "", what: "" }; }
+  function role(id) { for (var i = 0; i < ROLES.length; i++) if (ROLES[i].id === id) return ROLES[i]; for (var j = 0; j < ROLES.length; j++) if (ROLES[j].id === "member") return ROLES[j]; return { plain: "", nautical: "", what: "" }; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function bindFields() {

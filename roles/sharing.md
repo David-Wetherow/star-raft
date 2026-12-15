@@ -6,7 +6,7 @@ title: Sharing the roles
 permalink: /roles/sharing/
 stones:
   - title: "The roles"
-    sub: "organizer, planning lead, connector ..."
+    sub: "facilitator, convenor, introducer ..."
     href: "#roles-table"
     mark: ring
   - title: "What each person brings"
@@ -14,18 +14,26 @@ stones:
     href: "#carry-on-board"
     mark: shell
 ---
-In a good circle, everyone has a job - and everyone knows it. Here are the jobs in a Good Life Circle. We **take turns** sharing the roles, so nobody carries the whole load, and everybody learns the ropes. (The organizer’s job includes modelling each role and coaching others into it.)
+In a good circle, everyone has a job - and everyone knows it. Here are the jobs in a Good Life Circle. We **take turns** at them, so nobody carries the whole load, and everybody learns the ropes. (The facilitator’s job includes modelling each one and coaching the next person into it. Get the last communicator to coach the next communicator.)
 
 <span id="roles-table"></span>
 
-| Who | What it involves |
+| The job | What it involves |
 |---|---|
-{%- for r in site.data.roles %}
+{%- assign turns = site.data.roles | where: "group", "turns" %}
+{%- for r in turns %}
 | **{{ r.plain }}** | {{ r.what }} |
 {%- endfor %}
 
-If you learned these roles by their sailing names - Skipper, Navigator, Map Maker and the rest - you’ll find them in [the Star Raft story]({{ '/metaphor/' | relative_url }}#old-names).
+These jobs sit alongside who we are in the circle, which doesn’t rotate:
+
+{% assign who = site.data.roles | where: "group", "who" %}
+{%- for r in who %}
+- **{{ r.plain }}.** {{ r.what }}
+{%- endfor %}
+
+If you learned these roles by their sailing names - Skipper, Navigator, Harbour Pilot and the rest - you’ll find them in [the Star Raft story]({{ '/metaphor/' | relative_url }}#old-names).
 
 ## What does each person bring? {#carry-on-board}
 
-For each person in the circle, the person who maps people and connections asks about their interests, passions, skills and gifts, profession, culture and traditions, values, dreams and hopes, projects, concrete resources, valued social roles, what they are curious about or searching for, and the burning questions they bring. You’ll be surprised what’s been there all along, waiting to be noticed.
+For each person in the circle, the mapper asks about their interests, passions, skills and gifts, profession, culture and traditions, values, dreams and hopes, projects, concrete resources, valued social roles, what they are curious about or searching for, and the burning questions they bring. You’ll be surprised what’s been there all along, waiting to be noticed.

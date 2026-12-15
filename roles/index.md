@@ -26,7 +26,7 @@ stones:
     href: "/roles/coach/"
     mark: lantern
   - title: "Sharing the roles"
-    sub: "Organizer, planning lead, connector ... we take turns."
+    sub: "Facilitator, convenor, introducer ... we take turns."
     href: "/roles/sharing/"
     mark: ring
 workbook:
@@ -35,7 +35,7 @@ workbook:
   prompts:
     - k: roles
       label: "Who is taking which role right now?"
-      hint: "For example: Pat - community connector; Lee - keeps the record."
+      hint: "For example: Pat - introducer; Lee - journalist."
       rows: 4
     - k: rotate
       label: "When will we swap roles next?"
