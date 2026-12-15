@@ -10,6 +10,8 @@ A working list of what's planned. Tick items off as they're done.
 - [x] Section pages: Safety planning, Your training plan
 - [x] PATH planner (browser-only; print, email, save/open file)
 - [ ] Turn each remaining hull into its own section page with related hulls and a workbook
+- [x] Presentation view: on a wide landscape screen (iPad on its side, presentation board) each page becomes screen-sized panels, no scrolling; swipe, arrow keys, clicker or the bar at the bottom; "next" carries on to the next page (assets/present.js, the "Present" button)
+- [ ] Sub-steps: mark panel breaks in a page with `data-panel` so each panel is one sub-step, with its own read-aloud text and its own place to write
 - [ ] "Full page" button for pages that need more room (planner, worksheets)
 - [ ] Print the whole plan: planner + every workbook in one PDF
 - [ ] Printable worksheets, agendas and checklists in the manual

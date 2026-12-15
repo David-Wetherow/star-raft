@@ -929,3 +929,49 @@ a.ext::after { content: "↗"; font-size: .75em; margin-left: .15em; color: var(
   .page-hero.no-lead .hero-illo { justify-self: center; width: min(100%, 13rem); }
 }
 @media print { .hero-side { position: static; } .hero-illo { width: 12rem; } }
+
+/* ---------- Presentation view: the page as screen-sized panels, no scrolling (assets/present.js) ---------- */
+.present-toggle { display: inline-flex; align-items: center; gap: .35rem; font: 500 .9rem/1.6 var(--serif-head); color: var(--ink-soft); cursor: pointer;
+  background: var(--paper); border: 1.2px solid var(--ink); border-radius: 50% 16% 14% 50% / 50% 40% 36% 50%; padding: .15rem .7rem .15rem .75rem; }
+.present-toggle:hover, .present-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); }
+.present-toggle svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.present-toggle[hidden] { display: none; }
+@media (max-width: 899px), (orientation: portrait) { .present-toggle { display: none; } }
+.present-bar { display: none; }
+@media screen {
+  html.present { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  html.present main, html.present .site-footer { transform: translateY(var(--pt, 0)); transition: opacity .18s ease;
+    clip-path: polygon(-100vw var(--pc-top, 0), 200vw var(--pc-top, 0), 200vw var(--pc-bot, 100%), -100vw var(--pc-bot, 100%)); }
+  html.present .site-footer { clip-path: polygon(-100vw var(--pf-top, 0), 200vw var(--pf-top, 0), 200vw var(--pf-bot, 100%), -100vw var(--pf-bot, 100%)); }
+  html.present.present-measure main, html.present.present-measure .site-footer { transform: none; clip-path: none; transition: none; }
+  html.present.present-fade main, html.present.present-fade .site-footer { opacity: 0; }
+  html.present .hero-hull, html.present .hero-side, html.present .listen.is-active { position: relative; top: auto; }
+  html.present .site-header { position: relative; z-index: 50; }
+  /* the home circle shrinks to sit on one panel with its title */
+  html.present .raft { width: min(640px, calc(var(--pv, 640px) - 16.5rem)); }
+  html.present .home-intro h1 { margin-top: .2rem; }
+  html.present .present-bar { display: flex; position: fixed; left: 50%; bottom: .9rem; transform: translateX(-50%); z-index: 55;
+    align-items: center; gap: .6rem; padding: .3rem .45rem; max-width: calc(100vw - 16rem);
+    background: rgba(244,246,243,.96); backdrop-filter: blur(6px); border: 1.2px solid var(--ink); border-radius: 2rem;
+    font: 500 .9rem/1.3 var(--serif-head); box-shadow: 0 10px 24px -18px rgba(27,25,24,.5); }
+  html.present .present-bar[hidden] { display: none; }
+  .pb-btn { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.4rem; padding: .2rem .9rem; border: 0; border-radius: 1.4rem;
+    background: transparent; color: var(--ink); font: inherit; cursor: pointer; max-width: 17rem; }
+  .pb-btn > span[aria-hidden] { font-size: 1.5rem; line-height: 1; color: var(--accent); }
+  .pb-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pb-label:empty { display: none; }
+  .pb-btn:hover:not(:disabled), .pb-btn:focus-visible { background: var(--paper-2); }
+  .pb-btn:disabled { opacity: .3; cursor: default; }
+  .pb-next.to-page { background: var(--ink); color: var(--paper); }
+  .pb-next.to-page > span[aria-hidden] { color: var(--paper); }
+  .pb-dots { display: inline-flex; align-items: center; gap: .1rem; }
+  .pb-dots[hidden] { display: none; }
+  .pb-dot { width: 1.6rem; height: 2.2rem; border: 0; padding: 0; background: transparent; cursor: pointer; position: relative; }
+  .pb-dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: .55rem; height: .55rem; margin: -.275rem 0 0 -.275rem;
+    border-radius: 50%; border: 1.2px solid var(--ink); background: var(--paper); }
+  .pb-dot.current::after { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+  .pb-off { border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--ink-soft); font: italic 400 .85rem var(--serif-body);
+    padding: .2rem .8rem; cursor: pointer; white-space: nowrap; }
+  .pb-off:hover { color: var(--ink); text-decoration: underline; }
+}
+@media (prefers-reduced-motion: reduce) { html.present main, html.present .site-footer { transition: none; } }
